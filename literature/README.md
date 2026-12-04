@@ -1,6 +1,8 @@
 # Literature coverage and priority comparisons
 
-The [literature register](survey.csv) contains 64 distinct works dated 1924–2026. Thirty are cited in the manuscript and 34 supplied background or a comparison during screening. The review cutoff was **3 December 2026**. Each row gives its DOI, subject, relevance, source or author version, depth of review, and the search phrase. Cited works also have their reference number and manuscript sections. Rows with a passage-level check identify the figure, equation, proposition or topic consulted.
+The [initial literature register](survey.csv) documents 64 distinct works dated 1924–2026 through **3 December 2026**. Thirty are cited in the manuscript and 34 supplied background or a comparison during screening. Each row gives its DOI, subject, relevance, source or author version, depth of review, and the search phrase. Cited works also have their reference number and manuscript sections. Rows with a passage-level check identify the figure, equation, proposition or topic consulted.
+
+The [4 December priority review](priority-review-2026-12-04.md) adds eleven distinct works, bringing the documented total to **75**, and revisits the closest earlier comparisons. It gives a source-by-source rationale and suggested wording for all three contributions.
 
 ## Scope of the three contributions
 

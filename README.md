@@ -11,7 +11,7 @@ This repository accompanies the study of a series resistance, two parallel resis
 | [Paper (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) | Three results, their proofs, two figures, and two tables. |
 | [Data and column definitions](data/README.md) | Both projections of the ambiguous family and the half-order worked example. |
 | [Verification guide](VERIFICATION.md) · [Lean entry point](ChemProofs.lean) | The proof modules and numerical checks for each result. |
-| [Literature review and priority comparisons](literature/README.md) · [Bibliographic data](literature/survey.csv) | The 64 works reviewed and the citation locations for the 30 used in the paper. |
+| [Literature review and priority comparisons](literature/README.md) · [Citation register](literature/survey.csv) | The two reviews document 75 distinct works and identify the citation locations for the 30 used in the current paper. |
 
 A reduced denominator of degree nine determines every component value up to the branch permutation. At degree eight with three distinct positive poles, only one exchange of negative roots can give a second realization. For a single circuit, the exponent pairs admitting that exchange form two open arcs. Fixing the exponent at the higher resistive pole already gives at most one triple consisting of the other exponent and the two normalized conductances. At every reduced degree, pairwise distinct branch denominators give a sharp upper bound of two realizations, including an example where a positive pole is shared.
 
