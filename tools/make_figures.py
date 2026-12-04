@@ -1,4 +1,4 @@
-"""Reproduce the three manuscript figures and the half-order circuit table."""
+"""Reproduce the manuscript figures and the half-order circuit table."""
 from pathlib import Path
 import csv
 import json
@@ -172,10 +172,77 @@ def curves():
         a.grid(alpha=.17,lw=.6);a.tick_params(labelsize=8);a.spines[["left","bottom"]].set_color(gray)
     output(fig,"index-arcs")
 
+def branch_impedance(z, a, h, b):
+    denominator = ((z + (h - a)) * z - v(a)) * z - w(a)
+    return b * z**2 / denominator
+
+
+def nyquist(branches):
+    omega = np.linspace(0, np.pi, 4097)  # Normalized angular frequency.
+    z = np.exp(1j * omega)
+    branch = {(row["circuit"], row["branch"]): branch_impedance(z, row["a"], row["h"], row["b"])
+              for row in branches}
+    common = 1 + branch_impedance(z, 1/3, 0, 1)  # Baseline and pure CPE in Table 2.
+    total = {circuit: common + (branch[circuit, "higher"] + branch[circuit, "lower"])
+             for circuit in ("I", "II")}
+    np.testing.assert_allclose(total["I"], total["II"], rtol=0, atol=2e-13)
+    mid = (len(omega) - 1) // 2
+    change = {pole: branch["II", pole][mid] - branch["I", pole][mid]
+              for pole in ("higher", "lower")}
+    np.testing.assert_allclose(change["higher"], -change["lower"], rtol=0, atol=2e-14)
+
+    fig, ax = plt.subplots(figsize=(6.5, 3.05))
+    fig.subplots_adjust(left=.085, right=.985, bottom=.17, top=.88)
+    ax.plot(total["I"].real, -total["I"].imag, color=blue, lw=2, label="Realization I")
+    # Each index is an exact multiple of one eighth of the positive frequency interval.
+    labels = [(0, r"$\Omega=0$", (-7, 5), "right"), (1, r"$\pi/8$", (2, 6), "left"),
+              (2, r"$\pi/4$", (-2, 7), "center"), (4, r"$\pi/2$", (-3, 7), "right"),
+              (6, r"$3\pi/4$", (-4, 6), "right"), (8, r"$\pi$", (6, 4), "left")]
+    step = (len(omega) - 1) // 8
+    matched = total["II"][[eighth * step for eighth, *_ in labels]]
+    ax.plot(matched.real, -matched.imag, ls="none", marker="o", ms=5.8, mfc="none",
+            mec=red, mew=1.35, label="Realization II", zorder=3)
+    for point, (_, label, offset, align) in zip(matched, labels):
+        ax.annotate(label, (point.real, -point.imag), xytext=offset, textcoords="offset points",
+                    ha=align, va="bottom", fontsize=8.4, color=ink)
+    ax.set(xlabel=r"$\mathrm{Re}\,H$", ylabel=r"$-\mathrm{Im}\,H$",
+           xlim=(-.08, 3.20), ylim=(-.065, 1.39), aspect="equal")
+    ax.set_xticks(np.arange(0, 3.1, .5))
+    ax.set_yticks(np.arange(0, 1.3, .4))
+    ax.tick_params(labelsize=8)
+    ax.spines[["left", "bottom"]].set_color(gray)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, .99), ncol=2, frameon=False,
+              handlelength=2.3, columnspacing=1.6, fontsize=8.2)
+
+    inset = ax.inset_axes([1.38, .28, 1.10, .54], transform=ax.transData)
+    inset.set_facecolor("#f6f8f8")
+    inset.spines[:].set(visible=True, color="#c4cdce", linewidth=.65)
+    inset.axhline(0, color="#c4cdce", lw=.6)
+    inset.axvline(0, color="#c4cdce", lw=.6)
+    inset.set(xlim=(-6.2, 6.2), ylim=(-3.1, 3.1), aspect="equal",
+              xticks=[-4, 0, 4], yticks=[-2, 0, 2])
+    inset.tick_params(length=2, pad=2, labelsize=7, colors=gray)
+    inset.set_xlabel(r"$10^4\,\mathrm{Re}\,\delta H$", fontsize=7.5, labelpad=1)
+    inset.set_ylabel(r"$-10^4\,\mathrm{Im}\,\delta H$", fontsize=7.5, labelpad=1)
+    inset.set_title(r"Branch changes at $\Omega=\pi/2$", fontsize=8, pad=3)
+    for pole, label, offset, align, color in (("higher", "$p$", -2, "top", ink),
+                                              ("lower", "$q$", 2, "bottom", gray)):
+        delta = 1e4 * change[pole]
+        tip = (delta.real, -delta.imag)
+        inset.annotate("", xy=tip, xytext=(0, 0),
+                       arrowprops=dict(arrowstyle="-|>", color=color, lw=1.25,
+                                       mutation_scale=8, shrinkA=0, shrinkB=0))
+        inset.annotate(label, tip, xytext=(0, offset), textcoords="offset points",
+                       ha="center", va=align, fontsize=7.5, color=color)
+    inset.plot(0, 0, "o", ms=3, mfc="white", mec=ink, mew=.85, zorder=5)
+    output(fig, "nyquist")
+
+
 if __name__=="__main__":
     topology();curves()
     vals=example()
     root_exchange(vals)
+    nyquist(vals)
     with (DATA/"half-order.csv").open("w",newline="",encoding="utf8") as f:
         writer=csv.DictWriter(f,fieldnames=list(vals[0]));writer.writeheader();writer.writerows(vals)
     print(json.dumps(vals,indent=1))

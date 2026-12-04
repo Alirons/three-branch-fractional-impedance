@@ -5,7 +5,7 @@
 \usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,xcolor}
 \usepackage[pdfusetitle]{hyperref}
 
-\usepackage{microtype}
+\usepackage{microtype,placeins}
 
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=black,pdfauthor={Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng}}
 
@@ -132,6 +132,14 @@ I & lower & 0.306450 & 0.819810 & 0.006104 & 0.007445 & 163.8355\\
 II & higher & 0.459685 & 0.951941 & 0.063021 & 0.066202 & 15.8678\\
 II & lower & 0.670104 & 1.098607 & 0.005455 & 0.004966 & 183.3086\\
 \bottomrule\end{tabular}\end{table}
+
+Figure~\ref{fig:nyquist} evaluates the two circuits on the unit circle, $z=e^{i\Omega}$ with $\Omega=\omega\Delta$. At $\Omega=\pi/2$ both give $H(i)\simeq 0.816464-0.898441\,i$. From realization I to II the contribution of the branch at $p$ changes by approximately $(4.714-2.033\,i)\times10^{-4}$. The contribution of the branch at $q$ changes by the opposite amount.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=.91\linewidth]{figures/nyquist.pdf}
+\caption{Calculated Nyquist response of the two realizations in Table~\ref{tab:half-order}. The line traces the terminal impedance of realization I for $0\leq\Omega\leq\pi$. Open circles show realization II at the labeled frequencies. The inset shows $\delta H_j=H_j^{\mathrm{II}}-H_j^{\mathrm{I}}$ at $\Omega=\pi/2$, where $H_j$ is the impedance contribution of the resistive branch with positive pole $j=p$ or $q$. Both arrows start at zero.}\label{fig:nyquist}
+\end{figure}
+\FloatBarrier
 
 \section*{5. A sharp bound on realizations with distinct denominators}
 
