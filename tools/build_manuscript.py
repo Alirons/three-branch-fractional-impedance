@@ -31,14 +31,19 @@ def build():
                 raise RuntimeError(f"Unresolved LaTeX output: {pattern}")
         references = re.findall(r"\\bibitem\{([^}]+)\}", source)
         aux = (work / "manuscript.aux").read_text(encoding="utf-8")
-        if len(references) != 30 or set(references) != set(re.findall(r"\\bibcite\{([^}]+)\}", aux)):
-            raise RuntimeError("The compiled bibliography does not match the manuscript.")
+        citations = [key for group in re.findall(r"\\cite\{([^}]+)\}", source)
+                     for key in group.split(",")]
+        compiled = re.findall(r"\\bibcite\{([^}]+)\}\{(\d+)\}", aux)
+        expected = [(key, str(number)) for number, key in enumerate(references, start=1)]
+        if (not references or len(references) != len(set(references))
+                or set(citations) != set(references) or compiled != expected):
+            raise RuntimeError("Citations, bibliography entries and compiled labels disagree.")
         pdf = work / "manuscript.pdf"
         output = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"])
         plain = " ".join(output.decode("utf-8").split())
         for phrase in ("Liangan Liu", "Hongkai Wang", "Yiru Zhang", "Xuequn Cheng",
                        "chengxuequn@ustb.edu.cn", "Introduction", "Conclusions",
-                       "Figure 1", "Figure 2", "Table 1", "Table 2", "[30]"):
+                       "Figure 1", "Figure 2", "Table 1", "Table 2", f"[{len(references)}]"):
             if phrase not in plain:
                 raise RuntimeError(f"Missing in typeset PDF: {phrase}")
         if "??" in plain or "[?]" in plain:
