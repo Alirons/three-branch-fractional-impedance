@@ -4,6 +4,7 @@ All statements use the complete, single-interval, $T=2$ impedance record defined
 
 | Paper | What the kernel checks | Lean sources and declarations |
 | --- | --- | --- |
+| Section 2, Lemma 1 | Necessary and sufficient coefficient test for a resistive cubic with prescribed real roots | [CPEDoubleCancellationImpedance](ChemProofs/CPEDoubleCancellationImpedance.lean), `PhysicalPoleTest`, `physical_pole_test_iff` |
 | Section 3, degree nine | Component recovery from the complete impedance when its reduced denominator has degree nine | [CPECoprimeIdentification](ChemProofs/CPECoprimeIdentification.lean), `identifiable_of_observed_degree`, `identifiable` |
 | Section 3, degree eight | Reduction to the resistive quintic, record equivalence and uniqueness at a repeated negative root | [CPEOcticReduction](ChemProofs/CPEOcticReduction.lean), `octic_to_quintic`; [CPEOcticCriterion](ChemProofs/CPEOcticCriterion.lean), `ambiguity_iff`; [CPEOcticCount](ChemProofs/CPEOcticCount.lean), `repeated_unique` |
 | Section 3, Table 1 and Figure 2 | The surviving pairing, compatible weight ratios and equality of the complete records | [CPEOcticOnlyPair](ChemProofs/CPEOcticOnlyPair.lean), `only_pair`, `weight_ray_iff`, `full_exchange_iff`; [CPEOcticDegree](ChemProofs/CPEOcticDegree.lean), `ambiguity_of_degree_eight` |
