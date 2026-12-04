@@ -65,7 +65,8 @@ def check_references():
               if r["Original batch"] == "Initial 64"}
     assert len(old_numbers) == len(archived) == 64 and origin == old_numbers
     assert sum(r["Original batch"] == "Supplement 11" for r in audit) == 11
-    assert len(audit) == len({r["Canonical DOI"].lower() for r in audit})
+    identifiers = [(r["Canonical DOI"] or r["Evidence URL"]).strip().casefold() for r in audit]
+    assert all(identifiers) and len(audit) == len(set(identifiers))
     assert len(audit) == len({r["Work ID"] for r in audit})
     decisions = {(True, True): "Retained", (True, False): "Removed from manuscript",
                  (False, True): "Added", (False, False): "Screened only"}
@@ -77,6 +78,7 @@ def check_references():
     cited = sorted((r for r in audit if r["Revised reference number"]),
                    key=lambda r: int(r["Revised reference number"]))
     assert len(cited) == len(entries) == len(sections) and cited
+    assert list(sections) == [key for key, _ in entries]
     for n, ((key, doi), row) in enumerate(zip(entries, cited), 1):
         assert int(row["Revised reference number"]) == n and row["Canonical DOI"].lower() == doi.lower()
         assert row["Revised sections"] == ", ".join(sections[key])
