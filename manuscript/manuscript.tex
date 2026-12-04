@@ -45,7 +45,7 @@ Structural identifiability asks which parameters ideal input–output behavior d
 
 Bortner and Sullivant used coefficient counts and factorization to study identifiability of series–parallel LCR networks \cite{Bortner}. Bates et al. computed generic identifiability degrees using numerical algebraic geometry \cite{Bates}. Gross et al. studied the locus of Jacobian rank loss in compartmental coefficient maps \cite{Roth}. Wahlquist et al. analyzed reduced pharmacokinetic transfer functions after one or two pole–zero cancellations \cite{Wahl}. For discrete fractional-order networks, Varalda and Pequito related network identifiability to the identifiability of the subsystems \cite{Varalda}. We count the positive parameter sets for each individual impedance record, including records with shared poles.
 
-Section~3 identifies what can change between two realizations of the same record. Recovery is unique at reduced degree nine. At degree eight with three distinct positive poles, only one reassignment of negative roots can preserve the impedance. Section~4 uses that reassignment to test a single circuit from its two resistive-branch exponents, conductances and weights. The admissible exponent pairs trace two open arcs. Section~5 extends the count to all reduced degrees, including coincident positive poles, under the assumption of pairwise distinct branch denominators within each circuit. The convexity argument of Section~3 enters the upper bound, and the two resistive-branch pairs constructed in Section~4 attain it after a common change of the pure CPE.
+Section~3 identifies what can change between two realizations of the same record. Recovery is unique at reduced degree nine. At degree eight with three distinct positive poles, only one reassignment of negative roots can preserve the impedance. For fixed exponents of a single circuit, Result~2(a) characterizes the conductances and weights that allow this reassignment. Result~2(b) locates all admissible exponent pairs on two open arcs. Section~5 extends the count to all reduced degrees, including coincident positive poles, under the assumption of pairwise distinct branch denominators within each circuit. The convexity argument of Section~3 enters the upper bound, and the two resistive-branch pairs constructed in Section~4 attain it after a common change of the pure CPE.
 
 \section*{2. Finite-memory impedance and positive realizations}
 
@@ -141,15 +141,16 @@ with $\lambda>0$. All four weights are positive. For a given record the observed
 At $p,q,-n,-m,-t$ the common numerator has signs $+,-,+,+,-$, respectively. Thus all five resistive poles remain visible (Fig.~\ref{fig:root-exchange}), although the products of the two cubics are $(z+n)L$ in realization~I and $(z+m)L$ in realization~II. For existence, the half-order construction in Appendix~B satisfies the strict cubic and positivity tests for all four branches. Adding the common baseline and the pure CPE of Table~\ref{tab:half-order}, whose positive pole is distinct from $p$ and $q$, gives two positive realizations of degree eight.
 \end{proof}
 
-\Needspace{9\baselineskip}
+\Needspace{13\baselineskip}
 \section*{4. Exponent arcs and conductances for the root exchange}
 
-\begin{quote}\textbf{Result 2.} Consider degree-eight records with three distinct positive poles. The pairs of resistive-branch exponents of one circuit admitting a second realization for some positive weights form two real-analytic open arcs. Their projections onto the exponent at the higher resistive-branch pole are disjoint. Every point on the arcs has exactly one ordered conductance pair. Elsewhere there are none, including at the three boundary values of the higher-pole exponent.\end{quote}
+Consider the degree-eight records of Result~1 with three distinct positive poles. Order the two resistive branches of one circuit by their positive poles $p>q$. Let $(\alpha,\beta)$ and $(h_1,h_2)$ be their exponents and normalized conductances in that order. A conductance pair is admissible for $(\alpha,\beta)$ if some positive weights allow a second realization of the same impedance.
 
-\begin{proof}[Proof of Result 2]
-Table~1 gives the only admissible exchange at reduced degree eight with three distinct positive poles. To characterize the circuits that realize it, order the two resistive branches of a single circuit by their positive poles $p>q$. Write $\alpha$ for the exponent at $p$ and $\beta$ for the exponent at $q$. For each $(\alpha,\beta)$ we determine the ordered normalized conductances $(h_1,h_2)$ for which some positive weights realize the exchange. For prescribed weights, Eq.~\eqref{eq:exchange-weights} gives the additional ratio test.
+\begin{quote}\textbf{Result 2(a).} \emph{Conductance recovery at fixed exponents.} For each $(\alpha,\beta)\in(0,1)^2$ the set of admissible ordered conductance pairs is empty or a singleton. A pair exists exactly when a shared negative-root magnitude $s>0$ passes the test below. It then equals $(h(\alpha,s),h(\beta,s))$.\end{quote}
 
-Suppose the two resistive branches share a root $-s$, with $s>0$. For either exponent $a$, compare $(z+s)(z-r_a)(z+u_a)$ with $D_{a,h}$. The constant, linear and quadratic coefficients give
+\begin{proof}[Proof of Result 2(a)]
+
+The allocation in Table~\ref{tab:root-allocation} forces the two resistive branches of each realization to share a root $-s$. For either exponent $a$, compare $(z+s)(z-r_a)(z+u_a)$ with $D_{a,h}$. The constant, linear and quadratic coefficients give
 \[
  r_a u_a=\frac{w(a)}{s},\qquad
  s(u_a-r_a)-r_a u_a=-v(a),\qquad h-a=s+u_a-r_a .
@@ -161,13 +162,35 @@ Hence $k_a=u_a-r_a=(w(a)/s-v(a))/s$. Solving for the conductance and the two rem
  u_a=\frac{\sqrt{k_a^2+4w(a)/s}+k_a}{2}.
 \]
 
-Set $p=r_\alpha$, $q=r_\beta$, $j=u_\alpha$, $k=u_\beta$. Require $p>q$ and both conductances positive. If $\alpha>\beta$, require $j<k<s$ and test the cubics $(p;s,k),(q;k,j)$. If $\alpha<\beta$, require $k<s<j$ and test $(p;j,k),(q;j,s)$. Lemma~\ref{lem:cubic-test} decides whether each trial cubic is physical. Equal exponents fail. Appendix~A eliminates all but one scalar variable and proves that at most one candidate survives its inequalities. If that candidate passes the cubic and ordering tests, Eq.~\eqref{eq:exchange-weights} supplies compatible positive weights.
+The root order determines which competing cubics to test. For a cubic $(r;j,k)$ of exponent $a$, the horizontal coordinate on the convex curve of Section~3 is $\xi=1/j+1/k-1/r=3/(2-a)$. Table~\ref{tab:root-allocation} gives $\xi_V<\xi_U<\xi_A$. The secant from $V$ to $B$ has slope $1/(qm)$, greater than the slope $1/(pn)$ from $U$ to $A$. Since the former starts farther left, strict convexity forces it to end farther right. Thus $\xi_B>\xi_A$ and $a_V<a_U<a_A<a_B$.
 
-To locate all admissible exponent pairs, let $c,x$ be the exponents at the same higher pole in realizations I and II, and $g,y$ the corresponding lower-pole exponents. In the physical interior $g<x<c<y$. After the first three cubics have been reconstructed, the GL coefficient condition on the fourth becomes
+Set $p=r_\alpha$, $q=r_\beta$, $j=u_\alpha$, $k=u_\beta$. Require $p>q$ and both reconstructed conductances to be positive. The possible root orders and corresponding competing cubics are
+\[
+\begin{array}{@{}lll@{}}
+ \alpha>\beta & j<k<s & (p;s,k),\ (q;k,j),\\
+ \alpha<\beta & k<s<j & (p;j,k),\ (q;j,s).
+\end{array}
+\]
+Both cubics in the applicable row must pass Lemma~\ref{lem:cubic-test}. Equal exponents are excluded by the strict order above.
+
+For fixed $\alpha,\beta$, Appendix~A expresses $S=s$ and the replacement magnitude $0<Z<S$ in terms of one competing exponent $d_1$. The branch with the larger exponent $b'=\max(\alpha,\beta)$ must satisfy
+\[
+ v(b')=\frac{w(b')}{S}+\frac{w(b')}{Z}-SZ .
+\]
+Between any two candidates satisfying the physical inequalities, both $S$ and $Z$ increase strictly with $d_1$. The right-hand side therefore decreases strictly, while the left-hand side is fixed. At most one candidate from the octic of Appendix~A can pass, fixing $s$ and both conductances.
+
+Conversely, a passing candidate yields the two allocations of Table~\ref{tab:root-allocation}. Equation~\eqref{eq:exchange-weights} supplies compatible positive weights. If the original weights are prescribed, they admit a common positive scale in that equation exactly when their ratio agrees with the two entries for that realization. A common pure CPE can be chosen with its positive pole below $q$, since $D_{\gamma,0}(0)<0$ and $D_{\gamma,0}(q)\to q^3>0$ as its exponent $\gamma\downarrow0$. The five resistive poles remain visible by Section~3. With that pure CPE and a common positive baseline, the record has degree eight and two realizations, one with the specified exponents and the recovered conductances.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{quote}\textbf{Result 2(b).} \emph{Global geometry of the admissible exponents.} The feasible higher-pole exponents $(c,x)$ of realizations I and II trace one decreasing real-analytic open arc. In the exponent plane $(\alpha,\beta)$ of a single circuit, the admissible pairs form two increasing real-analytic open arcs. Their projections onto $\alpha$ are the disjoint intervals $(x_R,c_L)$ and $(c_L,c_R)$. Each $\alpha$ in their union admits exactly one triple $(\beta,h_1,h_2)$. Outside their union, including at all three boundary values, there is none.\end{quote}
+
+\begin{proof}[Proof of Result 2(b)]
+Use $g,y$ for the lower-pole exponents paired with $c,x$, respectively. The exponent order from part~(a) reads $g<x<c<y$. After the first three cubics have been reconstructed, the GL coefficient condition on the fourth becomes
 \[
  \Phi(c,x)=v(y)-\bigl[q(m+t)-mt\bigr]=0 .
 \]
-Appendix~B confines all physical solutions to a strip. Its two boundaries have opposite residual signs at each $c$, and $\partial_x\Phi>0$ at every zero. Each vertical section therefore has exactly one crossing. The implicit function theorem gives an analytic graph $x=X(c)$. The derivative signs and strict root-order tests in Appendix~B restrict its physical part to $c_L<c<c_R$.
+Appendix~B shows that the zeros satisfying the strict cubic and root-order tests give exactly the physical family. It confines all such zeros to a strip. The two boundaries of the strip have opposite residual signs at each $c$, and $\partial_x\Phi>0$ at every zero in the strip. Each vertical section therefore has exactly one crossing. The implicit function theorem gives an analytic graph $x=X(c)$. The derivative signs and strict root-order tests in Appendix~B restrict its physical part to $c_L<c<c_R$.
 
 Along this graph $X$ decreases, $g$ increases and $y$ decreases with $c$. Let $x_R$ denote the limit of $X(c)$ at $c_R$. Projecting onto the exponents of a single circuit gives
 \[
@@ -176,7 +199,7 @@ Along this graph $X$ decreases, $g$ increases and $y$ decreases with $c$. Let $x
  \mathrm{II}\quad &(\alpha,\beta)=(X(c),y), &        &x_R<\alpha<c_L,&       &s=m .
 \end{alignedat}
 \]
-Each arc increases with $\alpha$. Their disjoint ranges and strict monotonicity give at most one point for a prescribed $\alpha$, with conductances $(h(\alpha,s),h(\beta,s))$.
+Each projection gives an increasing graph of $\beta$ against $\alpha$. In realization~I the horizontal coordinate is $c$ itself. In realization~II the strictly decreasing function $X$ fixes one $c$ for each $\alpha$ in its range.
 
 At the left limit $c=x=c_L$ and $m=t$. In the own-circuit plane this gives two distinct excluded limiting points, $(c_L,g_L)$ and $(c_L,y_L)$, where $0.29036<g_L<0.29038$ and $0.68785<y_L<0.68787$. At the right limit $m=n$, $p=q$, $g=x_R$ and $y=c_R$. The two excluded limiting points there are $(c_R,x_R)$ and $(x_R,c_R)$. The thresholds satisfy
 
@@ -184,7 +207,7 @@ At the left limit $c=x=c_L$ and $m=t$. In the own-circuit plane this gives two d
 
 \[0.58833153<c_R<0.58833156 .\]
 
-The strict inequalities $t<m<n$ and $p>q$ exclude all three boundary values of $\alpha$. Thus each fixed $\alpha$ admits either no triple $(\beta,h_1,h_2)$ or exactly one.
+The strict inequalities $t<m<n$ and $p>q$ exclude the limiting points. Thus no $\alpha$ outside the two open intervals is admissible. Inside their union exactly one arc gives $\beta$, and part~(a) supplies its unique ordered conductance pair.
 \end{proof}
 
 \begin{figure}[!htb]\centering\includegraphics[width=.94\linewidth]{figures/index-arcs.pdf}\caption{Two projections of the degree-eight family. Panel A pairs the higher-pole exponents $c$ and $x$ of realizations I and II. Panel B plots the higher- and lower-pole exponents within each circuit. The two filled squares mark the paired realizations of the same impedance in Table~\ref{tab:half-order} at $c=1/2$. Open circles mark excluded endpoints. The dotted line is $\alpha=\beta$.}\label{fig:exponent-arcs}\end{figure}
@@ -253,7 +276,7 @@ If identical resistive denominators are allowed, take weights $u$ and $B-u$ on t
 
 \section*{6. Discussion}
 
-For an exponent pair on either arc of Fig.~\ref{fig:exponent-arcs}B, Result~2 gives the unique conductances that can support a second realization. For a circuit with specified component values, its two resistive weights must also have the ratio in Eq.~\eqref{eq:exchange-weights}. To see what the ratio adds, double only the higher-pole weight in realization~I of Table~\ref{tab:half-order} and keep the denominators fixed. All poles and multiplicities stay the same. The shared negative root is the outermost one, so its two contributions cannot cancel. The required weight ratio now fails and the modified record has a unique realization. Even exact pole positions and multiplicities can therefore agree between a one-realization and a two-realization record.
+Result~2(b) locates the admissible exponent pairs on the two arcs of Fig.~\ref{fig:exponent-arcs}B. For a specified point on either arc, Result~2(a) recovers the unique conductances that can support a second realization. For a circuit with specified component values, its two resistive weights must also have the ratio in Eq.~\eqref{eq:exchange-weights}. To see what the ratio adds, double only the higher-pole weight in realization~I of Table~\ref{tab:half-order} and keep the denominators fixed. All poles and multiplicities stay the same. The shared negative root is the outermost one, so its two contributions cannot cancel. The required weight ratio now fails and the modified record has a unique realization. Even exact pole positions and multiplicities can therefore agree between a one-realization and a two-realization record.
 
 A cancellation can also lower the observed degree in a uniquely realizable circuit. The three triples $(a,h,b)=(1/2,49/48,15),(5/6,173/144,2),(1/3,0,1)$ yield a unique realization although opposite residues cancel at $z=-1/3$. For records from the class with one cancelled simple negative pole and three distinct positive poles, at most one realization can itself contain a cancellation of that type. When such a record has a second realization, its two resistive branches instead share both visible negative roots. If the visible resistive poles are $p,q,-n,-m$, the second realization exists exactly when both $(p;n,m)$ and $(q;n,m)$ pass the cubic test of Lemma~\ref{lem:cubic-test}. Their weights then follow from the positive-pole residues. Result 3 permits both mechanisms and all reduced degrees.
 
@@ -285,7 +308,7 @@ After clearing positive factors, every physical candidate is a root of the octic
 
 \[\hspace{24pt} -(2-a)^2(2-d_1)^2J^3 .\]
 
-Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in Section 4 decides existence exactly.
+Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in the proof of Result~2(a) decides existence exactly.
 
 \section*{Appendix B. Continuation and bounds for the exponent arcs}
 
@@ -303,7 +326,7 @@ The first two cubics share the positive root $p$ and negative root $-n$, so $K=p
 
 The analytic exclusions confine every physical zero to $1/6<x<1/2$, $x<c<9/10$, $J>1/100$. For instance $G'(x)<0$ because $x$ is its larger physical root. The inequalities $m<1/2$ and $P/S<m$ would give $G'(x)>0$ for $x\leq1/6$. The formula for $m=S(x,c)$ in Appendix A similarly excludes $x\geq1/2$. Two other necessary bounds aid pruning. The two lower-pole cubics give $1/t-1/n=3/(2-y)-3/(2-g)<3/2$. The other root of the quadratic for $g$ exceeds 1, whereas $g<1/2$, so $L^2-4E>1/4$. On the resulting rectangle the interval proof discards boxes by violated necessary conditions, by direct residual bounds, or by a center value with derivative bounds. It retains all remaining boxes inside $0.47\leq c\leq0.60$, $|x-(0.91-0.9c)|\leq0.002$. Outward-rounded fixed-point rationals of mesh $10^{-16}$ and integer square-root bounds are used. The full cover has 2,288 leaves. A second cover has 128 leaves in the strip, with 26 and 23 segments on its lower and upper boundaries.
 
-The strip has opposite residual signs on its two boundaries. Every possible zero has $\partial_x\Phi>0$, so each vertical section has one zero. Indeed, a compact set of simple zeros is finite and two successive upward crossings are impossible. Analytic implicit continuation gives $X(c)$. Along this graph the signs are $X'<0$, $g'>0$, $y'<0$, $(n-m)'<0$ and $(p-q)'<0$, with the remaining strict physical tests satisfied wherever required. The left endpoint is the isolated solution of $\Phi(c,c)=0$. On the right, $x_R$ is the isolated root of $12x^3-36x^2+33x-8=0$ in the interval of Section 4. At that $x$, $c_R$ solves $S(x,c)=2w'(x)/v'(x)$ with $S$ as in Appendix A. Substitution gives $n=m$, $p=q$, $g=x_R$ and $y=c_R$ simultaneously. The signs determine exactly the open physical subarc.
+The strip has opposite residual signs on its two boundaries. Every possible zero has $\partial_x\Phi>0$, so each vertical section has one zero. Indeed, a compact set of simple zeros is finite and two successive upward crossings are impossible. Analytic implicit continuation gives $X(c)$. Along this graph the signs are $X'<0$, $g'>0$, $y'<0$, $(n-m)'<0$ and $(p-q)'<0$, with the remaining strict physical tests satisfied wherever required. The left endpoint is the isolated solution of $\Phi(c,c)=0$. On the right, $x_R$ is the isolated root of $12x^3-36x^2+33x-8=0$ in the interval in the proof of Result~2(b). At that $x$, $c_R$ solves $S(x,c)=2w'(x)/v'(x)$ with $S$ as in Appendix A. Substitution gives $n=m$, $p=q$, $g=x_R$ and $y=c_R$ simultaneously. The signs determine exactly the open physical subarc.
 
 An independent narrow-band certificate checks every $0.49\leq c\leq0.51$. With $\delta=c-1/2$ the zero lies within $0.000006$ of $0.45968535-0.90974\delta+0.118\delta^2$. The kernel checks 625 subintervals, including $\partial_x\Phi>13/5$ and feasibility throughout the band. A separately implemented rational-interval calculation uses 1,250 subintervals. The global proof above provides the exclusion outside this narrow band. Figure~\ref{fig:exponent-arcs} uses 221 floating-point sections solely to render the two projections. Its CSV contains those sections, and the half-order table is independently reconstructed from the same algebraic root.
 
