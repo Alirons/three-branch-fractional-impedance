@@ -1,0 +1,92 @@
+name: Verify circuit results
+on:
+  push:
+    paths:
+      - 'ChemProofs*'
+      - 'ChemProofs/**'
+      - 'lake*'
+      - 'lean-toolchain'
+      - 'tools/**'
+      - 'data/**'
+      - 'literature/survey.csv'
+      - 'manuscript/manuscript.tex'
+      - 'requirements.txt'
+      - '.github/workflows/verify.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - uses: actions/cache@v5
+        id: mathlib
+        with:
+          path: .lake/packages
+          key: mathlib-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ hashFiles('ChemProofs/*.lean') }}
+          restore-keys: mathlib-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
+      - name: Fetch the imported mathlib modules
+        if: steps.mathlib.outputs.cache-hit != 'true'
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          modules = set()
+          for path in Path('ChemProofs').glob('*.lean'):
+              modules.update(re.findall(r'(?m)^(?:public )?import (Mathlib[.\w]*)', path.read_text(encoding='utf-8')))
+          subprocess.run(['lake', 'exe', 'cache', 'get', *sorted(modules)], check=True)
+          PY
+      - uses: actions/cache@v5
+        with:
+          path: .lake/build
+          key: circuit-proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'ChemProofs.lean', 'ChemProofs/*.lean') }}
+      - name: Check the shared-pole bound and the interval certificates
+        run: |
+          lake build ChemProofs.CPESharedPositiveSharp
+          lake build ChemProofs.CPEOcticNarrowFamily
+          lake build ChemProofs.CPEOcticSectionChecks ChemProofs.CPEOwnEndpointBounds
+          lake build ChemProofs.CPEOcticAnalysis
+      - name: Compile the complete project
+        run: lake build
+
+  data-and-certificates:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Check archived data and the citation map
+        run: python -B tools/check_data.py
+      - name: Check exact algebraic examples
+        run: |
+          python -B tools/check_cpe_coprime_identification.py
+          python -B tools/check_cpe_two_cancellations.py
+          python -B tools/check_cpe_cancellation_ambiguity.py
+          python -B tools/check_cpe_octic.py
+      - name: Check global and narrow-band enclosures
+        run: |
+          python -B tools/certify_arcs.py
+          python -B tools/check_cpe_octic_family.py
+          python -B tools/check_cpe_octic_distribution.py
+      - name: Reproduce the Lean certificate files
+        run: |
+          python -B tools/make_cpe_octic_cover.py
+          git diff --exit-code -- ChemProofs/CPEOcticCoverData.lean 'ChemProofs/CPEOcticCoverPart*.lean' ChemProofs/CPEOcticGlobalChecks.lean
+      - name: Regenerate the two figures
+        run: python -B tools/make_figures.py

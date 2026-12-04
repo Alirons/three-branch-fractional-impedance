@@ -1,0 +1,139 @@
+"""Reproduce both figures and the half-order circuit table from the scalar equations."""
+from pathlib import Path
+import csv
+import json
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from scipy.optimize import brentq
+from matplotlib.patches import Rectangle
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "manuscript" / "figures"
+DATA = ROOT / "data"
+OUT.mkdir(parents=True, exist_ok=True)
+DATA.mkdir(exist_ok=True)
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42,
+                     "axes.spines.top": False, "axes.spines.right": False})
+blue, red, ink, gray = "#0b6070", "#aa462d", "#182936", "#52636d"
+
+def v(a):
+    return a*(1-a)/2
+
+def w(a):
+    return (2-a)*v(a)/3
+
+def family(c, x):
+    J = 3*(c+x)-2-c*c-c*x-x*x
+    K = 2*v(c)*v(x)/J
+    e = 3*K*(1-c-x)/J
+    n = (e+np.sqrt(e*e+4*K))/2
+    p = n-e
+    t, m = w(c)/K, w(x)/K
+    P, S = n*m, n+m
+    L, E = 3-3*P/S-x, 6*P*P/(S*x)
+    g = (L-np.sqrt(L*L-4*E))/2
+    q = (v(g)+P)/S
+    V = q*(m+t)-m*t
+    y = 2-3*q*m*t/V
+    return dict(c=c,x=x,n=n,p=p,t=t,m=m,g=g,q=q,y=y,residual=v(y)-V)
+
+def section(c):
+    line = .91-.9*c
+    x = brentq(lambda x: family(c,x)["residual"], line-.002,line+.002, xtol=1.e-15)
+    return family(c,x)
+
+def h(a,r,i,j):
+    return a+i+j-r
+
+def example():
+    A=section(.5)
+    p,q,t,m,n=(A[k] for k in ("p","q","t","m","n"))
+    specs=[("I","higher",A["c"],p,n,t,(p+t)*(n-t)),
+           ("I","lower",A["g"],q,n,m,(q+n)*(m-t)),
+           ("II","higher",A["x"],p,n,m,(p+m)*(n-t)),
+           ("II","lower",A["y"],q,m,t,(q+t)*(m-t))]
+    values=[]
+    for circuit, branch, a,r,i,j,b in specs:
+        conductance=h(a,r,i,j)
+        assert abs(v(a)-(r*(i+j)-i*j))<1.e-12 and abs(w(a)-r*i*j)<1.e-12
+        values.append(dict(circuit=circuit,branch=branch,a=a,h=conductance,b=b,
+                           R=b/conductance,Q=1/b,r=r,i=i,j=j))
+    def summed(z, pair):
+        return sum(d["b"]/((z-d["r"])*(z+d["i"])*(z+d["j"])) for d in pair)
+    for z in (1+2j,-1.2j,.2+.7j,1.1,2.4):
+        assert abs(summed(z,values[:2])-summed(z,values[2:])) < 1.e-12
+    assert .306449<A["g"]<.306452 and .463120<n<.463122
+    assert .984613<values[0]["h"]<.984615 and .819807<values[1]["h"]<.819813
+    share=brentq(lambda a:p**3-a*p*p-v(a)*p-w(a),0,1)
+    assert .07728775 < share < .07728777
+    return values
+
+def output(fig, name):
+    for ext in ("pdf","png"):
+        fig.savefig(OUT/(name+"."+ext), dpi=255, bbox_inches="tight", pad_inches=.06, facecolor="white")
+    plt.close(fig)
+
+def topology():
+    fig, ax = plt.subplots(figsize=(6.55,1.72))
+    ax.set_aspect("equal")
+    ax.axis("off")
+    def wire(x,y,X,Y):
+        ax.plot([x,X],[y,Y],color=ink,lw=1.55,solid_capstyle="butt")
+    def component(x,y,label,width,accent):
+        ax.add_patch(Rectangle((x-width/2,y-.18),width,.36,facecolor="white",edgecolor=accent,lw=1.5,zorder=3))
+        ax.text(x,y,label,ha="center",va="center",color=accent,fontsize=9,zorder=4)
+    wire(0,0,1,0);component(.65,0,r"$R_\infty$",.65,ink)
+    for left,a in [(1.35,1),(3.65,2)]:
+        right=left+1.7
+        for y,label,col in [(.41,rf"$R_{a}$",ink),(-.41,rf"$Q_{a},a_{a}$",blue)]:
+            wire(left,y,right,y);component((left+right)/2,y,label,.88,col)
+        for x in (left,right):
+            wire(x,-.41,x,.41)
+            ax.plot(x,0,"o",ms=3,color=ink)
+    wire(1,0,1.35,0);wire(3.05,0,3.65,0);wire(5.35,0,7.3,0)
+    component(6.35,0,r"$Q_3,a_3$",.95,blue)
+    for x in (0,7.3):
+        ax.plot(x,0,marker="o",mfc="white",mec=ink,ms=5,mew=1.2)
+    ax.text(2.2,-.88,r"$R_1\parallel\mathrm{CPE}_1$",ha="center",color=gray)
+    ax.text(4.5,-.88,r"$R_2\parallel\mathrm{CPE}_2$",ha="center",color=gray)
+    ax.text(6.35,-.88,"pure CPE",ha="center",color=gray)
+    ax.set(xlim=(-.14,7.42),ylim=(-1.06,.83))
+    output(fig,"circuit")
+
+def curves():
+    cL=brentq(lambda c: family(c,c)["residual"],.47891873586,.47891873588)
+    cR=brentq(lambda c: section(c)["n"]-section(c)["m"],.58833153,.58833156)
+    grid=[section(c) for c in np.linspace(cL,cR,221)]
+    with (DATA/"curves.csv").open("w",newline="",encoding="utf8") as f:
+        wr=csv.DictWriter(f,fieldnames=list(grid[0]))
+        wr.writeheader();wr.writerows(grid)
+    fig,(ax,bx)=plt.subplots(1,2,figsize=(6.8,3.05),gridspec_kw={"width_ratios":[1,1.22]})
+    fig.subplots_adjust(wspace=.43,left=.095,right=.985,bottom=.20,top=.90)
+    c,x,g,y=([row[k] for row in grid] for k in ("c","x","g","y"))
+    def trace(ax,X,Y,color,ls="-"):
+        ax.plot(X,Y,color=color,ls=ls,lw=2.25)
+        ax.plot([X[0],X[-1]],[Y[0],Y[-1]],"o",mfc="white",mec=color,mew=1.5,ms=5)
+    trace(ax,c,x,ink);ax.set(xlabel=r"Index $c$ in circuit I",ylabel=r"Index $x$ in circuit II",
+                             xlim=(.468,.60),ylim=(.365,.493))
+    ax.set_title("A   Across two circuits",loc="left",fontsize=10,fontweight="bold")
+    bx.plot([.365,.61],[.365,.61],color="#acb2b5",ls=":",lw=1)
+    trace(bx,c,g,blue);trace(bx,x,y,red,"--")
+    cut=section(.5)
+    for px,py,color in [(cut["c"],cut["g"],blue),(cut["x"],cut["y"],red)]:
+        bx.plot(px,py,"s",ms=4,color=color)
+    bx.text(.525,.305,"I",color=blue,fontweight="bold");bx.text(.421,.675,"II",color=red,fontweight="bold")
+    bx.set(xlabel=r"Higher-pole index $\alpha$",ylabel=r"Lower-pole index $\beta$",
+           xlim=(.365,.609),ylim=(.26,.715))
+    bx.set_title("B   Within one circuit",loc="left",fontsize=10,fontweight="bold")
+    for a in (ax,bx):
+        a.grid(alpha=.17,lw=.6);a.tick_params(labelsize=8);a.spines[["left","bottom"]].set_color(gray)
+    output(fig,"index-arcs")
+
+if __name__=="__main__":
+    topology();curves()
+    vals=example()
+    with (DATA/"half-order.csv").open("w",newline="",encoding="utf8") as f:
+        writer=csv.DictWriter(f,fieldnames=list(vals[0]));writer.writeheader();writer.writerows(vals)
+    print(json.dumps(vals,indent=1))

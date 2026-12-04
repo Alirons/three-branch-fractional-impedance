@@ -1,0 +1,35 @@
+# Verifying the results
+
+All statements use the complete, single-interval, $T=2$ impedance record defined in Section 2. Exchanging the two resistive branches counts as the same realization. Use the hypotheses of the indicated result when applying a declaration.
+
+| Paper | What the kernel checks | Lean sources and declarations |
+| --- | --- | --- |
+| Section 3, degree nine | Recovery from a reduced degree-nine denominator | [CPECoprimeIdentification](ChemProofs/CPECoprimeIdentification.lean), `identifiable_of_observed_degree`, `identifiable` |
+| Section 3, degree eight | Reduction to the resistive quintic, record equivalence and uniqueness at a repeated negative root | [CPEOcticReduction](ChemProofs/CPEOcticReduction.lean), `octic_to_quintic`; [CPEOcticCriterion](ChemProofs/CPEOcticCriterion.lean), `ambiguity_iff`; [CPEOcticCount](ChemProofs/CPEOcticCount.lean), `repeated_unique` |
+| Section 3 and Table 1 | The surviving pairing, compatible weight ratios and equality of the complete records | [CPEOcticOnlyPair](ChemProofs/CPEOcticOnlyPair.lean), `only_pair`, `weight_ray_iff`, `full_exchange_iff`; [CPEOcticDegree](ChemProofs/CPEOcticDegree.lean), `ambiguity_of_degree_eight` |
+| Section 4 and Appendix A | The one-variable test for supplied exponents, recovery of conductances and existence of a completed positive circuit | [CPEOwnExponents](ChemProofs/CPEOwnExponents.lean), `conductances_unique`, `from_record`, `to_record`; [CPEOwnRealization](ChemProofs/CPEOwnRealization.lean), `realize_conductances`; [CPEOwnEliminantBounds](ChemProofs/CPEOwnEliminantBounds.lean), `eliminant_degree` |
+| Section 4 and Appendix B | Global physical arcs, admissible higher-pole exponents, endpoint degeneracies and directions of the two projections | [CPEOcticDistribution](ChemProofs/CPEOcticDistribution.lean), `physical_distribution`, `branch_directions`; [CPEOcticPhysicalArc](ChemProofs/CPEOcticPhysicalArc.lean), `own_arcs`, `alpha_range`, `unique_components` |
+| Table 2 and Appendix B | Half-order section, endpoint isolations and a separate closed-band proof for $0.49\le c\le0.51$ | [CPEOcticDistribution](ChemProofs/CPEOcticDistribution.lean), `half_order_unique`; [CPEOcticSectionChecks](ChemProofs/CPEOcticSectionChecks.lean); [CPEOwnEndpointBounds](ChemProofs/CPEOwnEndpointBounds.lean); [CPEOcticNarrowFamily](ChemProofs/CPEOcticNarrowFamily.lean), `narrow_family`, `narrow_analytic_branch` |
+| Section 5 and Appendix C | The upper bound with pairwise different denominators and attainment with actual positive-pole sharing | [CPEGlobalCount](ChemProofs/CPEGlobalCount.lean), `at_most_two_distinct_denominators`; [CPESharedPositiveSharp](ChemProofs/CPESharedPositiveSharp.lean), `two_attained_shared_positive` |
+
+The denominator question in Section 4 asks whether compatible positive weights exist. Applying the result to an already specified circuit requires checking its weight ratio against the ray in Section 3. The last paragraph of Section 5 exhibits the continuum obtained by splitting a fixed weight between two identical resistive denominators.
+
+## Build the Lean project
+
+```sh
+lake exe cache get
+lake build
+```
+
+The [entry point](ChemProofs.lean) imports the results above and their analytic dependencies. To compile an individual target, use, for example, `lake build ChemProofs.CPEOcticDistribution` or `lake build ChemProofs.CPESharedPositiveSharp`. The [verification workflow](.github/workflows/verify.yml) builds the standalone project with the pinned versions.
+
+## Independently reproduce the enclosures
+
+From the root, run `python3 tools/certify_arcs.py` with Python 3. The program encloses reals between multiples of $10^{-23}$ using directed integer rounding and integer square roots. It starts with the outer rectangle derived in Appendix B and checks the physical exclusions, strip boundaries, transversality, monotonicity, endpoint isolators, half-order bounds and closed narrow band.
+
+| Calculation | Outer cover | Strip cover | Lower / upper strip edges |
+| --- | ---: | ---: | ---: |
+| Independent Python verification | 33,321 leaves | 76,306 leaves | 256 / 256 intervals |
+| Certificate consumed by Lean | 2,288 leaves | 128 leaves | 26 / 23 intervals |
+
+The independent narrow-band check uses 1,250 subintervals. The formal narrow-band proof uses 625. To regenerate the discrete input for the Lean global covers, run `python3 tools/make_cpe_octic_cover.py` and compare `CPEOcticCoverData.lean`, the `CPEOcticCoverPart*.lean` files and `CPEOcticGlobalChecks.lean` with the checked-in versions. The generator proposes the subdivisions. Lean checks their mathematical meaning.

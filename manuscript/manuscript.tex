@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=25mm]{geometry}
+
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+
+\usepackage{microtype}
+
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=black,pdfauthor={Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng}}
+
+\setlength{\parindent}{1.2em}
+
+\setlength{\emergencystretch}{2em}
+
+\title{How many parameter sets give the same impedance in a three-branch fractional circuit?\\[.5em]\large Exact recovery and ambiguity for a finite-memory Grünwald–Letnikov model}
+
+\author{Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng\textsuperscript{*}\\
+{\small Institute for Advanced Materials and Technology,}\\
+{\small University of Science and Technology Beijing, Beijing, 100083, China}\\
+{\small \textsuperscript{*}Corresponding author\quad\href{mailto:chengxuequn@ustb.edu.cn}{chengxuequn@ustb.edu.cn}}}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}A zero fitting error need not identify the component values of a prescribed electrochemical equivalent circuit. We study a series resistance, two resistor–constant-phase-element branches and one pure constant-phase element, observed through their entire noiseless discrete transfer function at one known sampling interval. For the finite-memory Grünwald–Letnikov model with memory index $T=2$, we obtain three results. First, a reduced denominator of degree nine determines every component up to exchange of the resistive branches. At degree eight with three distinct positive poles, every ambiguity comes from one exchange of negative roots. Second, the compatible exponent pairs of a single circuit form two open arcs. Even fixing only the exponent at the higher resistive-branch pole leaves at most one lower-pole exponent and one ordered pair of normalized conductances that admit ambiguity. Third, at every reduced degree, distinct branch denominators permit at most two realizations. Two are attainable even when branches share a positive pole. The exponent criterion tests for the existence of positive weights. For a fully specified circuit an additional weight-ratio test is necessary and sufficient. The counted objects are parameter sets in one prescribed discrete circuit model.\end{abstract}
+
+\noindent\textbf{Keywords}\quad Electrochemical impedance spectroscopy \textperiodcentered{} constant-phase element \textperiodcentered{} structural identifiability \textperiodcentered{} equivalent circuit \textperiodcentered{} pole cancellation
+
+\section*{1. Introduction}
+
+An impedance fit can return two different resistances and two different constant-phase exponents for the same two apparent relaxation processes. With finite, noisy data, this can reflect limited resolution. A prior question is whether the parameter sets could give exactly the same response at every frequency of an idealized model. If they could, collecting more precise readings of that same response would leave the ambiguity intact. We ask this question with the circuit connections, the sampling interval and the finite-memory law fixed. The observable is the reduced rational transfer function. An internal branch pole need not appear in it.
+
+A resistor in parallel with a constant-phase element (CPE) is a standard representation of a dispersed interfacial response \cite{Brug,Sacc}. Yang et al. drew precisely the series topology used here in their Fig. 2 and used a simplified circuit for the estimation stage \cite{Yang}. Three unknown fractional orders have also appeared in sensitivity and identification studies \cite{Zhou}. Berthier et al. studied when different continuous-frequency CPE circuits have identical impedances. Poihipi et al. revisited that comparison for battery circuits \cite{Berthier1,Poihipi}. George et al. explicitly enumerated equivalent resistor–capacitor circuits using pole and zero information \cite{georgeFull}. Thus both the physical topology and enumeration of electrical equivalents have precedents.
+
+Structural identifiability asks what ideal input–output behavior determines about parameters \cite{Bellman,Ljung}. For battery models, integer-order Randles and other equivalent circuits already have identifiability results that account for exchanging branches \cite{AlaviRC,Grandjean}. For Grünwald–Letnikov (GL) models, Alavi et al. wrote the multibranch transfer function and established coefficient relations for one and two branches \cite{Alavi}. Soleymani Aghdam et al. derived algebraic coefficient tests for a two-CPE impedance model including a diffusion term, and identified higher-order models as a further problem \cite{Aghdam}. When branch denominators have a common factor, the measured denominator may be smaller than their product. A coefficient of the unreduced product is then unavailable until its missing factor has been recovered.
+
+Factor assignments already enter identifiability proofs for viscoelastic networks and series–parallel LCR systems \cite{Mahdi,Bortner}. Numerical algebraic geometry computes generic identifiability degrees, and singular parameter loci have been analyzed in compartmental models \cite{Bates,Roth}. Wahlquist et al. treated actual pole–zero cancellations in reduced pharmacological transfer functions \cite{Wahl}. Varalda and Pequito obtained network-level conditions for discrete fractional-order systems under specified actuation and measurement assumptions \cite{Varalda}. These results motivate asking for the cardinality of the positive parameter set above each exact record, including a record on a pole-collision locus.
+
+Our first result identifies the change from unique recovery at degree nine to a single admissible exchange at degree eight. Our second resolves where that exchange occurs in the exponents and conductances of one circuit. Our third gives a sharp bound on the number of realizations for every reduced degree, even after positive poles coalesce. The third result counts realizations without requiring the degree-eight description to apply at other degrees.
+
+\section*{2. Circuit, observation and counting convention}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/circuit.pdf}\caption{Circuit connections. Each labeled fractional element has coefficient $Q_i$ and exponent $a_i$. The two resistive branches can exchange labels. The pure CPE and the baseline have distinct roles.}\end{figure}
+
+A branch of exponent $0<a<1$ and CPE coefficient $Q>0$ has weight $b=\Delta^a/Q$ at the known sampling interval $\Delta>0$. Its normalized conductance is $h=b/R$ when a parallel resistor $R>0$ is present. The pure CPE has $h=0$. With a positive series resistance $d$, the fixed $T=2$ truncation gives
+
+\[H(z)=d+z^2 F(z),\qquad F(z)=\sum_{i=1}^{3}\frac{b_i}{D_{a_i,h_i}(z)} .\]
+
+\[D_{a,h}(z)=z^3+(h-a)z^2-v(a)z-w(a),\quad v(a)=\frac{a(1-a)}{2},\quad w(a)=\frac{(2-a)v(a)}{3}.\]
+
+Here $z$ is the discrete transfer variable. The positive and negative poles below are real roots in the $z$-plane. They are distinct from a measurement frequency or an electrochemical time constant. The GL index fixes the memory law. It imposes no two-sample observation rule. Equality throughout the paper means equality as rational functions. Interchanging the two resistive branches counts as one realization. A change of exponent, resistance or CPE coefficient surviving that interchange constitutes a different realization. For fixed $\Delta$ the inverse conversion is $R=b/h$ and $Q=\Delta^a/b$.
+
+The baseline is $H(\infty)=H(0)=d$. Since $D(0)=-w(a)<0$, multiplication by $z^2$ cannot change the finite pole multiset of $F$. Each $D$ has exactly one positive root $r$, which is simple, since $D(z)/z^2=z+h-a-v/z-w/z^2$ increases strictly for $z>0$. For a pure branch, $4aw-v^2=a^2(1-a)(13-5a)/12>0$ implies $D(-u)<0$ for $u>0$. The remaining pure-branch roots are therefore a nonreal conjugate pair.
+
+It helps to compare a common-order circuit. For any fixed GL index $T\geq 2$, all branches of common order $a$ have denominators $P_T(z)+hz^T$. Write $H=d+A z^T+B z^{T+1}+\cdots$. If $c_0=a$ and $c_j=(j-a)c_{j-1}/(j+1)$, then $-A/B=c_T/c_{T-1}=(T-a)/(T+1)$. The record determines $a$. In the variable $P_T(z)/z^T$, the remaining terms are simple fractions $b/(P_T(z)/z^T+h)$. Partial fractions determine the total weight at each distinct $h$. Alavi et al. give the multibranch model, and Santoni et al. explicitly discuss permutation and coalescence of identical continuous-frequency branches \cite{Alavi,Guide}. Independent exponents remove this common change of variable.
+
+\section*{3. Reading uniqueness and the admissible exchange from the response}
+
+\begin{quote}\textbf{Result 1.} A physically realizable record of reduced degree nine has one realization. At reduced degree eight with three distinct positive poles, it has one or two. A repeated negative pole forces one. Every two-realization record in that class has the root allocation in Table 1, and that allocation occurs for positive components.\end{quote}
+
+To see the degree-nine statement, put $P=D_1D_2D_3$ and $N=\sum_i b_i P/D_i$. Pairwise coprimality gives $N=b_iP/D_i$ modulo $D_i$, so there is no common divisor of $N,P$. Conversely a shared factor lowers the degree of the least common multiple. At degree nine every competing realization has exactly the same product $P$ and numerator $N$. If two branch cubics in competing factorizations share a factor $K$ of degree at least two, write them as $KA_0,KU_0$. Reducing the two expressions for the numerator modulo $K$ after removing the shared factor from the product identity gives $K\mid bU_0-cA_0$, where $b,c$ are their weights. The residual factors have degree at most one, hence $b=c$ and the cubics coincide. The pure branch supplies an irreducible real quadratic in any factorization. Remove the matched term. Three factors counted with multiplicity from either remaining cubic are distributed across two coprime cubics, so one shares degree at least two. The last term follows by subtraction. Reading the cubic coefficients recovers $a=2-3w/v$ and $h$. This argument includes a repeated root within an individual branch.
+
+At degree eight the least common denominator has degree eight as well. A degree-nine product with coprime factors could not reduce at all. With three distinct positive poles the single common factor must be a negative root of the two resistive branches. It stays visible in their sum. After the pure branch is removed, the monic denominator is $(z-p)(z-q)\prod_{\nu=1}^3(z+s_\nu)$ with $p>q>0$, $s_\nu>0$, and the numerator $N_2$ is quadratic. If $i,j$ are the magnitudes omitted by the higher- and lower-pole cubics, the numerator must take the form
+
+\[N_2(z)=u(z-q)(z+i)+v_0(z-p)(z+j).\]
+
+Evaluating at $p,q$ fixes $u=N_2(p)/[(p-q)(p+i)]$ and $v_0=N_2(q)/[(q-p)(q+j)]$. Their sum must equal the leading coefficient of $N_2$. These three observations determine the quadratic identically. For a trial cubic $(r;j,k)=(z-r)(z+j)(z+k)$, set $V=r(j+k)-jk$, $W=rjk$. The exact feasibility test requires $V>0$, $0<a=2-3W/V<1$, $2V=a(1-a)$ and $h=a+j+k-r>0$.
+
+\begin{table}[htbp]\centering\caption{Unique root allocation in a degree-eight double realization with three distinct positive poles. The notation $(r;j,k)$ denotes the roots $r,-j,-k$.}\small\begin{tabular}{@{}lll@{}}\toprule
+Positive pole & Realization I & Realization II\\\midrule
+$p$ (higher) & $A=(p;n,t)$ & $U=(p;n,m)$\\
+$q$ (lower) & $V=(q;n,m)$ & $B=(q;m,t)$\\
+\bottomrule\end{tabular}\end{table}
+
+Why does only one exchange survive? The physical cubics lie on a strictly convex curve in reciprocal-root coordinates. With $X=1/j+1/k-1/r$ and $Y=1/(rjk)$ the GL coefficients give
+
+\[Y=f(X)=\frac{X^3}{(X-3/2)(3-X)},\qquad 3/2<X<3 .\]
+
+The leading-coefficient test requires opposite changes in the two omitted magnitudes between different solutions. Strict convexity excludes assigning the same two negative roots to both positive poles and then enlarging the unshared magnitude at the lower pole. For the remaining reversed ordering $t<n<m$, let $P=1/p$, $Q=1/q$, $N=1/n$, $M=1/m$, $d_0=Q-P>0$, $e=N-M>0$. The divided differences of $f$ for the four candidate cubics require $PN-QM>P(2d_0+e)$, whereas direct subtraction gives $PN-QM=Pe-Md_0$. The appendix gives the bounds behind this exclusion. For a repeated negative magnitude the only competing assignments would attach the repeated pair first to $p$ and then to $q$, which violates the same convexity constraint.
+
+For the surviving ordering $0<t<m<n$, equality of the two numerators fixes all four weights up to a common scale. In the order $A,V,U,B$ of Table 1 they are
+
+\[\lambda\big((p+t)(n-t),\ (q+n)(m-t),\ (p+m)(n-t),\ (q+t)(m-t)\big),\qquad \lambda>0 .\]
+
+The equality follows by evaluating at $p,q$ and comparing leading coefficients. Conversely these weights give identical quadratic numerators. At $p,q,-n,-m,-t$ their common numerator has signs $+,-,+,+,-$, respectively. All five resistive poles remain visible. An identical pure branch with a third positive pole and any common baseline complete the two octic realizations.
+
+\section*{4. Which exponents of one circuit admit a second realization?}
+
+Order the two resistive branches by their positive poles $p>q$. Let $\alpha$ be the exponent at $p$ and $\beta$ the exponent at $q$ in the same circuit. First fix only these exponents and ask which ordered $(h_1,h_2)$ permit some positive weights giving an octic double realization. If the weights are already specified, they must pass the ratio in Section 3 as well. Both questions can be answered without fitting a response.
+
+For a possible shared negative root $-s$, $s>0$, define
+
+\[k_a=\frac{w(a)/s-v(a)}{s},\qquad h(a,s)=a+s+k_a .\]
+
+\[r_a=\frac{\sqrt{k_a^2+4w(a)/s}-k_a}{2},\qquad u_a=\frac{\sqrt{k_a^2+4w(a)/s}+k_a}{2}.\]
+
+These formulas give the unique trial factorization $D_{a,h}=(z+s)(z-r_a)(z+u_a)$. Set $p=r_\alpha$, $q=r_\beta$, $j=u_\alpha$, $k=u_\beta$. Require $p>q$ and both conductances positive. If $\alpha>\beta$, require $j<k<s$ and test the cubics $(p;s,k),(q;k,j)$. If $\alpha<\beta$, require $k<s<j$ and test $(p;j,k),(q;j,s)$. The cubic test is the one in Section 3. Equal exponents fail. This is a one-variable test with known inputs. Appendix A gives a polynomial that isolates its only possible candidate.
+
+\begin{quote}\textbf{Result 2.} The admissible exponent pairs of one circuit lie on two real-analytic open arcs. Their projections onto the higher-pole exponent are disjoint. Every point on either arc has exactly one ordered conductance pair. Elsewhere there are none, including at the three boundary values of the higher-pole exponent.\end{quote}
+
+Use $c$ and $x$ for the exponents at the same higher pole in realizations I and II, respectively. The lower-pole exponents are $g$ and $y$. In the physical interior $g<x<c<y$. There is one decreasing analytic function $x=X(c)$, for $c_L<c<c_R$, in these across-realization coordinates. Expressed in the coordinates of a single circuit, realization I traces $(c,g)$ with $c_L<\alpha<c_R$. Realization II traces $(X(c),y)$ with $x_R<\alpha<c_L$, where $X(c_R)=x_R$ denotes the limiting value. Both own-circuit arcs increase as a function of $\alpha$. In I use the shared magnitude $s=n$ and in II use $s=m$. The conductances on either arc are exactly $(h(\alpha,s),h(\beta,s))$. Thus specifying $\alpha$ alone gives either no triple or exactly one triple $(\beta,h_1,h_2)$.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/index-arcs.pdf}\caption{Two projections of the same exact degree-eight family. Panel A pairs the exponents at the higher pole across realizations. Panel B pairs the exponents of the two resistive branches within one realization. Open circles exclude endpoints. Squares identify the two circuits in Table 2. The dotted line is the equal-exponent diagonal.}\end{figure}
+
+At the left limit $c=x=c_L$ and $m=t$. In the own-circuit plane this gives two distinct excluded limiting points, $(c_L,g_L)$ and $(c_L,y_L)$, where $0.29036<g_L<0.29038$ and $0.68785<y_L<0.68787$. At the right limit $m=n$, $p=q$, $g=x_R$ and $y=c_R$. The two excluded limiting points there are $(c_R,x_R)$ and $(x_R,c_R)$. The thresholds satisfy
+
+\[0.37999409513<x_R<0.37999409515,\qquad 0.47891873586<c_L<0.47891873588,\]
+
+\[0.58833153<c_R<0.58833156 .\]
+
+The strict endpoint conditions matter. For example, fixing $\alpha=c_L$ gives no admissible triple even though both closed arcs approach that vertical line.
+
+At $\alpha=1/2$ the unique lower-pole exponent satisfies $0.306449<\beta<0.306452$. For this circuit $0.463120<s<0.463122$, $0.984613<h_1<0.984615$ and $0.819807<h_2<0.819813$. Table 2 gives two complete resistive-branch parameter sets for the same record. Fix $\Delta=1$, $\lambda=1$, $d=1$ and $(a,h,b)=(1/3,0,1)$ for the common pure branch. The exponents at the same higher pole differ in the two rows of realizations. The equality survives every frequency of the transfer function. It follows from the weight identity, independently of the displayed rounding.
+
+\begin{table}[htbp]\centering\caption{Resistive-branch parameters of two equal-impedance circuits at the half-order section. Conductances $h$, weights $b$, resistances $R$ and CPE coefficients $Q$ are rounded. The example uses the normalization in the text and the same pure CPE and baseline for both circuits.}\small\begin{tabular}{@{}lllllll@{}}\toprule
+Circuit & Pole & $a$ & $h$ & $b$ & $R$ & $Q$\\\midrule
+I & higher & 0.500000 & 0.984614 & 0.062372 & 0.063347 & 16.0327\\
+I & lower & 0.306450 & 0.819810 & 0.006104 & 0.007445 & 163.8355\\
+II & higher & 0.459685 & 0.951941 & 0.063021 & 0.066202 & 15.8678\\
+II & lower & 0.670104 & 1.098607 & 0.005455 & 0.004966 & 183.3086\\
+\bottomrule\end{tabular}\end{table}
+
+\section*{5. A sharp count when branches may share positive poles}
+
+\begin{quote}\textbf{Result 3.} Within each circuit assume its three monic branch denominators are pairwise different. A realizable ideal response of any reduced degree has at most two different positive-parameter realizations under this convention. The baseline and pure CPE are unique. Two realizations are attained even with a positive pole shared by two branches in each circuit.\end{quote}
+
+A shared positive pole stays in the record. Write a branch cubic as $(z-r)Q_r(z)$, with $Q_r=z^2+kz+\ell$. Then $v=rk-\ell$, $w=r\ell$ imply $k,\ell>0$, and every summand contributes a positive residue $b/Q_r(r)$ at $r$. To identify a branch with a nonreal pole, instead fix its quadratic factor $Q=z^2+kz+\ell$. Every compatible exponent obeys
+
+\[ka^3+(3\ell-3k)a^2+(2k-3\ell)a-6\ell^2=0 .\]
+
+This cubic is negative at 1 and has positive leading coefficient. It cannot have three distinct roots in $(0,1)$. For each exponent $r=(v(a)+\ell)/k$ is fixed. At a nonreal zero $\xi$ of $Q$, the value of $QF$ is therefore a real linear combination of at most two numbers $1/(\xi-r_i)$. For distinct $r_i$ their ratio is nonreal, so the coefficients are unique. Within one circuit a repeated $(r,Q)$ would be an identical denominator. Thus the pure branch is identifiable through its nonreal factor, even if it shares its positive root. A resistive branch with a nonreal factor is also identified, in which case subtraction identifies the entire circuit.
+
+After subtraction of the pure branch the remaining positive roots are visible. First suppose there are two different ones, $p>q$. If three distinct realizations existed, take the minimum and maximum negative-root magnitudes over all their resistive cubics, including hidden roots with multiplicity. Both extrema must occur in every realization. At an extremum the leading nonzero principal-part contributions from incident branches have consistent sign. If two circuits carry the same extremum in the same sole branch, its two exclusive pole conditions force their weighted cubics to match. Subtraction then matches the other branch. Consequently each extremum must occur at $p$ in at least two circuits and at $q$ in at least two. Intersecting the index sets forces cubics $(p;n,m),(q;n,m),(q;n,k)$ with $m<k$ when the extrema $m<n$ differ. Strict convexity from Section 3 rules this out. If $m=n$, the pole positions already fix both cubics and the positive residues determine their weights.
+
+Suppose instead both resistive branches share $p$. Multiplying their sum by $z-p$ leaves two positive-weight terms with denominators $(z+i)(z+j)$. Let $m$ be the smallest negative-root magnitude in three proposed realizations. At $-m$ take the highest pole coefficient present. A term containing a double $m$ contributes 1 per unit weight to the double-pole coefficient. If all occurrences are simple, a term with pair $m,j$ contributes $1/(j-m)>0$ to the simple-pole coefficient. All other terms contribute zero to the selected coefficient. Write $f$ for these nonnegative unit contributions. The record fixes both $B=\sum b$ and $R_*=\sum bf>0$. At most two GL cubics can have the given roots $p,-m$ (Appendix C). In each circuit select the smaller positive $f$ if both are positive, or the only positive one. Two circuits must select the same cubic, with $f=u$. If their other contributions both vanish, the selected weight is $R_*/u$. If exactly one vanishes, the respective inequalities $R_*<Bu$ and $R_*\geq Bu$ contradict equality. If both are positive, pairwise distinctness forces both companion cubics to match. Two distinct fixed monic denominators have unique weights. These cases exclude three different realizations.
+
+For sharpness, take the resistive pairs in Table 2 with common $0<p<1$. To give the pure CPE the same positive pole $p$, regard $D_{a,0}(p)$ as a continuous function of $a$. Its endpoint values are $p^3>0$ and $p^2(p-1)<0$, so some $0<a<1$ works. For the parameters of Table 2 one such exponent is approximately $0.07728776$ at $p=0.35677135$ (rounded). Add this same pure branch to both pairs. Its nonreal roots distinguish it from both resistive cubics. This construction attains two under actual sharing. If identical resistive denominators are allowed, take weights $u$ and $B-u$ on that same cubic for any $0<u<B/2$. Even after quotienting by branch exchange this single response then has a continuum of realizations.
+
+\section*{6. Discussion}
+
+The degree-eight geometry tells an electrochemist exactly which changes of exponent and conductance can be compensated by a redistribution of weights. Table 2 illustrates a useful distinction. For example, double only the higher-pole weight in realization I and keep both denominators fixed. All poles and multiplicities stay the same. The shared negative root is the outermost one, so its two contributions cannot cancel. The required weight ratio now fails and the modified record has a unique realization. Even exact pole positions and multiplicities can therefore agree between a one-realization and a two-realization record. Likewise, a degree drop alone is insufficient to diagnose ambiguity. For example, the three triples $(a,h,b)=(1/2,49/48,15),(5/6,173/144,2),(1/3,0,1)$ yield a unique realization although opposite residues cancel at $z=-1/3$. For records from the class with one cancelled simple negative pole and three distinct positive poles, at most one realization can itself contain a cancellation of that type. When such a record has a second realization, its two resistive branches instead share both visible negative roots. If the visible resistive poles are $p,q,-n,-m$, the second realization exists exactly when both $(p;n,m)$ and $(q;n,m)$ pass the cubic test in Section 3. Their weights then follow from the positive-pole residues. Result 3 permits both mechanisms and all reduced degrees.
+
+These conclusions apply to the stated finite-memory law. In the continuous-frequency model, subtraction of the pure term leaves branches $R_i/(1+(s\tau_i)^{a_i})$. Along $s>0$ put $u=\log s$. The normalized sum is a finite mixture of logistic survival functions, with locations $-\log\tau_i$ and scales $1/a_i$. Identifiability of distinct logistic location–scale components follows from published mixture results \cite{Shi,Ho}. This comparison explains why a double realization of the truncated GL law cannot simply be transferred to a continuous CPE impedance. Nor does recovered parameter identity assign a microscopic mechanism to a branch \cite{equivold,Lasia}.
+
+A pair of algebraically distinct records can be experimentally indistinguishable at a given noise level. Profile-likelihood analyses quantify practical identifiability, and frequency-selection methods address which frequencies carry information \cite{Raue,Geo}. Automatic initialization and model selection, genetic programming and Bayesian EIS methods compare or estimate circuits from observations \cite{Arahbi,Friedman,EISBayes}. The assumptions of linearity and stationarity in a physical EIS experiment require their own assessment \cite{Hallemans}. Our exact count supplies a reference for these problems at one known interval. It gives no noise tolerance or sampling prescription.
+
+\section*{7. Conclusions}
+
+For a three-branch $T=2$ GL impedance measured as one full ideal response, the reduced denominator distinguishes unconditional recovery at degree nine from a specific negative-root exchange at degree eight with three distinct positive poles. That exchange is confined to two open arcs in the exponents of a single circuit. For a fixed higher-pole exponent there is at most one compatible lower-pole exponent and ordered pair of normalized conductances, and an already specified circuit must also have the matching weight ratio. Across all reduced degrees the largest possible realization count is two whenever branch denominators are distinct, including when positive poles coincide. Coincident denominators permit continuous weight splitting. These results identify both the component ambiguity and the precise assumptions under which its size stays finite.
+
+\section*{Data and code availability}
+
+All numerical values in this article are constructed from the circuit equations. The data for both exponent arcs and the half-order example, the figure-generation code, an independent rational-interval checker, the Lean proofs and the LaTeX source are available in the accompanying repository at \url{https://github.com/Alirons/three-branch-fractional-impedance}. The verification guide there maps the results in Sections 3--5 and the appendices to their Lean declarations.
+
+\section*{Appendix A. An eliminant for a specified exponent pair}
+
+Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$. In either admissible allocation the branch of smaller exponent has a root pair $r,-u$ which its competitor preserves. The two branches carrying that pair replace the shared magnitude $s$ by $z_0<s$. Call their exponents $a,d_1$. In this appendix $z_0$ denotes a positive magnitude, independent of the complex transfer variable. Write
+
+\[J(a,d_1)=3(a+d_1)-2-a^2-ad_1-d_1^2,\quad C=3a(1-a),\quad E=3d_1(1-d_1).\]
+
+Putting $K=ru$ gives $w(a)=Ks$, $w(d_1)=Kz_0$ and $(d_1-a)v(a)v(d_1)=3K^2(s-z_0)>0$. Elimination gives $KJ=2v(a)v(d_1)$ and hence
+
+\[S=\frac{(2-a)J}{E}=s,\qquad Z=\frac{(2-d_1)J}{C}=z_0,\qquad v(b')=\frac{w(b')}{S}+\frac{w(b')}{Z}-SZ .\]
+
+After clearing positive factors, every physical candidate is a root of the octic
+
+\[P(d_1)=w(b')EC\big((2-a)C+(2-d_1)E\big)-v(b')(2-a)(2-d_1)JEC\]
+
+\[\hspace{24pt} -(2-a)^2(2-d_1)^2J^3 .\]
+
+Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in Section 4 decides existence exactly.
+
+\section*{Appendix B. Global continuation, enclosures and the drawing}
+
+For the allocation in Table 1 put $c=a_A$, $x=a_U$ and use $J=J(c,x)$ of Appendix A. The following formulas have no division by $c-x$ and extend to the left endpoint:
+
+\[K=\frac{2v(c)v(x)}{J},\quad e=\frac{3K(1-c-x)}{J},\quad n=\frac{e+\sqrt{e^2+4K}}{2},\quad p=n-e .\]
+
+\[t=\frac{w(c)}{K},\quad m=\frac{w(x)}{K},\quad P=nm,\quad S=n+m,\quad L=3-3P/S-x,\quad E=6P^2/(Sx).\]
+
+\[g=\frac{L-\sqrt{L^2-4E}}{2},\quad q=\frac{v(g)+P}{S},\quad V_*=q(m+t)-mt .\]
+
+\[y=2-\frac{3qmt}{V_*},\qquad \Phi(c,x)=v(y)-V_* .\]
+
+The first two cubics share the positive root $p$ and negative root $-n$, so $K=pn$. The two cubics sharing $-n,-m$ have exponents that solve $G(u)=u(1-u)[(2-u)S-3P]-6P^2=0$. Its third root is greater than 1 and the smaller physical root gives $g$. The fourth cubic now has just the GL coefficient constraint $\Phi=0$ left. Require $0<c,x<1$, $w(c)<w(x)$, $K>0$, $0<t<m<n$, $L^2>4E$, $0<q<p$, $V_*>0$, $0<g,y<1$ and all four $h>0$. Substitution gives necessity and sufficiency.
+
+The analytic exclusions confine every physical zero to $1/6<x<1/2$, $x<c<9/10$, $J>1/100$. For instance $G'(x)<0$ because $x$ is its larger physical root. The inequalities $m<1/2$ and $P/S<m$ would give $G'(x)>0$ for $x\leq1/6$. The formula for $m=S(x,c)$ in Appendix A similarly excludes $x\geq1/2$. Two other necessary bounds aid pruning. The two lower-pole cubics give $1/t-1/n=3/(2-y)-3/(2-g)<3/2$. The other root of the quadratic for $g$ exceeds 1, whereas $g<1/2$, so $L^2-4E>1/4$. On the resulting rectangle the interval proof discards boxes by violated necessary conditions, by direct residual bounds, or by a center value with derivative bounds. It retains all remaining boxes inside $0.47\leq c\leq0.60$, $|x-(0.91-0.9c)|\leq0.002$. Outward-rounded fixed-point rationals of mesh $10^{-16}$ and integer square-root bounds are used. The full cover has 2,288 leaves. A second cover has 128 leaves in the strip, with 26 and 23 segments on its lower and upper boundaries.
+
+The strip has opposite residual signs on its two boundaries. Every possible zero has $\partial_x\Phi>0$, so each vertical section has one zero. Indeed, a compact set of simple zeros is finite and two successive upward crossings are impossible. Analytic implicit continuation gives $X(c)$. Along this graph the signs are $X'<0$, $g'>0$, $y'<0$, $(n-m)'<0$ and $(p-q)'<0$, with the remaining strict physical tests satisfied wherever required. The left endpoint is the isolated solution of $\Phi(c,c)=0$. On the right, $x_R$ is the isolated root of $12x^3-36x^2+33x-8=0$ in the interval of Section 4. At that $x$, $c_R$ solves $S(x,c)=2w'(x)/v'(x)$ with $S$ as in Appendix A. Substitution gives $n=m$, $p=q$, $g=x_R$ and $y=c_R$ simultaneously. The signs determine exactly the open physical subarc.
+
+An independent narrow-band certificate checks every $0.49\leq c\leq0.51$. With $\delta=c-1/2$ the zero lies within $0.000006$ of $0.45968535-0.90974\delta+0.118\delta^2$. The kernel checks 625 subintervals, including $\partial_x\Phi>13/5$ and feasibility throughout the band. A separately implemented rational-interval calculation uses 1,250 subintervals. The global proof above provides the exclusion outside this narrow band. Figure 2 uses 221 floating-point sections solely to render the two projections. Its CSV contains those sections, and the half-order table is independently reconstructed from the same algebraic root.
+
+\section*{Appendix C. Two bounds used in the counting arguments}
+
+For Section 3, write $x=N+M-P$, $y=N+M-Q$, $z=N+T'-P$, $w=M+T'-Q$, where $T'=1/t$ in the reversed ordering. Then $f[x,z]=PN$ and $f[y,w]=QM$. Divided differences of the rational function in Section 3 satisfy $f[i,j,k]>18$ and $f[x,j,k]>(4/9)f(x)$ on its physical interval. Indeed, $f(X)=-X-9/2+(9/4)/(X-3/2)+18/(3-X)$. The second divided differences of the two reciprocal terms are positive products of reciprocal distances. When $P\leq18$ the first bound is sufficient. When $P>18$, $z<3$ and $x>3/2$ give $P<2M$ and $NM>9/4$, so the second bound exceeds $P$. The identity $PN-QM=d_0 f[y,w,x]+(d_0+e)f[w,x,z]$ yields the inequality in Section 3. Repeated arguments are interpreted by continuity.
+
+For Section 5, fix a positive root $p$ and negative root $-m$. Write $s_0=p-m$ and $t_0=pm>0$. Eliminating the coefficient of $z^2$ gives
+
+\[s_0a^3+(3t_0-3s_0)a^2+(2s_0-3t_0)a+6t_0^2=0 .\]
+
+This polynomial has value $6t_0^2>0$ at both 0 and 1. If $s_0>0$, three interior roots would give a negative constant term. If $s_0<0$, three interior roots would give a negative value at 1. For $s_0=0$ it is a nonzero quadratic. There are at most two distinct choices of $a$, and each fixes $h$ through $D_{a,h}(p)=0$. This supplies the two-denominator bound in the shared-positive-pole proof.
+
+\begin{thebibliography}{99}
+
+\bibitem{Brug} G. J. Brug et al. The analysis of electrode impedances complicated by the presence of a constant phase element. Journal of Electroanalytical Chemistry and Interfacial Electrochemistry 176, 275–295 (1984). \href{https://doi.org/10.1016/S0022-0728(84)80324-1}{doi:10.1016/S0022-0728(84)80324-1}.
+
+\bibitem{Sacc} A. Ch. Lazanas and M. I. Prodromidis. Electrochemical Impedance Spectroscopy—A Tutorial. ACS Measurement Science Au 3, 162–193 (2023). \href{https://doi.org/10.1021/acsmeasuresciau.2c00070}{doi:10.1021/acsmeasuresciau.2c00070}.
+
+\bibitem{Yang} Q. Yang, J. Xu, B. Cao and X. Li. A simplified fractional order impedance model and parameter identification method for lithium-ion batteries. PLOS ONE 12, e0172424 (2017). \href{https://doi.org/10.1371/journal.pone.0172424}{doi:10.1371/journal.pone.0172424}.
+
+\bibitem{Zhou} D. Zhou, K. Zhang, A. Ravey, F. Gao and A. Miraoui. Parameter Sensitivity Analysis for Fractional-Order Modeling of Lithium-Ion Batteries. Energies 9, 123 (2016). \href{https://doi.org/10.3390/en9030123}{doi:10.3390/en9030123}.
+
+\bibitem{Berthier1} F. Berthier, J.-P. Diard and R. Michel. Distinguishability of equivalent circuits containing CPEs: Part I. Theoretical part. Journal of Electroanalytical Chemistry 510, 1–11 (2001). \href{https://doi.org/10.1016/S0022-0728(01)00554-X}{doi:10.1016/S0022-0728(01)00554-X}.
+
+\bibitem{Poihipi} E. Poihipi, J. Scott and C. Dunn. Distinguishability of Battery Equivalent-Circuit Models Containing CPEs: Updating the Work of Berthier, Diard, \& Michel. Journal of Electroanalytical Chemistry 911, 116201 (2022). \href{https://doi.org/10.1016/j.jelechem.2022.116201}{doi:10.1016/j.jelechem.2022.116201}.
+
+\bibitem{georgeFull} J. D. George et al. Robust Interpretation of Electrochemical Impedance Spectra Using Numerical Complex Analysis. ACS Measurement Science Au 6, 324–339 (2026). \href{https://doi.org/10.1021/acsmeasuresciau.5c00151}{doi:10.1021/acsmeasuresciau.5c00151}.
+
+\bibitem{Bellman} R. Bellman and K. J. Åström. On structural identifiability. Mathematical Biosciences 7, 329–339 (1970). \href{https://doi.org/10.1016/0025-5564(70)90132-X}{doi:10.1016/0025-5564(70)90132-X}.
+
+\bibitem{Ljung} L. Ljung and T. Glad. On global identifiability for arbitrary model parametrizations. Automatica 30, 265–276 (1994). \href{https://doi.org/10.1016/0005-1098(94)90029-9}{doi:10.1016/0005-1098(94)90029-9}.
+
+\bibitem{AlaviRC} S. M. M. Alavi, A. Mahdi, S. J. Payne and D. A. Howey. Identifiability of Generalized Randles Circuit Models. IEEE Transactions on Control Systems Technology 25, 2112–2120 (2017). \href{https://doi.org/10.1109/TCST.2016.2635582}{doi:10.1109/TCST.2016.2635582}.
+
+\bibitem{Grandjean} T. R. B. Grandjean, A. McGordon and P. A. Jennings. Structural Identifiability of Equivalent Circuit Models for Li-Ion Batteries. Energies 10, 90 (2017). \href{https://doi.org/10.3390/en10010090}{doi:10.3390/en10010090}.
+
+\bibitem{Alavi} S. M. M. Alavi, A. Mahdi, P. E. Jacob, S. J. Payne and D. A. Howey. Structural Identifiability Analysis of Fractional Order Models with Applications in Battery Systems. arXiv:1511.01402 (2015). \href{https://doi.org/10.48550/arXiv.1511.01402}{doi:10.48550/arXiv.1511.01402}.
+
+\bibitem{Aghdam} T. Soleymani Aghdam, S. M. M. Alavi and M. Saif. Structural identifiability of impedance spectroscopy fractional-order equivalent circuit models with two constant phase elements. Automatica 144, 110463 (2022). \href{https://doi.org/10.1016/j.automatica.2022.110463}{doi:10.1016/j.automatica.2022.110463}.
+
+\bibitem{Mahdi} A. Mahdi, N. Meshkat and S. Sullivant. Structural Identifiability of Viscoelastic Mechanical Systems. PLOS ONE 9, e86411 (2014). \href{https://doi.org/10.1371/journal.pone.0086411}{doi:10.1371/journal.pone.0086411}.
+
+\bibitem{Bortner} C. Bortner and S. Sullivant. Structural identifiability of series-parallel LCR systems. Journal of Symbolic Computation 112, 79–104 (2022). \href{https://doi.org/10.1016/j.jsc.2022.01.002}{doi:10.1016/j.jsc.2022.01.002}.
+
+\bibitem{Bates} D. J. Bates, J. D. Hauenstein and N. Meshkat. Identifiability and numerical algebraic geometry. PLOS ONE 14, e0226299 (2019). \href{https://doi.org/10.1371/journal.pone.0226299}{doi:10.1371/journal.pone.0226299}.
+
+\bibitem{Roth} E. Gross, N. Meshkat and A. Shiu. Identifiability of linear compartmental models: The singular locus. Advances in Applied Mathematics 133, 102268 (2022). \href{https://doi.org/10.1016/j.aam.2021.102268}{doi:10.1016/j.aam.2021.102268}.
+
+\bibitem{Wahl} Y. Wahlquist, A. Gojak and K. Soltesz. Identifiability of Pharmacological Models for Online Individualization. IFAC-PapersOnLine 54(15), 25–30 (2021). \href{https://doi.org/10.1016/j.ifacol.2021.10.226}{doi:10.1016/j.ifacol.2021.10.226}.
+
+\bibitem{Varalda} A. Varalda and S. Pequito. Structural identifiability in fractional-order networks. IFAC Journal of Systems and Control 35, 100397 (2026). \href{https://doi.org/10.1016/j.ifacsc.2026.100397}{doi:10.1016/j.ifacsc.2026.100397}.
+
+\bibitem{Guide} F. Santoni et al. A guide to equivalent circuit fitting for impedance analysis and battery state estimation. Journal of Energy Storage 82, 110389 (2024). \href{https://doi.org/10.1016/j.est.2023.110389}{doi:10.1016/j.est.2023.110389}.
+
+\bibitem{Shi} Z. Shi, T. Zheng and J. Han. Identifiability of multivariate logistic mixture models. arXiv:1208.3546 (2012). \href{https://doi.org/10.48550/arXiv.1208.3546}{doi:10.48550/arXiv.1208.3546}.
+
+\bibitem{Ho} N. Ho and X. Nguyen. On strong identifiability and convergence rates of parameter estimation in finite mixtures. Electronic Journal of Statistics 10 (2016). \href{https://doi.org/10.1214/16-EJS1105}{doi:10.1214/16-EJS1105}.
+
+\bibitem{equivold} D. A. Harrington and P. van den Driessche. Mechanism and equivalent circuits in electrochemical impedance spectroscopy. Electrochimica Acta 56, 8005–8013 (2011). \href{https://doi.org/10.1016/j.electacta.2011.01.067}{doi:10.1016/j.electacta.2011.01.067}.
+
+\bibitem{Lasia} A. Lasia. The Origin of the Constant Phase Element. Journal of Physical Chemistry Letters 13, 580–589 (2022). \href{https://doi.org/10.1021/acs.jpclett.1c03782}{doi:10.1021/acs.jpclett.1c03782}.
+
+\bibitem{Raue} A. Raue et al. Structural and practical identifiability analysis of partially observed dynamical models by exploiting the profile likelihood. Bioinformatics 25, 1923–1929 (2009). \href{https://doi.org/10.1093/bioinformatics/btp358}{doi:10.1093/bioinformatics/btp358}.
+
+\bibitem{Geo} Y. Masoudi, S. M. M. Alavi and N. L. Azad. Making the Case for Geometric Identifiability in Electrochemical Impedance Spectroscopy. IEEE Transactions on Control Systems Technology 34, 524–530 (2026). \href{https://doi.org/10.1109/TCST.2025.3603205}{doi:10.1109/TCST.2025.3603205}.
+
+\bibitem{Arahbi} O. Arahbi, B. Huard, J.-D. Gabano and T. Poinot. Frequential lithium-ion battery impedance identification using automatic model selection and initialization. Annual Reviews in Control 60, 101011 (2025). \href{https://doi.org/10.1016/j.arcontrol.2025.101011}{doi:10.1016/j.arcontrol.2025.101011}.
+
+\bibitem{Friedman} M. Van Haeverbeke, M. Stock and B. De Baets. Practical Equivalent Electrical Circuit Identification for Electrochemical Impedance Spectroscopy Analysis With Gene Expression Programming. IEEE Transactions on Instrumentation and Measurement 70 (2021). \href{https://doi.org/10.1109/TIM.2021.3113116}{doi:10.1109/TIM.2021.3113116}.
+
+\bibitem{EISBayes} R. Zhang et al. Editors’ Choice—AutoEIS: Automated Bayesian Model Selection and Analysis for Electrochemical Impedance Spectroscopy. Journal of The Electrochemical Society 170, 086502 (2023). \href{https://doi.org/10.1149/1945-7111/aceab2}{doi:10.1149/1945-7111/aceab2}.
+
+\bibitem{Hallemans} N. Hallemans et al. Electrochemical impedance spectroscopy beyond linearity and stationarity—A critical review. Electrochimica Acta 466, 142939 (2023). \href{https://doi.org/10.1016/j.electacta.2023.142939}{doi:10.1016/j.electacta.2023.142939}.
+
+\end{thebibliography}
+
+\end{document}
