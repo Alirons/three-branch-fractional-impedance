@@ -9,6 +9,7 @@ on:
       - 'tools/**'
       - 'data/**'
       - 'literature/survey.csv'
+      - 'literature/work-audit.csv'
       - 'manuscript/manuscript.tex'
       - 'requirements.txt'
       - '.github/workflows/verify.yml'

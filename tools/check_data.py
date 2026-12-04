@@ -46,7 +46,8 @@ def check_curves():
 
 
 def check_references():
-    survey = rows(ROOT / "literature/survey.csv")
+    archived = rows(ROOT / "literature/survey.csv")
+    audit = rows(ROOT / "literature/work-audit.csv")
     tex = (ROOT / "manuscript/manuscript.tex").read_text(encoding="utf-8")
     entries = re.findall(r"\\bibitem\{([^}]+)\}.*?\\href\{(https://doi\.org/[^}]+)\}", tex)
     sections = {}
@@ -59,19 +60,32 @@ def check_references():
                 places = sections.setdefault(key, [])
                 if number not in places:
                     places.append(number)
-    assert len(survey) == len({r["DOI"].lower() for r in survey}) == 64
-    assert {r["Use in manuscript"] for r in survey} == {"Cited", "Screened"}
-    cited = sorted((r for r in survey if r["Use in manuscript"] == "Cited"),
-                   key=lambda r: int(r["Reference number"]))
-    assert len(cited) == len(entries) == len(sections) == 30
+    old_numbers = {r["DOI"].lower(): r["Reference number"] for r in archived}
+    origin = {r["Canonical DOI"].lower(): r["Former reference number"] for r in audit
+              if r["Original batch"] == "Initial 64"}
+    assert len(old_numbers) == len(archived) == 64 and origin == old_numbers
+    assert sum(r["Original batch"] == "Supplement 11" for r in audit) == 11
+    assert len(audit) == len({r["Canonical DOI"].lower() for r in audit})
+    assert len(audit) == len({r["Work ID"] for r in audit})
+    decisions = {(True, True): "Retained", (True, False): "Removed from manuscript",
+                 (False, True): "Added", (False, False): "Screened only"}
+    for row in audit:
+        former = bool(row["Former reference number"])
+        current = bool(row["Revised reference number"])
+        assert row["Citation decision"] == decisions[former, current], row["Work ID"]
+        assert bool(row["Revised sections"]) == current, row["Work ID"]
+    cited = sorted((r for r in audit if r["Revised reference number"]),
+                   key=lambda r: int(r["Revised reference number"]))
+    assert len(cited) == len(entries) == len(sections) and cited
     for n, ((key, doi), row) in enumerate(zip(entries, cited), 1):
-        assert int(row["Reference number"]) == n and row["DOI"].lower() == doi.lower()
-        assert row["Sections"] == ", ".join(sections[key])
+        assert int(row["Revised reference number"]) == n and row["Canonical DOI"].lower() == doi.lower()
+        assert row["Revised sections"] == ", ".join(sections[key])
+    return len(cited), len(audit)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with assertions enabled.")
     check_curves()
-    check_references()
-    print("Verified 221 sections, four branch-parameter rows, and all 30 citations in 64 study records.")
+    citations, records = check_references()
+    print(f"Verified 221 sections, four branch-parameter rows, and all {citations} citations in {records} study records.")

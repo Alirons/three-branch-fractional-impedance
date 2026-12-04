@@ -1,5 +1,7 @@
 # Prior work on exact realizations of the three-branch circuit
 
+*Historical review of the preceding manuscript. The [completed priority and citation audit](priority-audit.md) and [reconciled register](work-audit.csv) give the revised citation decisions, version relationships and evidence levels.*
+
 **4 December 2026.** The three results in the [manuscript reviewed](https://github.com/Alirons/three-branch-fractional-impedance/blob/b27c20acc600079ed011505aedd2359c02f2de85/manuscript/manuscript.tex) can retain their mathematical scope. The literature warrants a more precise comparison for Result 1, an explicit domain for the arcs in Result 2, and a distinction between the class covered by the bound and the type of sharing in the sharpness example for Result 3. The search found no earlier statement of these particular results under the same hypotheses. Historical priority remains open to evidence outside the search.
 
 ## What the closest papers actually establish
