@@ -89,5 +89,5 @@ jobs:
         run: |
           python -B tools/make_cpe_octic_cover.py
           git diff --exit-code -- ChemProofs/CPEOcticCoverData.lean 'ChemProofs/CPEOcticCoverPart*.lean' ChemProofs/CPEOcticGlobalChecks.lean
-      - name: Regenerate the two figures
+      - name: Regenerate the manuscript figures
         run: python -B tools/make_figures.py

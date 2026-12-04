@@ -1,4 +1,4 @@
-"""Reproduce both figures and the half-order circuit table from the scalar equations."""
+"""Reproduce the three manuscript figures and the half-order circuit table."""
 from pathlib import Path
 import csv
 import json
@@ -9,9 +9,14 @@ import matplotlib.pyplot as plt
 from scipy.optimize import brentq
 from matplotlib.patches import Rectangle
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "manuscript" / "figures"
-DATA = ROOT / "data"
+ROOT = Path(__file__).resolve().parent
+if ROOT.name == "tools":
+    ROOT = ROOT.parent
+    OUT = ROOT / "manuscript" / "figures"
+    DATA = ROOT / "data"
+else:  # Standalone copy alongside manuscript.tex.
+    OUT = ROOT / "figures"
+    DATA = OUT
 OUT.mkdir(parents=True, exist_ok=True)
 DATA.mkdir(exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "pdf.fonttype": 42,
@@ -102,6 +107,40 @@ def topology():
     ax.set(xlim=(-.14,7.42),ylim=(-1.06,.83))
     output(fig,"circuit")
 
+def root_exchange(branches):
+    roots = {(row["circuit"], row["branch"]): {-row["i"], -row["j"], row["r"]}
+             for row in branches}
+    ordered = sorted({0.0}.union(*roots.values()))
+    positions = {root: i for i, root in enumerate(ordered)}
+    tick_labels = [r"$-n$", r"$-m$", r"$-t$", "$0$", "$q$", "$p$"]
+    assert len(ordered) == len(tick_labels) and ordered[3] == 0
+
+    fig, axes = plt.subplots(1, 2, figsize=(6.8, 1.8), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.155, right=.99, top=.80, bottom=.19, wspace=.15)
+    for ax, circuit, color in zip(axes, ("I", "II"), (blue, red)):
+        high = roots[circuit, "higher"]
+        low = roots[circuit, "lower"]
+        shared, = high & low
+        col = positions[shared]
+        ax.hlines([0, 1, 2], -.30, 5.30, color="#d3d9db", linewidth=.7)
+        ax.plot([col, col], [1, 2], color=color, linewidth=2, zorder=2)
+        for y, branch in ((2, high), (1, low)):
+            ax.scatter([positions[z] for z in sorted(branch)], [y] * len(branch),
+                       s=37, color=color, zorder=3)
+        visible = sorted(high | low)
+        ax.scatter([positions[z] for z in visible], [0] * len(visible), s=30,
+                   marker="D", facecolors="white", edgecolors=ink, linewidths=1.15, zorder=3)
+        ax.set_title(f"Realization {circuit}", loc="left", color=color, fontsize=10,
+                     fontweight="bold", pad=8)
+        ax.set_title(f"Shared root {tick_labels[col]}", loc="right", fontsize=8, pad=8)
+        ax.set_xticks(range(len(ordered)), tick_labels)
+        ax.set_yticks([2, 1, 0], ["Branch at $p$", "Branch at $q$", "Poles of sum"])
+        ax.set(xlim=(-.43, 5.43), ylim=(-.34, 2.32))
+        ax.tick_params(length=0, pad=3, labelsize=8.5, labelcolor=ink)
+        ax.spines[:].set_visible(False)
+    output(fig, "root-exchange")
+
+
 def curves():
     cL=brentq(lambda c: family(c,c)["residual"],.47891873586,.47891873588)
     cR=brentq(lambda c: section(c)["n"]-section(c)["m"],.58833153,.58833156)
@@ -112,19 +151,21 @@ def curves():
     fig,(ax,bx)=plt.subplots(1,2,figsize=(6.8,3.05),gridspec_kw={"width_ratios":[1,1.22]})
     fig.subplots_adjust(wspace=.43,left=.095,right=.985,bottom=.20,top=.90)
     c,x,g,y=([row[k] for row in grid] for k in ("c","x","g","y"))
-    def trace(ax,X,Y,color,ls="-"):
-        ax.plot(X,Y,color=color,ls=ls,lw=2.25)
+    def trace(ax,X,Y,color,ls="-",label=None):
+        ax.plot(X,Y,color=color,ls=ls,lw=2.25,label=label)
         ax.plot([X[0],X[-1]],[Y[0],Y[-1]],"o",mfc="white",mec=color,mew=1.5,ms=5)
-    trace(ax,c,x,ink);ax.set(xlabel=r"Index $c$ in circuit I",ylabel=r"Index $x$ in circuit II",
+    trace(ax,c,x,ink);ax.set(xlabel=r"Higher-pole exponent $c$",ylabel=r"Higher-pole exponent $x$",
                              xlim=(.468,.60),ylim=(.365,.493))
     ax.set_title("A   Across two circuits",loc="left",fontsize=10,fontweight="bold")
     bx.plot([.365,.61],[.365,.61],color="#acb2b5",ls=":",lw=1)
-    trace(bx,c,g,blue);trace(bx,x,y,red,"--")
+    trace(bx,c,g,blue,label="Realization I")
+    trace(bx,x,y,red,"--",label="Realization II")
     cut=section(.5)
     for px,py,color in [(cut["c"],cut["g"],blue),(cut["x"],cut["y"],red)]:
         bx.plot(px,py,"s",ms=4,color=color)
-    bx.text(.525,.305,"I",color=blue,fontweight="bold");bx.text(.421,.675,"II",color=red,fontweight="bold")
-    bx.set(xlabel=r"Higher-pole index $\alpha$",ylabel=r"Lower-pole index $\beta$",
+    bx.legend(loc="upper right", frameon=False, fontsize=8, handlelength=2.5,
+              borderaxespad=.45, labelspacing=.35)
+    bx.set(xlabel=r"Higher-pole exponent $\alpha$",ylabel=r"Lower-pole exponent $\beta$",
            xlim=(.365,.609),ylim=(.26,.715))
     bx.set_title("B   Within one circuit",loc="left",fontsize=10,fontweight="bold")
     for a in (ax,bx):
@@ -134,6 +175,7 @@ def curves():
 if __name__=="__main__":
     topology();curves()
     vals=example()
+    root_exchange(vals)
     with (DATA/"half-order.csv").open("w",newline="",encoding="utf8") as f:
         writer=csv.DictWriter(f,fieldnames=list(vals[0]));writer.writeheader();writer.writerows(vals)
     print(json.dumps(vals,indent=1))

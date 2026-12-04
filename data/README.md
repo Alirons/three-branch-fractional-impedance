@@ -1,6 +1,6 @@
 # Constructed circuit data
 
-The two CSV files reproduce Figure 2 and Table 2. The equations and normalization are given in Sections 2–4 and Appendix B of the [manuscript](../manuscript/manuscript.tex). The model uses a known sampling interval. No measured spectra enter these files.
+The four rows in `half-order.csv` give the branch-root assignments in Figure 2, the two filled squares in Figure 3B, and the element values in Table 2. The 221 sections in `curves.csv` trace the two projections in Figure 3. The equations and normalization are given in Sections 2–4 and Appendix B of the [manuscript](../manuscript/manuscript.tex). The model uses a known sampling interval. No measured spectra enter these files.
 
 ## Exponent arcs
 
