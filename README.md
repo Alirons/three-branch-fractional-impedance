@@ -1,6 +1,4 @@
-# How many parameter sets give the same impedance in a three-branch fractional circuit?
-
-*Exact recovery and ambiguity for a finite-memory Grünwald–Letnikov model*
+# Structural identifiability of a three-branch fractional impedance model with Grünwald–Letnikov memory index two
 
 Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng. Correspondence: [chengxuequn@ustb.edu.cn](mailto:chengxuequn@ustb.edu.cn).
 

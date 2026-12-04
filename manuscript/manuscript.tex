@@ -2,7 +2,8 @@
 
 \usepackage[margin=25mm]{geometry}
 
-\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\usepackage{fontspec,amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[pdfusetitle]{hyperref}
 
 \usepackage{microtype}
 
@@ -12,7 +13,7 @@
 
 \setlength{\emergencystretch}{2em}
 
-\title{How many parameter sets give the same impedance in a three-branch fractional circuit?\\[.5em]\large Exact recovery and ambiguity for a finite-memory Grünwald–Letnikov model}
+\title{Structural identifiability of a three-branch fractional impedance model with Grünwald–Letnikov memory index two}
 
 \author{Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng\textsuperscript{*}\\
 {\small Institute for Advanced Materials and Technology,}\\
@@ -43,9 +44,9 @@ Structural identifiability asks which parameters ideal input–output behavior d
 
 Bortner and Sullivant used coefficient counts and factorization to study identifiability of series–parallel LCR networks \cite{Bortner}. Bates et al. computed generic identifiability degrees using numerical algebraic geometry \cite{Bates}. Gross et al. studied the locus of Jacobian rank loss in compartmental coefficient maps \cite{Roth}. Wahlquist et al. analyzed reduced pharmacokinetic transfer functions after one or two pole–zero cancellations \cite{Wahl}. For discrete fractional-order networks, Varalda and Pequito related network identifiability to the identifiability of the subsystems \cite{Varalda}. We count the positive parameter sets for each individual impedance record, including records with shared poles.
 
-Our first result gives recovery at degree nine and classifies the only realizable exchange at degree eight with three distinct positive poles. Our second locates that exchange in the exponent and conductance coordinates of one circuit. Our third bounds the number of realizations for all reduced degrees when the three branch denominators within a circuit are pairwise distinct. Its sharpness example has a positive pole shared by the pure CPE and a resistive branch.
+Section~3 establishes unique recovery at reduced degree nine and identifies the only negative-root exchange that can give a second realization at degree eight with three distinct positive poles. Section~4 expresses this exchange in the parameters of a single circuit. Its admissible exponent pairs form two open arcs, with a unique ordered pair of conductances at each point. Section~5 extends the count to all reduced degrees when the three branch denominators within each circuit are pairwise distinct. The upper-bound proof draws on the convexity argument of Section~3. The two resistive-branch realizations from Section~4 supply a shared-pole example attaining the bound of two.
 
-\section*{2. Circuit, observation and counting convention}
+\section*{2. Finite-memory impedance and positive realizations}
 
 \begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/circuit.pdf}\caption{Circuit connections. Each labeled fractional element has coefficient $Q_i$ and exponent $a_i$. The two resistive branches can exchange labels. The pure CPE and the baseline have distinct roles.}\end{figure}
 
@@ -61,7 +62,7 @@ The baseline is $H(\infty)=H(0)=d$. Since $D(0)=-w(a)<0$, multiplication by $z^2
 
 It helps to compare a common-order circuit. For any fixed GL index $T\geq 2$, all branches of common order $a$ have denominators $P_T(z)+hz^T$. Write $H=d+A z^T+B z^{T+1}+\cdots$. If $c_0=a$ and $c_j=(j-a)c_{j-1}/(j+1)$, then $-A/B=c_T/c_{T-1}=(T-a)/(T+1)$. The record determines $a$. In the variable $P_T(z)/z^T$, the remaining terms are simple fractions $b/(P_T(z)/z^T+h)$. Partial fractions determine the total weight at each distinct $h$. The discrete branch law follows the multibranch form in Eq.~(23) of Alavi et al.~\cite{Alavi}. In continuous-frequency fitting, Santoni et al. likewise show how two identical branches merge and discuss permutations of branch labels \cite{Guide}. Independent exponents remove this common change of variable.
 
-\section*{3. Reading uniqueness and the admissible exchange from the response}
+\section*{3. Degree-nine uniqueness and degree-eight root exchange}
 
 \begin{quote}\textbf{Result 1.} A physically realizable record of reduced degree nine has one realization. At reduced degree eight with three distinct positive poles, it has one or two. A repeated negative pole forces one. Every two-realization record in that class has the root allocation in Table 1, and that allocation occurs for positive components.\end{quote}
 
@@ -79,7 +80,7 @@ $p$ (higher) & $A=(p;n,t)$ & $U=(p;n,m)$\\
 $q$ (lower) & $V=(q;n,m)$ & $B=(q;m,t)$\\
 \bottomrule\end{tabular}\end{table}
 
-Why does only one exchange survive? The physical cubics lie on a strictly convex curve in reciprocal-root coordinates. With $X=1/j+1/k-1/r$ and $Y=1/(rjk)$ the GL coefficients give
+To exclude the other exchanges, we express the physical cubics as points on a strictly convex curve in reciprocal-root coordinates. With $X=1/j+1/k-1/r$ and $Y=1/(rjk)$ the GL coefficients give
 
 \[Y=f(X)=\frac{X^3}{(X-3/2)(3-X)},\qquad 3/2<X<3 .\]
 
@@ -91,9 +92,9 @@ For the surviving ordering $0<t<m<n$, equality of the two numerators fixes all f
 
 The equality follows by evaluating at $p,q$ and comparing leading coefficients. Conversely these weights give identical quadratic numerators. At $p,q,-n,-m,-t$ their common numerator has signs $+,-,+,+,-$, respectively. All five resistive poles remain visible. An identical pure branch with a third positive pole and any common baseline complete the two octic realizations. Write $L=(z-p)(z-q)(z+n)(z+m)(z+t)$ for the common reduced resistive denominator. Table~1 gives $(z+n)L$ as the product of the two resistive cubics in realization~I and $(z+m)L$ in realization~II. The root shared within each realization remains visible in $L$. Thus the measured record alone leaves two different product denominators, even after ordering the positive poles.
 
-\section*{4. Which exponents of one circuit admit a second realization?}
+\section*{4. Exponent arcs and conductances for the root exchange}
 
-Order the two resistive branches by their positive poles $p>q$. Let $\alpha$ be the exponent at $p$ and $\beta$ the exponent at $q$ in the same circuit. First fix only these exponents and ask which ordered $(h_1,h_2)$ permit some positive weights giving an octic double realization. If the weights are already specified, they must pass the ratio in Section 3 as well. Both questions can be answered without fitting a response.
+Table~1 gives the only admissible exchange at reduced degree eight with three distinct positive poles. To characterize the circuits that realize it, order the two resistive branches of a single circuit by their positive poles $p>q$. Write $\alpha$ for the exponent at $p$ and $\beta$ for the exponent at $q$. For each $(\alpha,\beta)$ we determine the ordered normalized conductances $(h_1,h_2)$ for which some positive weights realize the exchange. Prescribed weights must also satisfy the ratio in Section~3.
 
 For a possible shared negative root $-s$, $s>0$, define
 
@@ -127,7 +128,7 @@ II & higher & 0.459685 & 0.951941 & 0.063021 & 0.066202 & 15.8678\\
 II & lower & 0.670104 & 1.098607 & 0.005455 & 0.004966 & 183.3086\\
 \bottomrule\end{tabular}\end{table}
 
-\section*{5. A sharp count when branches may share positive poles}
+\section*{5. A sharp bound on realizations with distinct denominators}
 
 \begin{quote}\textbf{Result 3.} Within each circuit assume its three monic branch denominators are pairwise different. A realizable ideal response of any reduced degree has at most two different positive-parameter realizations under this convention. The baseline and pure CPE are unique. Two realizations are attained even with a positive pole shared by the pure CPE and a resistive branch in each circuit.\end{quote}
 
@@ -141,7 +142,7 @@ After subtraction of the pure branch the remaining positive roots are visible. F
 
 Suppose instead both resistive branches share $p$. Multiplying their sum by $z-p$ leaves two positive-weight terms with denominators $(z+i)(z+j)$. Let $m$ be the smallest negative-root magnitude in three proposed realizations. At $-m$ take the highest pole coefficient present. A term containing a double $m$ contributes 1 per unit weight to the double-pole coefficient. If all occurrences are simple, a term with pair $m,j$ contributes $1/(j-m)>0$ to the simple-pole coefficient. All other terms contribute zero to the selected coefficient. Write $f$ for these nonnegative unit contributions. The record fixes both $B=\sum b$ and $R_*=\sum bf>0$. At most two GL cubics can have the given roots $p,-m$ (Appendix C). In each circuit select the smaller positive $f$ if both are positive, or the only positive one. Two circuits must select the same cubic, with $f=u$. If their other contributions both vanish, the selected weight is $R_*/u$. If exactly one vanishes, the respective inequalities $R_*<Bu$ and $R_*\geq Bu$ contradict equality. If both are positive, pairwise distinctness forces both companion cubics to match. Two distinct fixed monic denominators have unique weights. These cases exclude three different realizations.
 
-For sharpness, take the resistive pairs in Table 2 with common $0<p<1$. To give the pure CPE the same positive pole $p$, regard $D_{a,0}(p)$ as a continuous function of $a$. Its endpoint values are $p^3>0$ and $p^2(p-1)<0$, so some $0<a<1$ works. For the parameters of Table 2 one such exponent is approximately $0.07728776$ at $p=0.35677135$ (rounded). Add this same pure branch to both pairs. Its nonreal roots distinguish it from both resistive cubics. This construction attains two under actual sharing. If identical resistive denominators are allowed, take weights $u$ and $B-u$ on that same cubic for any $0<u<B/2$. Even after quotienting by branch exchange this single response then has a continuum of realizations.
+For sharpness, retain the two resistive-branch realizations from the half-order example in Section~4 (Table~2). Their common higher positive pole satisfies $0<p<1$. To give the pure CPE the same positive pole $p$, regard $D_{a,0}(p)$ as a continuous function of $a$. Its endpoint values are $p^3>0$ and $p^2(p-1)<0$, so some $0<a<1$ works. For the parameters of Table 2 one such exponent is approximately $0.07728776$ at $p=0.35677135$ (rounded). Add this same pure branch to both pairs. Its nonreal roots distinguish it from both resistive cubics. This construction attains two under actual sharing. If identical resistive denominators are allowed, take weights $u$ and $B-u$ on that same cubic for any $0<u<B/2$. Even after quotienting by branch exchange this single response then has a continuum of realizations.
 
 \section*{6. Discussion}
 
@@ -159,7 +160,7 @@ For this three-branch $T=2$ GL model, every degree-nine record determines its co
 
 All numerical values in this article are constructed from the circuit equations. The data for both exponent arcs and the half-order example, the figure-generation code, an independent rational-interval checker, the Lean proofs and the LaTeX source are available in the accompanying repository at \url{https://github.com/Alirons/three-branch-fractional-impedance}. The verification guide there maps the results in Sections 3--5 and the appendices to their Lean declarations.
 
-\section*{Appendix A. An eliminant for a specified exponent pair}
+\section*{Appendix A. An eighth-degree eliminant for fixed exponents}
 
 Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$. In either admissible allocation the branch of smaller exponent has a root pair $r,-u$ which its competitor preserves. The two branches carrying that pair replace the shared magnitude $s$ by $z_0<s$. Call their exponents $a,d_1$. In this appendix $z_0$ denotes a positive magnitude, independent of the complex transfer variable. Write
 
@@ -177,7 +178,7 @@ After clearing positive factors, every physical candidate is a root of the octic
 
 Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in Section 4 decides existence exactly.
 
-\section*{Appendix B. Global continuation, enclosures and the drawing}
+\section*{Appendix B. Continuation and bounds for the exponent arcs}
 
 For the allocation in Table 1 put $c=a_A$, $x=a_U$ and use $J=J(c,x)$ of Appendix A. The following formulas have no division by $c-x$ and extend to the left endpoint:
 
@@ -197,7 +198,7 @@ The strip has opposite residual signs on its two boundaries. Every possible zero
 
 An independent narrow-band certificate checks every $0.49\leq c\leq0.51$. With $\delta=c-1/2$ the zero lies within $0.000006$ of $0.45968535-0.90974\delta+0.118\delta^2$. The kernel checks 625 subintervals, including $\partial_x\Phi>13/5$ and feasibility throughout the band. A separately implemented rational-interval calculation uses 1,250 subintervals. The global proof above provides the exclusion outside this narrow band. Figure 2 uses 221 floating-point sections solely to render the two projections. Its CSV contains those sections, and the half-order table is independently reconstructed from the same algebraic root.
 
-\section*{Appendix C. Two bounds used in the counting arguments}
+\section*{Appendix C. Divided differences and cubics with fixed roots}
 
 For Section 3, write $x=N+M-P$, $y=N+M-Q$, $z=N+T'-P$, $w=M+T'-Q$, where $T'=1/t$ in the reversed ordering. Then $f[x,z]=PN$ and $f[y,w]=QM$. Divided differences of the rational function in Section 3 satisfy $f[i,j,k]>18$ and $f[x,j,k]>(4/9)f(x)$ on its physical interval. Indeed, $f(X)=-X-9/2+(9/4)/(X-3/2)+18/(3-X)$. The second divided differences of the two reciprocal terms are positive products of reciprocal distances. When $P\leq18$ the first bound is sufficient. When $P>18$, $z<3$ and $x>3/2$ give $P<2M$ and $NM>9/4$, so the second bound exceeds $P$. The identity $PN-QM=d_0 f[y,w,x]+(d_0+e)f[w,x,z]$ yields the inequality in Section 3. Repeated arguments are interpreted by continuity.
 
