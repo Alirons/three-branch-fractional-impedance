@@ -1,6 +1,6 @@
 # Literature coverage and priority comparisons
 
-The [priority audit](priority-audit.md) compares each of the three results with its closest antecedents and records why the manuscript cites 24 works. The [work and citation register](work-audit.csv) covers the original two lists and two citation follow-ups.
+The [priority audit](priority-audit.md) compares each of the three results with its closest antecedents and records why the manuscript cites 25 works. The [work and citation register](work-audit.csv) covers the original two lists and two citation follow-ups.
 
 | Entries | Coverage |
 | --- | --- |
