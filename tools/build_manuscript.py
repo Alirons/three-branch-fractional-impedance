@@ -14,7 +14,7 @@ def build():
     tex_path = PAPER / "manuscript.tex"
     source = tex_path.read_text(encoding="utf-8")
     figures = re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}", source)
-    assert len(figures) == len(set(figures)) == 4
+    assert len(figures) == len(set(figures)) == 5
     if shutil.which("latexmk") is None or shutil.which("lualatex") is None:
         raise SystemExit("Install latexmk and LuaLaTeX (TeX Live) to build the paper.")
     with TemporaryDirectory(prefix="tex-", dir=PAPER) as temp:
@@ -43,7 +43,7 @@ def build():
         plain = " ".join(output.decode("utf-8").split())
         for phrase in ("Liangan Liu", "Hongkai Wang", "Yiru Zhang", "Xuequn Cheng",
                        "chengxuequn@ustb.edu.cn", "Introduction", "Conclusions",
-                       "Figure 1", "Figure 2", "Figure 3", "Figure 4", "Table 1", "Table 2",
+                       *(f"Figure {i}" for i in range(1, len(figures) + 1)), "Table 1", "Table 2",
                        f"[{len(references)}]"):
             if phrase not in plain:
                 raise RuntimeError(f"Missing in typeset PDF: {phrase}")

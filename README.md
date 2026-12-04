@@ -6,7 +6,7 @@ This repository accompanies the study of a series resistance, two parallel resis
 
 | Resource | Contents |
 | --- | --- |
-| [Paper (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) | Three results, their proofs, four figures, and two tables. |
+| [Paper (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) | Three results, their proofs, five figures, and two tables. |
 | [Data and column definitions](data/README.md) | Both projections of the ambiguous family and the half-order worked example. |
 | [Verification guide](VERIFICATION.md) · [Lean entry point](ChemProofs.lean) | The proof modules and numerical checks for each result. |
 | [Priority audit](literature/priority-audit.md) · [Work and citation register](literature/work-audit.csv) | The original 77-work register and 17 subsequent comparisons, with the locations of all 28 manuscript references. |
@@ -21,7 +21,7 @@ The editable manuscript is `manuscript/manuscript.tex`. On a machine with TeX Li
 python3 tools/build_manuscript.py
 ```
 
-The script compiles the TeX, resolves its citations, checks the PDF text and fonts reported by the log, and writes `manuscript/manuscript.pdf`. It also creates `build/latex-source.zip` with the TeX file and all four vector figures. The [typesetting workflow](.github/workflows/manuscript.yml) performs the same steps on GitHub, saves the PDF, source ZIP and log as a run artifact, and updates the PDF on the default branch when the typesetting inputs are current.
+The script compiles the TeX, resolves its citations, checks the PDF text and fonts reported by the log, and writes `manuscript/manuscript.pdf`. It also creates `build/latex-source.zip` with the TeX file and all five vector figures. The [typesetting workflow](.github/workflows/manuscript.yml) performs the same steps on GitHub, saves the PDF, source ZIP and log as a run artifact, and updates the PDF on the default branch when the typesetting inputs are current.
 
 ## Reproduce the figures and theorems
 

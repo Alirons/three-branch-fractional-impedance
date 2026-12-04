@@ -29,6 +29,14 @@ def v(a):
 def w(a):
     return (2-a)*v(a)/3
 
+def branch_denominator(z, a, h):
+    return ((z + (h - a)) * z - v(a)) * z - w(a)
+
+
+def shared_pole_exponent(p):
+    return brentq(lambda a: branch_denominator(p, a, 0), 0, 1, xtol=1e-15)
+
+
 def family(c, x):
     J = 3*(c+x)-2-c*c-c*x-x*x
     K = 2*v(c)*v(x)/J
@@ -71,7 +79,7 @@ def example():
         assert abs(summed(z,values[:2])-summed(z,values[2:])) < 1.e-12
     assert .306449<A["g"]<.306452 and .463120<n<.463122
     assert .984613<values[0]["h"]<.984615 and .819807<values[1]["h"]<.819813
-    share=brentq(lambda a:p**3-a*p*p-v(a)*p-w(a),0,1)
+    share=shared_pole_exponent(p)
     assert .07728775 < share < .07728777
     return values
 
@@ -173,8 +181,7 @@ def curves():
     output(fig,"index-arcs")
 
 def branch_impedance(z, a, h, b):
-    denominator = ((z + (h - a)) * z - v(a)) * z - w(a)
-    return b * z**2 / denominator
+    return b * z**2 / branch_denominator(z, a, h)
 
 
 def nyquist(branches):
@@ -238,11 +245,45 @@ def nyquist(branches):
     output(fig, "nyquist")
 
 
+def shared_positive_pole(branches):
+    p, = {row["r"] for row in branches if row["branch"] == "higher"}
+    a_shared = shared_pole_exponent(p)
+    a_table = 1 / 3
+    exponents = np.unique(np.r_[np.linspace(.025, .4, 301), a_shared, a_table])
+    # For 0 < a < 1, D(0) < 0 < D(1), and the pure branch has one positive root.
+    poles = np.array([brentq(branch_denominator, 0, 1, args=(a, 0), xtol=1e-15)
+                      for a in exponents])
+    r_shared, r_table = poles[np.searchsorted(exponents, [a_shared, a_table])]
+    np.testing.assert_allclose(r_shared, p, rtol=0, atol=2e-13)
+
+    fig, ax = plt.subplots(figsize=(6.35, 2.8))
+    fig.subplots_adjust(left=.12, right=.98, bottom=.21, top=.96)
+    ax.plot(exponents, poles, color=blue, lw=2.2, label=r"Pure CPE pole $r_3(a_3)$")
+    ax.axhline(p, color=red, lw=1.5, ls="--", label=r"Fixed resistive-branch pole $p$")
+    ax.plot(a_table, r_table, "o", ms=6.3, mfc="white", mec=blue, mew=1.6, zorder=4)
+    ax.plot(a_shared, r_shared, "D", ms=6.8, mfc=red, mec="white", mew=.8, zorder=4)
+    ax.annotate("Table 2\n" + rf"$(1/3,\,{r_table:.6f})$", (a_table, r_table),
+                xytext=(-7, 7), textcoords="offset points", ha="right", va="bottom",
+                fontsize=8.4, color=ink)
+    ax.annotate("Shared pole\n" + rf"$({a_shared:.6f},\,{r_shared:.6f})$",
+                (a_shared, r_shared), xytext=(8, -7), textcoords="offset points",
+                ha="left", va="top", fontsize=8.4, color=ink)
+    ax.set(xlabel=r"Pure CPE exponent $a_3$", ylabel="Positive pole",
+           xlim=(exponents[0], exponents[-1]), ylim=(.18, .78))
+    ax.set_xticks(np.arange(.05, .401, .05))
+    ax.set_yticks(np.arange(.2, .71, .1))
+    ax.tick_params(labelsize=8)
+    ax.spines[["left", "bottom"]].set_color(gray)
+    ax.legend(loc="upper left", frameon=False, fontsize=8.2, handlelength=2.5)
+    output(fig, "shared-positive-pole")
+
+
 if __name__=="__main__":
     topology();curves()
     vals=example()
     root_exchange(vals)
     nyquist(vals)
+    shared_positive_pole(vals)
     with (DATA/"half-order.csv").open("w",newline="",encoding="utf8") as f:
         writer=csv.DictWriter(f,fieldnames=list(vals[0]));writer.writeheader();writer.writerows(vals)
     print(json.dumps(vals,indent=1))
