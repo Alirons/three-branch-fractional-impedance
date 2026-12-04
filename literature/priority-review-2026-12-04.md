@@ -26,7 +26,7 @@ The two arcs classify the degree-eight family with three distinct positive poles
 
 The following three sentences can follow a common statement of the model and its observation in the abstract or introduction. The circuit is the specified positive three-branch, finite-memory Grünwald–Letnikov model at $T=2$. Its complete noiseless transfer function is known at one fixed, known sampling interval. Relabeling the two resistive branches gives the same realization.
 
-1. A reduced denominator of degree nine determines all component parameters. At degree eight with three distinct positive poles, exactly one pattern of negative-root exchange can produce two different realizations, and positive parameters attain it.
+1. When its reduced denominator has degree nine, the complete impedance determines all component parameters up to interchange of the resistive branches. At degree eight with three distinct positive poles, exactly one pattern of negative-root exchange can produce two different realizations, and positive parameters attain it.
 2. Within that degree-eight class, the exponent pairs of a single circuit admitting the exchange form two open arcs. Fixing the exponent at the higher resistive-branch pole leaves at most one lower-pole exponent and one ordered conductance pair admitting compatible positive weights.
 3. At every reduced degree, each record has at most two positive realizations with pairwise distinct branch denominators. The bound is attained for a record in which the pure CPE shares a positive pole with a resistive branch in each realization.
 

@@ -11,7 +11,7 @@ This repository accompanies the study of a series resistance, two parallel resis
 | [Verification guide](VERIFICATION.md) · [Lean entry point](ChemProofs.lean) | The proof modules and numerical checks for each result. |
 | [Priority audit](literature/priority-audit.md) · [Work and citation register](literature/work-audit.csv) | The original 77-work register and 17 subsequent comparisons, with the locations of all 28 manuscript references. |
 
-A reduced denominator of degree nine determines every component value up to the branch permutation. At degree eight with three distinct positive poles, only one exchange of negative roots can give a second realization. For a single circuit, the exponent pairs admitting that exchange form two open arcs. Fixing the exponent at the higher resistive pole already gives at most one triple consisting of the other exponent and the two normalized conductances. At every reduced degree, pairwise distinct branch denominators give a sharp upper bound of two realizations, including an example where a positive pole is shared.
+When the reduced denominator has degree nine, the complete impedance uniquely determines every component value up to interchange of the resistive branches. At degree eight with three distinct positive poles, only one exchange of negative roots can give a second realization. For a single circuit, the exponent pairs admitting that exchange form two open arcs. Fixing the exponent at the higher resistive pole already gives at most one triple consisting of the other exponent and the two normalized conductances. At every reduced degree, pairwise distinct branch denominators give a sharp upper bound of two realizations, including an example where a positive pole is shared.
 
 ## Build the manuscript
 
