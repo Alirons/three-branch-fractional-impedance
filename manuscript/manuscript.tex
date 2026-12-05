@@ -330,12 +330,12 @@ All numerical values in this article are constructed from the circuit equations.
 \Needspace{9\baselineskip}
 \section{An eighth-degree eliminant for fixed exponents}
 
-Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$ in the two allocations of Table~\ref{tab:root-allocation}. The branch of smaller exponent keeps the roots $r,-u$ in its competitor. Its third root changes from $-s$ to $-z_0$, where $0<z_0<s$. Write $d_1$ for the competing exponent. Define
+Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$ in the two allocations of Table~\ref{tab:root-allocation}. The branch of smaller exponent keeps the roots $r,-u$ in its competitor. Its third root changes from $-s$ to $-z_0$, where $0<z_0<s$. Write $d_1$ for the competing exponent and $J=J(a,d_1)$. Define
 \[
-\begin{aligned}
- J&=J(a,d_1)=3(a+d_1)-2-a^2-ad_1-d_1^2, & C&=3a(1-a), & E&=3d_1(1-d_1),\\
- S(a,d_1)&=(2-a)J/E, & Z(a,d_1)&=(2-d_1)J/C .
-\end{aligned}
+\begin{gathered}
+ J=3(a+d_1)-2-a^2-ad_1-d_1^2,\qquad C=3a(1-a),\quad E=3d_1(1-d_1),\\
+ S(a,d_1)=\frac{(2-a)J}{E},\qquad Z(a,d_1)=\frac{(2-d_1)J}{C}.
+\end{gathered}
 \]
 
 \Needspace{10\baselineskip}
@@ -377,9 +377,12 @@ For algebraic input exponents, real-root isolation in Eq.~\eqref{eq:own-octic} p
 \noindent\emph{Reconstruction from the two higher-pole exponents.}
 Put $c=a_A$ and $x=a_U$ in Table~\ref{tab:root-allocation}. These branches share $p,-n$. With $J=J(c,x)$ from Appendix~A, the shared product $K=pn$ and difference $e=n-p$ give
 \[
- K=\frac{2v(c)v(x)}{J},\quad e=\frac{3K(1-c-x)}{J},\quad
- n=\frac{e+\sqrt{e^2+4K}}{2},\quad p=n-e,\quad t=\frac{w(c)}{K},\quad m=\frac{w(x)}{K}.
+\begin{alignedat}{3}
+ K&=\frac{2v(c)v(x)}{J}, &\qquad e&=\frac{3K(1-c-x)}{J}, &\qquad n&=\frac{e+\sqrt{e^2+4K}}{2},\\
+ p&=n-e, & t&=\frac{w(c)}{K}, & m&=\frac{w(x)}{K}.
+\end{alignedat}
 \]
+\Needspace{6\baselineskip}
 Write $\Pi=nm$, $\Sigma=n+m$. Eliminating the positive pole of a cubic with negative roots $-n,-m$ gives $G(u)=u(1-u)[(2-u)\Sigma-3\Pi]-6\Pi^2=0$ for its exponent. One root is $x$. Factoring it out gives
 \[
  G(u)=\Sigma(u-x)(u^2-Lu+E),\qquad
