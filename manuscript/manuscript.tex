@@ -203,7 +203,7 @@ Two quadratics agree if they have the same leading coefficient and agree at the 
 \end{equation}
 with $\lambda>0$. All four weights are positive. For a given record the observed roots fix the two candidate allocations, and evaluation at $p,q$ fixes the weights for each.
 
-At $p,q,-n,-m,-t$ the common numerator has signs $+,-,+,+,-$, respectively. Thus all five resistive poles remain visible (Fig.~\ref{fig:root-exchange}), although the products of the two cubics are $(z+n)L$ in realization~I and $(z+m)L$ in realization~II. For existence, the half-order construction in Appendix~B satisfies the strict cubic and positivity tests for all four branches and gives $h_1>1/2$. For the pure CPE, $v(1/3)=1/9$ and $w(1/3)=5/81$. Evaluating the two denominators at $z=1/2$ gives
+At $p,q,-n,-m,-t$ the common numerator has signs $+,-,+,+,-$, respectively. Thus all five resistive poles remain visible (Fig.~\ref{fig:root-exchange}), although the products of the two cubics are $(z+n)L$ in realization~I and $(z+m)L$ in realization~II. For existence, the half-order construction in Section~4 and Appendix~B satisfies the strict cubic and positivity tests for all four branches and gives $0.984613<h_1<0.984615$, in particular $h_1>1/2$. For the pure CPE, $v(1/3)=1/9$ and $w(1/3)=5/81$. Evaluating the two denominators at $z=1/2$ gives
 \[
 \begin{aligned}
  D_{1/2,h_1}(1/2)&=\frac{h_1}{4}-\frac18>0,\\
@@ -284,11 +284,10 @@ The slopes in the coordinates of a single circuit are therefore
 Appendix~B reconstructs $g$ and $y$ from $(c,x)$ by rational operations and square roots. Lemma~\ref{lem:strip-graph} keeps their denominators and radicands strictly positive on the certified strip. Composition with $x=X(c)$ therefore makes $g(c)$ and $y(c)$ real analytic for $c_L<c<c_R$. Since $X'(c)<0$, the real-analytic inverse function theorem gives an analytic inverse on $(x_R,c_L)$, where the local inverses agree by injectivity. The second arc is consequently the analytic graph $\beta=y(X^{-1}(\alpha))$.
 
 At the left limit $c=x=c_L$ and $m=t$. In the own-circuit plane this gives two distinct excluded limiting points, $(c_L,g_L)$ and $(c_L,y_L)$, where $0.29036<g_L<0.29038$ and $0.68785<y_L<0.68787$. At the right limit $m=n$, $p=q$, $g=x_R$ and $y=c_R$. The two excluded limiting points there are $(c_R,x_R)$ and $(x_R,c_R)$. The thresholds satisfy
-
-\[0.37999409513<x_R<0.37999409515,\qquad 0.47891873586<c_L<0.47891873588,\]
-
-\[0.58833153<c_R<0.58833156 .\]
-
+\begin{gather*}
+ 0.37999409513<x_R<0.37999409515,\qquad 0.47891873586<c_L<0.47891873588,\\
+ 0.58833153<c_R<0.58833156 .
+\end{gather*}
 The strict inequalities $t<m<n$ and $p>q$ exclude the limiting points. Thus no $\alpha$ outside the two open intervals is admissible. Inside their union exactly one arc gives $\beta$, and part~(a) supplies its unique ordered conductance pair.
 \end{proof}
 
@@ -328,9 +327,7 @@ Let $r>0$ be a positive pole of one or more branches. For each incident branch w
 The pole therefore remains simple and visible when several branches share it.
 
 To identify a branch with a nonreal pole, fix its quadratic factor $Q=z^2+kz+\ell$. Eliminating $r$ gives $k\,w(a)=\ell(v(a)+\ell)$, so every compatible exponent obeys
-
 \[ka^3+(3\ell-3k)a^2+(2k-3\ell)a-6\ell^2=0 .\]
-
 This cubic is negative at 1 and has positive leading coefficient, so at most two distinct roots lie in $(0,1)$. Each determines $r=(v(a)+\ell)/k$. Distinct exponents give distinct $r$ here because $(r,Q)$ fixes the entire cubic and its coefficients recover $a$. For the zero $\xi$ of $Q$ in the upper half-plane, let $J_Q=\{i:Q\mid D_i\}$. Cancelling $Q$ in the incident terms of $F$ gives
 \[
  (QF)(\xi)=\sum_{i\in J_Q}\frac{b_i}{\xi-r_i},\qquad
@@ -395,7 +392,7 @@ For the three-branch $T=2$ GL model, a complete noiseless record at one known sa
 
 \section*{Data and code availability}
 
-All numerical values in this article are constructed from the circuit equations. The data for both exponent arcs and the half-order example, the figure-generation code, an independent rational-interval checker, the Lean proofs and the LaTeX source are available in the accompanying repository at \url{https://github.com/Alirons/three-branch-fractional-impedance}. The data, figures and proof sources for this revision are preserved in \href{https://github.com/Alirons/three-branch-fractional-impedance/tree/53d57b021aad35f7c928e6cf3a8716ee8cf5e051}{snapshot \texttt{53d57b021a}}. The verification guide maps Lemmas~\ref{lem:cubic-test} and~\ref{lem:secant-obstruction}, Results~\ref{res:1a}--\ref{res:3}, the four appendix lemmas and the Section~6 cancellation claims to Lean declarations. The Lean kernel checks the formal proofs and interval certificates. The Python scripts independently check algebra and intervals and use floating-point arithmetic for the tables and figures.
+All numerical values in this article are constructed from the circuit equations. The data for both exponent arcs and the half-order example, the figure-generation code, an independent rational-interval checker, the Lean proofs and the LaTeX source are available in the accompanying repository at \url{https://github.com/Alirons/three-branch-fractional-impedance}. The manuscript source, verification guide, data, figures and proof sources for this preprint are preserved at \href{https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv}{release \texttt{v1.0-chemrxiv}}. The verification guide maps Lemmas~\ref{lem:cubic-test} and~\ref{lem:secant-obstruction}, Results~\ref{res:1a}--\ref{res:3}, the four appendix lemmas and the Section~6 cancellation claims to Lean declarations. The Lean kernel checks the formal proofs and interval certificates. The Python scripts independently check algebra and intervals and use floating-point arithmetic for the tables and figures.
 
 \appendix
 \renewcommand{\thesection}{Appendix~\Alph{section}.}
@@ -445,7 +442,7 @@ The second derivative of $Z$ is $(6d_1+2a-10)/C<0$, while $Z(a,1)=(2-a)/(3(1-a))
 For algebraic input exponents, real-root isolation in Eq.~\eqref{eq:own-octic} produces the candidates. The branch and root-order tests of Result~\ref{res:2a} decide whether the surviving candidate gives a circuit. Prescribed weights must also satisfy Eq.~\eqref{eq:exchange-weights}.
 
 \Needspace{8\baselineskip}
-\section{Continuation and certified bounds for the exponent arcs}
+\section{Continuation and certified bounds for the \mbox{exponent arcs}}
 
 \noindent\emph{Reconstruction from the two higher-pole exponents.}
 Put $c=a_A$ and $x=a_U$ in Table~\ref{tab:root-allocation}. These branches share $p,-n$. With $J=J(c,x)$ from Appendix~A, the shared product $K=pn$ and difference $e=n-p$ give
