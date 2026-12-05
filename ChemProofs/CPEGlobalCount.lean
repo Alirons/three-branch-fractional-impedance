@@ -214,7 +214,11 @@ theorem baseline_and_pure_unique_distinct_denominators {A B D U V W : Branch} {d
       (orderRows a b d h).D.branch = d.branch := by
     unfold orderRows
     split <;> rfl
-  simpa only [weakOrdered, pure] using And.intro obs.1 eqn
+  have left : (weakOrdered I).D.branch = D :=
+    pure (rootRow A I.ha.le) (rootRow B I.hb.le) (rootRow D I.hd.ge) I
+  have right : (weakOrdered J).D.branch = W :=
+    pure (rootRow U J.ha.le) (rootRow V J.hb.le) (rootRow W J.hd.ge) J
+  exact ⟨obs.1,left.symm.trans (eqn.trans right)⟩
 
 /-- For two circuits labelled by decreasing resistive positive pole, the full record
     identifies the baseline, the entire pure branch and both labelled positive poles. -/

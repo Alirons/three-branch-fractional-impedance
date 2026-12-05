@@ -132,11 +132,12 @@ theorem inverse_projection_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
   have agree : ψ =ᶠ[𝓝 (b.X c)] b.inverseX l r := by
     filter_upwards [stays,zero] with α inside eqn
     have hx : b.X (ψ α) = α := sub_eq_zero.mp eqn
-    exact (hx ▸ inverseX_apply ends inside).symm
+    exact (inverseX_apply ends inside).symm.trans (congrArg (b.inverseX l r) hx)
   have inv := analytic.congr agree
   refine ⟨inv,?_⟩
-  have along := (observed_exponents_analytic ends hc).2
-  rw [← inverseX_apply ends hc] at along
+  have along : AnalyticAt ℝ (b.observed .y) (b.inverseX l r (b.X c)) := by
+    rw [inverseX_apply ends hc]
+    exact (observed_exponents_analytic ends hc).2
   exact along.comp inv
 
 theorem endpoints (b : GlobalEnclosure) : ∃ l r xr, Endpoints b l r xr := by
