@@ -42,6 +42,8 @@ git diff --exit-code -- ChemProofs/CPEOcticCoverData.lean "ChemProofs/CPEOcticCo
 python3 -B tools/make_figures.py
 ```
 
+For the repeatability check, run the figure generator a second time in the same environment. In the reference checkout, `git diff --exit-code -- data/ manuscript/figures/` checks the resulting files against the archived outputs. The CI job also hashes the two CSVs and all ten figures after the first run and checks those hashes after the second.
+
 The handwritten Lean modules give the model, theorems and certificate checker. The cover generator writes the integer subdivisions to `CPEOcticCoverData.lean`, the eight `CPEOcticCoverPart*.lean` files and `CPEOcticGlobalChecks.lean`. The independent interval checker in `tools/certify_arcs.py` uses only the Python standard library. The figure generator writes the two model-derived CSV files, five vector PDFs used by the manuscript, and their PNG previews. The literature register is maintained separately.
 
 With [elan](https://github.com/leanprover/elan) installed, run the following commands from the same directory. [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json) pin Lean and mathlib, respectively.
