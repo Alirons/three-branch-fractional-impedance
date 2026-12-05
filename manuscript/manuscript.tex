@@ -7,6 +7,7 @@
 
 \usepackage{microtype,placeins,needspace}
 \newtheorem{lemma}{Lemma}
+\newtheorem{appendixlemma}{Lemma}[section]
 
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=black,pdfauthor={Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng}}
 
@@ -139,7 +140,7 @@ Here $X_q,X_p$ correspond to the original two cubics, and $f[x,y]=(f(y)-f(x))/(y
 
 If two solutions swap their omitted magnitudes, both poles must carry each of two negative-factor pairs with one magnitude in common. The larger alternative at $q$ violates Eq.~\eqref{eq:secant-obstruction}. This also proves uniqueness when a negative magnitude repeats, since a swap is then the only possible alternative. For three distinct magnitudes, the two sets of omissions at $p$ and $q$ must therefore overlap at exactly one magnitude. It cannot be the middle one, which opposite ordering would pair with itself. If it were the largest, omitting it at both poles in different realizations would leave the same two smaller roots at $p$ and $q$. The other $q$-cubic would replace one of them by the largest, again violating Eq.~\eqref{eq:secant-obstruction}. The overlap is thus the smallest magnitude $t$. Labelling the others $n,m$ yields the four cubics in Table~\ref{tab:root-allocation}, with the order of $n,m$ still to be determined.
 
-For the remaining reversed ordering $t<n<m$, let $P=1/p$, $Q=1/q$, $N=1/n$, $M=1/m$, $d_0=Q-P>0$, $e=N-M>0$. The divided-difference bound in Appendix~C gives the first inequality below. Substitution of $Q=P+d_0$ and $N=M+e$ gives the middle equality, so the reversed ordering would require
+For the remaining reversed ordering $t<n<m$, let $P=1/p$, $Q=1/q$, $N=1/n$, $M=1/m$, $d_0=Q-P>0$, $e=N-M>0$. Lemma~\ref{lem:divided-bound} gives the first inequality below. Substitution of $Q=P+d_0$ and $N=M+e$ gives the middle equality, so the reversed ordering would require
 \[
  P(2d_0+e)<PN-QM=Pe-Md_0<Pe .
 \]
@@ -194,11 +195,7 @@ Set $p=r_\alpha$, $q=r_\beta$, $j=u_\alpha$, $k=u_\beta$. Require $p>q$ and both
 \]
 Both cubics in the applicable row must pass Lemma~\ref{lem:cubic-test}. Equal exponents are excluded by the strict order above.
 
-For fixed $\alpha,\beta$, Appendix~A expresses $S=s$ and the replacement magnitude $0<Z<S$ in terms of one competing exponent $d_1$. The branch with the larger exponent $b'=\max(\alpha,\beta)$ must satisfy
-\[
- v(b')=\frac{w(b')}{S}+\frac{w(b')}{Z}-SZ .
-\]
-Between any two candidates satisfying the physical inequalities, both $S$ and $Z$ increase strictly with $d_1$. The right-hand side therefore decreases strictly, while the left-hand side is fixed. At most one candidate from the octic of Appendix~A can pass, fixing $s$ and both conductances.
+For fixed $\alpha,\beta$, Lemma~\ref{lem:octic-candidate} gives at most one competing exponent $d_1$ from the filtered roots of Eq.~\eqref{eq:own-octic}. It fixes $s=S(\min(\alpha,\beta),d_1)$. The reconstruction above then gives the only possible ordered conductance pair.
 
 Conversely, a passing candidate yields the two allocations of Table~\ref{tab:root-allocation}. Equation~\eqref{eq:exchange-weights} supplies compatible positive weights. If the original weights are prescribed, they admit a common positive scale in that equation exactly when their ratio agrees with the two entries for that realization. A common pure CPE can be chosen with its positive pole below $q$, since $D_{\gamma,0}(0)<0$ and $D_{\gamma,0}(q)\to q^3>0$ as its exponent $\gamma\downarrow0$. The five resistive poles remain visible by Section~3. With that pure CPE and a common positive baseline, the record has degree eight and two realizations, one with the specified exponents and the recovered conductances.
 \end{proof}
@@ -208,12 +205,10 @@ Conversely, a passing candidate yields the two allocations of Table~\ref{tab:roo
 
 \begin{proof}[Proof of Result 2(b)]
 Use $g,y$ for the lower-pole exponents paired with $c,x$, respectively. The exponent order from part~(a) reads $g<x<c<y$. After the first three cubics have been reconstructed, the GL coefficient condition on the fourth becomes
-\[
- \Phi(c,x)=v(y)-\bigl[q(m+t)-mt\bigr]=0 .
-\]
-Appendix~B shows that the zeros satisfying the strict cubic and root-order tests give exactly the physical family. It confines all such zeros to a strip. The two boundaries of the strip have opposite residual signs at each $c$, and $\partial_x\Phi>0$ at every zero in the strip. Each vertical section therefore has exactly one crossing. The implicit function theorem gives an analytic graph $x=X(c)$. The derivative signs and strict root-order tests in Appendix~B restrict its physical part to $c_L<c<c_R$.
-
-On this graph, primes denote total derivatives with respect to $c$. Appendix~B gives $X^\prime<0$, $g^\prime>0$ and $y^\prime<0$. Let $x_R$ denote the limit of $X(c)$ at $c_R$. Projecting onto the exponents of a single circuit gives
+\begin{equation}\label{eq:arc-residual}
+ V_*=q(m+t)-mt,\qquad \Phi(c,x)=v(y)-V_*=0 .
+\end{equation}
+Lemma~\ref{lem:strip-graph} identifies all physical zeros as the analytic graph $x=X(c)$ for $c_L<c<c_R$. Its derivative signs give $X^\prime<0$, $g^\prime>0$ and $y^\prime<0$, where primes denote total derivatives along this graph. Let $x_R$ denote the limit of $X(c)$ at $c_R$. Projecting onto the exponents of a single circuit gives
 \[
 \begin{alignedat}{3}
  \mathrm{I}\quad  &(\alpha,\beta)=(c,g),    &\qquad &c_L<\alpha<c_R,&\qquad &s=n,\\
@@ -297,7 +292,7 @@ Suppose both resistive branches share $p$. Write $F_{\mathrm{res}}$ for their su
  B=\lim_{z\to\infty} z^2G(z)=b_1+b_2,\qquad
  R_*=\lim_{z\to-m}(z+m)^\nu G(z)=b_1f_1+b_2f_2>0 .
 \]
-At most two GL cubics can have the given roots $p,-m$ (Appendix~C). In each circuit select the smaller positive $f_i$ if both are positive, or the only positive one. Two circuits must select the same cubic, with unit contribution $u$. If their other contributions both vanish, the selected weight is $R_*/u$, and subtraction identifies the remaining branch. If exactly one vanishes, the respective inequalities $R_*<Bu$ and $R_*\geq Bu$ contradict equality. If both are positive, pairwise distinctness forces both companion cubics to match. Two distinct fixed monic denominators have unique weights. These cases exclude three different realizations.
+By Lemma~\ref{lem:fixed-roots}, at most two GL cubics can have the given roots $p,-m$. In each circuit select the smaller positive $f_i$ if both are positive, or the only positive one. Two circuits must select the same cubic, with unit contribution $u$. If their other contributions both vanish, the selected weight is $R_*/u$, and subtraction identifies the remaining branch. If exactly one vanishes, the respective inequalities $R_*<Bu$ and $R_*\geq Bu$ contradict equality. If both are positive, pairwise distinctness forces both companion cubics to match. Two distinct fixed monic denominators have unique weights. These cases exclude three different realizations.
 
 \smallskip\noindent\emph{Attainment of the bound.}
 Retain the two pairs of resistive branches from the half-order example in Table~\ref{tab:half-order}. Their common higher positive pole satisfies $0<p<1$. Write $r_3(a_3)$ for the positive pole of the pure CPE. At the original exponent $a_3=1/3$, its pole is $r_3(1/3)\simeq0.65021972$. To give this branch the same pole $p$ as the higher-pole resistive branch, regard $D_{a_3,0}(p)$ as a continuous function of $a_3$. Its endpoint values are $p^3>0$ and $p^2(p-1)<0$, so some $0<a_3<1$ gives $r_3(a_3)=p$. Figure~\ref{fig:shared-positive-pole} marks one such exponent, $a_3\simeq0.07728776$, at $p\simeq0.35677135$. Replacing the pure CPE in both circuits at the same weight $b_3=1$ adds the same new branch impedance to the two equal resistive sums. Its nonreal roots distinguish its denominator from both resistive cubics. By Eq.~\eqref{eq:positive-residue}, the common pole remains visible. The new record attains the bound of two with positive-pole sharing in both circuits.
@@ -329,57 +324,141 @@ For this three-branch $T=2$ GL model, every degree-nine record determines its co
 
 All numerical values in this article are constructed from the circuit equations. The data for both exponent arcs and the half-order example, the figure-generation code, an independent rational-interval checker, the Lean proofs and the LaTeX source are available in the accompanying repository at \url{https://github.com/Alirons/three-branch-fractional-impedance}. The verification guide there maps the results in Sections 3--5 and the appendices to their Lean declarations.
 
-\section*{Appendix A. An eighth-degree eliminant for fixed exponents}
+\appendix
+\renewcommand{\thesection}{Appendix~\Alph{section}.}
+\renewcommand{\theappendixlemma}{\Alph{section}.\arabic{appendixlemma}}
+\Needspace{9\baselineskip}
+\section{An eighth-degree eliminant for fixed exponents}
 
-Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$. In either admissible allocation the branch of smaller exponent has a root pair $r,-u$ which its competitor preserves. The two branches carrying that pair replace the shared magnitude $s$ by $z_0<s$. Call their exponents $a,d_1$. In this appendix $z_0$ denotes a positive magnitude, independent of the complex transfer variable. Write
-
-\[J(a,d_1)=3(a+d_1)-2-a^2-ad_1-d_1^2,\quad C=3a(1-a),\quad E=3d_1(1-d_1).\]
-
-Putting $K=ru$ gives $w(a)=Ks$, $w(d_1)=Kz_0$ and $(d_1-a)v(a)v(d_1)=3K^2(s-z_0)>0$. Elimination gives $KJ=2v(a)v(d_1)$ and hence
-
-\[S=\frac{(2-a)J}{E}=s,\qquad Z=\frac{(2-d_1)J}{C}=z_0,\qquad v(b')=\frac{w(b')}{S}+\frac{w(b')}{Z}-SZ .\]
-
-After clearing positive factors, every physical candidate is a root of the octic
-
+Let $a=\min(\alpha,\beta)$ and $b'=\max(\alpha,\beta)$ in the two allocations of Table~\ref{tab:root-allocation}. The branch of smaller exponent keeps the roots $r,-u$ in its competitor. Its third root changes from $-s$ to $-z_0$, where $0<z_0<s$. Write $d_1$ for the competing exponent. Define
 \[
+\begin{aligned}
+ J&=J(a,d_1)=3(a+d_1)-2-a^2-ad_1-d_1^2, & C&=3a(1-a), & E&=3d_1(1-d_1),\\
+ S(a,d_1)&=(2-a)J/E, & Z(a,d_1)&=(2-d_1)J/C .
+\end{aligned}
+\]
+
+\Needspace{10\baselineskip}
+\begin{appendixlemma}[Octic candidates at fixed exponents]\label{lem:octic-candidate}
+For fixed $0<a<b'<1$, every admissible allocation gives a root $d_1$ of the polynomial
+\begin{equation}\label{eq:own-octic}
 \begin{aligned}
  P(d_1)={}&w(b')EC\big((2-a)C+(2-d_1)E\big)\\
           &-v(b')(2-a)(2-d_1)JEC-(2-a)^2(2-d_1)^2J^3 .
 \end{aligned}
+\end{equation}
+It has degree eight. At most one root satisfies $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The root from an admissible allocation satisfies all three tests and gives $s=S(a,d_1)$.
+\end{appendixlemma}
+\begin{proof}
+Set $K=ru$. Comparing coefficients gives $w(a)=Ks$, $v(a)=K+(r-u)s$, and the same identities with $(d_1,z_0)$ in place of $(a,s)$. Taking differences yields
+\[
+ (d_1-a)v(a)v(d_1)=3K^2(s-z_0),\qquad
+ (d_1-a)J=6K(s-z_0).
 \]
-Only the last term contributes to degree eight, with leading coefficient $(2-a)^2>0$.
+The first identity gives $d_1>a$. Dividing the two gives $KJ=2v(a)v(d_1)$, and substitution then gives $s=S$, $z_0=Z$. The branch of exponent $b'$ carries the roots $-S,-Z$, so its positive root is $w(b')/(SZ)$. Its linear coefficient therefore requires
+\[
+ v(b')=\frac{w(b')}{S}+\frac{w(b')}{Z}-SZ .
+\]
+On $0<Z<S$ we have $J>0$. Multiplying the last equation by $SZ$ and then by $(EC)^2/J$ gives Eq.~\eqref{eq:own-octic} set equal to zero. Only its last term contributes to degree eight, with leading coefficient $(2-a)^2$. Also $(SZ)^2<w(b')(S+Z)<2w(b')S$. As $v(b')\leq1/8$ and $w(b')<1/12$, this gives $Z^3<2w(b')<1/6$ and hence $Z<2/3$.
 
-Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in the proof of Result~2(a) decides existence exactly.
+For fixed $a$, direct differentiation gives
+\[
+ \frac{\partial S}{\partial d_1}
+ =\frac{(2-a)^2\big[(1-a)(1-d_1)^2+a d_1^2\big]}{3d_1^2(1-d_1)^2}>0 .
+\]
+The second derivative of $Z$ is $(6d_1+2a-10)/C<0$, while $Z(a,1)=(2-a)/(3(1-a))>2/3$. For two candidates $d_1<d_2$, the secant slope of $Z$ from $d_2$ to 1 is positive. Concavity makes the slope from $d_1$ to $d_2$ positive as well. Thus both $S$ and $Z$ increase between the two candidates. The right-hand side of the coefficient equation strictly decreases, so it cannot equal the same $v(b')$ twice.
+\end{proof}
 
-\section*{Appendix B. Continuation and bounds for the exponent arcs}
+For algebraic input exponents, real-root isolation in Eq.~\eqref{eq:own-octic} produces the candidates. The branch and root-order tests of Result~2(a) decide whether the surviving candidate gives a circuit. Prescribed weights must also satisfy Eq.~\eqref{eq:exchange-weights}.
 
-For the allocation in Table 1 put $c=a_A$, $x=a_U$ and use $J=J(c,x)$ of Appendix A. The following formulas have no division by $c-x$ and extend to the left endpoint:
+\Needspace{8\baselineskip}
+\section{Continuation and bounds for the exponent arcs}
 
-\[K=\frac{2v(c)v(x)}{J},\quad e=\frac{3K(1-c-x)}{J},\quad n=\frac{e+\sqrt{e^2+4K}}{2},\quad p=n-e .\]
+\noindent\emph{Reconstruction from the two higher-pole exponents.}
+Put $c=a_A$ and $x=a_U$ in Table~\ref{tab:root-allocation}. These branches share $p,-n$. With $J=J(c,x)$ from Appendix~A, the shared product $K=pn$ and difference $e=n-p$ give
+\[
+ K=\frac{2v(c)v(x)}{J},\quad e=\frac{3K(1-c-x)}{J},\quad
+ n=\frac{e+\sqrt{e^2+4K}}{2},\quad p=n-e,\quad t=\frac{w(c)}{K},\quad m=\frac{w(x)}{K}.
+\]
+Write $\Pi=nm$, $\Sigma=n+m$. Eliminating the positive pole of a cubic with negative roots $-n,-m$ gives $G(u)=u(1-u)[(2-u)\Sigma-3\Pi]-6\Pi^2=0$ for its exponent. One root is $x$. Factoring it out gives
+\[
+ G(u)=\Sigma(u-x)(u^2-Lu+E),\qquad
+ L=3-3\Pi/\Sigma-x,\qquad E=6\Pi^2/(\Sigma x).
+\]
+Since $G(1)=-6\Pi^2<0$ and $x<1$, the quadratic is negative at 1. Its two roots straddle 1, and its smaller root supplies the other physical exponent $g$. The remaining quantities follow from the cubic coefficients,
+\[
+ g=\frac{L-\sqrt{L^2-4E}}{2},\qquad q=\frac{v(g)+\Pi}{\Sigma},\qquad
+ y=2-\frac{3qmt}{V_*},
+\]
+where $V_*$ is given by Eq.~\eqref{eq:arc-residual}. These formulas extend to $c=x$ without division by $c-x$. The fourth cubic is admissible when its residual vanishes and the strict physical tests hold. Those tests are $0<c,x<1$, $w(c)<w(x)$, $K>0$, $0<t<m<n$, $L^2>4E$, $0<q<p$, $V_*>0$, $0<g,y<1$ and positive $h$ for all four cubics. With these tests, coefficient comparison recovers all four cubics of Table~\ref{tab:root-allocation} in both directions.
 
-\[t=\frac{w(c)}{K},\quad m=\frac{w(x)}{K},\quad P=nm,\quad S=n+m,\quad L=3-3P/S-x,\quad E=6P^2/(Sx).\]
+\Needspace{7\baselineskip}
+\begin{appendixlemma}[The zero graph and its physical interval]\label{lem:strip-graph}
+Let $x_\pm(c)=0.91-0.9c\pm0.002$. For each $0.47\le c\le0.60$ there is exactly one zero $x=X(c)$ of $\Phi$ in $[x_-(c),x_+(c)]$. All physical zeros lie on this graph, precisely at $c_L<c<c_R$. On that interval $X$ is real analytic and $X'<0$, $g'>0$, $y'<0$ along the graph.
+\end{appendixlemma}
+\begin{proof}
+The analytic exclusions confine every physical zero to $1/6<x<1/2$, $x<c<9/10$, $J>1/100$. For example, $G'(x)<0$ because $x$ is the larger physical root. The inequalities $m<1/2$ and $\Pi/\Sigma<m$ would give $G'(x)>0$ for $x\leq1/6$. The formula $m=S(x,c)$ from Appendix~A similarly excludes $x\geq1/2$. Two further bounds tighten the cover. The two lower-pole cubics give $1/t-1/n=3/(2-y)-3/(2-g)<3/2$. The other quadratic root exceeds 1, whereas $g<1/2$, so $L^2-4E>1/4$.
 
-\[g=\frac{L-\sqrt{L^2-4E}}{2},\quad q=\frac{v(g)+P}{S},\quad V_*=q(m+t)-mt .\]
+On this rectangle an interval cover with 2,288 leaves excludes boxes using a violated necessary condition, direct residual bounds, or a center value and derivative bounds. It confines all physical zeros to the stated strip. The calculation uses outward-rounded rationals on a grid of spacing $10^{-16}$ and integer square-root bounds. A second cover with 128 leaves in the strip and 26 and 23 segments on the lower and upper edges certifies
+\[
+ \Phi(c,x_-(c))<0<\Phi(c,x_+(c)),\qquad
+ \partial_x\Phi(c,x)>0\quad\bigl(x_-(c)\le x\le x_+(c)\bigr).
+\]
+Continuity gives a zero in every vertical section and strict increase makes it unique. The analytic implicit function theorem gives local graphs in the interior, which agree wherever they meet. Along their common graph the derivative of any reconstructed quantity $U(c,x)$ is
+\[
+ \frac{d}{dc}U(c,X(c))
+ =\frac{U_c\Phi_x-U_x\Phi_c}{\Phi_x}\bigg|_{x=X(c)} .
+\]
+The certified numerator signs give $X'<0$, $g'>0$, $y'<0$, $(n-m)'<0$ and $(p-q)'<0$.
 
-\[y=2-\frac{3qmt}{V_*},\qquad \Phi(c,x)=v(y)-V_* .\]
+The left endpoint is isolated by $\Phi(c_L,c_L)=0$, where $m=t$. On the right, $x_R$ is the isolated root of $12x^3-36x^2+33x-8=0$ in the interval reported in Section~4. At this root $c_R$ solves $S(x_R,c_R)=2w'(x_R)/v'(x_R)$. Substitution gives $n=m$, $p=q$, $g=x_R$ and $y=c_R$. Because $X$ decreases from its crossing with $x=c$, the test $x<c$ holds exactly to the right of $c_L$ on the strip graph. The decreasing gaps $n-m$ and $p-q$ are positive exactly to the left of $c_R$. Between the endpoints, $6(w(x)-w(c))=(c-x)J>0$ gives $t<m$, and the remaining positivity tests hold by the strip bounds. This proves the stated physical interval.
+\end{proof}
 
-The first two cubics share the positive root $p$ and negative root $-n$, so $K=pn$. The two cubics sharing $-n,-m$ have exponents that solve $G(u)=u(1-u)[(2-u)S-3P]-6P^2=0$. Its third root is greater than 1 and the smaller physical root gives $g$. The fourth cubic now has just the GL coefficient constraint $\Phi=0$ left. Require $0<c,x<1$, $w(c)<w(x)$, $K>0$, $0<t<m<n$, $L^2>4E$, $0<q<p$, $V_*>0$, $0<g,y<1$ and all four $h>0$. Substitution gives necessity and sufficiency.
+\smallskip\noindent\emph{Independent check near the half-order section.}
+For $0.49\leq c\leq0.51$, put $\delta=c-1/2$. A separate certificate places the zero within $0.000006$ of $0.45968535-0.90974\delta+0.118\delta^2$. The kernel checks 625 subintervals, including $\partial_x\Phi>13/5$ and feasibility throughout the band. An independent rational-interval calculation uses 1,250 subintervals. Figure~\ref{fig:exponent-arcs} uses 221 floating-point sections to render the two projections. Its CSV contains those sections, and Table~\ref{tab:half-order} is independently reconstructed from the same algebraic root at $c=1/2$.
 
-The analytic exclusions confine every physical zero to $1/6<x<1/2$, $x<c<9/10$, $J>1/100$. For instance $G'(x)<0$ because $x$ is its larger physical root. The inequalities $m<1/2$ and $P/S<m$ would give $G'(x)>0$ for $x\leq1/6$. The formula for $m=S(x,c)$ in Appendix A similarly excludes $x\geq1/2$. Two other necessary bounds aid pruning. The two lower-pole cubics give $1/t-1/n=3/(2-y)-3/(2-g)<3/2$. The other root of the quadratic for $g$ exceeds 1, whereas $g<1/2$, so $L^2-4E>1/4$. On the resulting rectangle the interval proof discards boxes by violated necessary conditions, by direct residual bounds, or by a center value with derivative bounds. It retains all remaining boxes inside $0.47\leq c\leq0.60$, $|x-(0.91-0.9c)|\leq0.002$. Outward-rounded fixed-point rationals of mesh $10^{-16}$ and integer square-root bounds are used. The full cover has 2,288 leaves. A second cover has 128 leaves in the strip, with 26 and 23 segments on its lower and upper boundaries.
+\Needspace{8\baselineskip}
+\section{Divided differences and cubics with fixed roots}
 
-The strip has opposite residual signs on its two boundaries. Every possible zero has $\partial_x\Phi>0$, so each vertical section has one zero. Indeed, a compact set of simple zeros is finite and two successive upward crossings are impossible. Analytic implicit continuation gives $X(c)$. Along this graph the signs are $X'<0$, $g'>0$, $y'<0$, $(n-m)'<0$ and $(p-q)'<0$, with the remaining strict physical tests satisfied wherever required. The left endpoint is the isolated solution of $\Phi(c,c)=0$. On the right, $x_R$ is the isolated root of $12x^3-36x^2+33x-8=0$ in the interval in the proof of Result~2(b). At that $x$, $c_R$ solves $S(x,c)=2w'(x)/v'(x)$ with $S$ as in Appendix A. Substitution gives $n=m$, $p=q$, $g=x_R$ and $y=c_R$ simultaneously. The signs determine exactly the open physical subarc.
+In the reversed ordering $t<n<m$ of Section~3, use its reciprocal magnitudes $P,Q,N,M$ and put $T'=1/t$. The four abscissae of the GL curve are
+\[
+ x=N+M-P,\qquad y=N+M-Q,\qquad z=N+T'-P,\qquad w=M+T'-Q .
+\]
 
-An independent narrow-band certificate checks every $0.49\leq c\leq0.51$. With $\delta=c-1/2$ the zero lies within $0.000006$ of $0.45968535-0.90974\delta+0.118\delta^2$. The kernel checks 625 subintervals, including $\partial_x\Phi>13/5$ and feasibility throughout the band. A separately implemented rational-interval calculation uses 1,250 subintervals. The global proof above provides the exclusion outside this narrow band. Figure~\ref{fig:exponent-arcs} uses 221 floating-point sections solely to render the two projections. Its CSV contains those sections, and the half-order table is independently reconstructed from the same algebraic root.
+\Needspace{6\baselineskip}
+\begin{appendixlemma}[Divided-difference bound for the reversed ordering]\label{lem:divided-bound}
+If the four cubics of Table~\ref{tab:root-allocation} are admissible with this ordering, their secants satisfy $PN-QM>P(2d_0+e)$, where $d_0=Q-P>0$ and $e=N-M>0$.
+\end{appendixlemma}
+\begin{proof}
+For three arguments $s_i\in(3/2,3)$ put $\ell_i=s_i-3/2$ and $u_i=3-s_i$. The partial fractions of the curve and its second divided difference are
+\[
+\begin{aligned}
+ f(X)&=-X-9/2+\frac{9/4}{X-3/2}+\frac{18}{3-X},\\
+ f[s_1,s_2,s_3]&=\frac{9/4}{\ell_1\ell_2\ell_3}+\frac{18}{u_1u_2u_3}.
+\end{aligned}
+\]
+The second formula extends to repeated arguments by continuity. If $\sum_i s_i\leq6$, the arithmetic--geometric mean inequality gives $\ell_1\ell_2\ell_3\leq1/8$. Otherwise $u_1u_2u_3<1$. In either case the sum exceeds 18. Also $\ell_i,u_i<3/2$, so it exceeds $(4/9)[(9/4)/\ell_1+18/u_1]>(4/9)f(s_1)$.
 
-\section*{Appendix C. Divided differences and cubics with fixed roots}
+Every second difference below contains $x$. It exceeds $P$ when $P\leq18$. If $P>18$, then $z<3$, $T'>N$ and $x>3/2$ give $2N-P<3$ and $P<N+M-3/2$, hence $P<2M$. Now $N>M>P/2$ implies $NM>9/4$. Since $f(x)=PNM$, the bound $(4/9)f(x)$ exceeds $P$ in this case too.
 
-For Section 3, write $x=N+M-P$, $y=N+M-Q$, $z=N+T'-P$, $w=M+T'-Q$, where $T'=1/t$ in the reversed ordering. Then $f[x,z]=PN$ and $f[y,w]=QM$. Divided differences of the rational function in Section 3 satisfy $f[i,j,k]>18$ and $f[x,j,k]>(4/9)f(x)$ on its physical interval. Indeed, $f(X)=-X-9/2+(9/4)/(X-3/2)+18/(3-X)$. The second divided differences of the two reciprocal terms are positive products of reciprocal distances. When $P\leq18$ the first bound is sufficient. When $P>18$, $z<3$ and $x>3/2$ give $P<2M$ and $NM>9/4$, so the second bound exceeds $P$. The identity $PN-QM=d_0 f[y,w,x]+(d_0+e)f[w,x,z]$ yields the inequality in Section 3. Repeated arguments are interpreted by continuity.
+The physical cubics give $f[x,z]=PN$ and $f[y,w]=QM$. Subtracting the two secants through the intermediate secant $f[w,x]$ gives
+\[
+ PN-QM=(x-y)f[y,w,x]+(z-w)f[w,x,z].
+\]
+The two coefficients are $d_0$ and $d_0+e$, both positive. The lower bound $P$ for each divided difference gives the claim.
+\end{proof}
 
-For Section 5, fix a positive root $p$ and negative root $-m$. Write $s_0=p-m$ and $t_0=pm>0$. If $-u$ is the third root, coefficient comparison gives $w(a)=t_0u$ and $v(a)=t_0+s_0u$. Eliminating $u$ yields $t_0v(a)=t_0^2+s_0w(a)$. Substituting the GL coefficients gives
-
-\[s_0a^3+(3t_0-3s_0)a^2+(2s_0-3t_0)a+6t_0^2=0 .\]
-
-This polynomial has value $6t_0^2>0$ at both 0 and 1. If $s_0>0$, three interior roots would give a negative constant term. If $s_0<0$, three interior roots would give a negative value at 1. For $s_0=0$ it is a nonzero quadratic. There are at most two distinct choices of $a$, and each fixes $h$ through $D_{a,h}(p)=0$. This supplies the two-denominator bound in the shared-positive-pole proof.
+\Needspace{7\baselineskip}
+\begin{appendixlemma}[Branch denominators with two prescribed real roots]\label{lem:fixed-roots}
+For fixed $p,m>0$, at most two distinct monic branch denominators $D_{a,h}$ with $0<a<1$ contain both roots $p$ and $-m$.
+\end{appendixlemma}
+\begin{proof}
+Write $s_0=p-m$ and $t_0=pm$. If $-u$ is the third root, coefficient comparison gives $w(a)=t_0u$ and $v(a)=t_0+s_0u$. Eliminating $u$ gives $t_0v(a)=t_0^2+s_0w(a)$, so the exponent satisfies
+\[
+ P_{p,m}(a)=s_0a^3+(3t_0-3s_0)a^2+(2s_0-3t_0)a+6t_0^2=0 .
+\]
+Here $P_{p,m}(0)=P_{p,m}(1)=6t_0^2>0$. If $s_0\ne0$ and three distinct roots lay in $(0,1)$, factoring $P_{p,m}$ over those roots would give $P_{p,m}(0)<0$ for $s_0>0$ or $P_{p,m}(1)<0$ for $s_0<0$. For $s_0=0$ the equation is a nonzero quadratic. Each of the at most two exponents fixes $h=a-p+v(a)/p+w(a)/p^2$ through $D_{a,h}(p)=0$.
+\end{proof}
 
 \begin{thebibliography}{99}
 
