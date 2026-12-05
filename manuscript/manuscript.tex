@@ -82,14 +82,26 @@ For a physical branch, $V=v(a)>0$ and $3W=(2-a)V$ fix $a$, while $h-a=j+k-r$ fix
 \Needspace{9\baselineskip}
 \section*{3. Degree-nine uniqueness and degree-eight root exchange}
 
-\begin{quote}\textbf{Result 1.} A physically realizable record of reduced degree nine has one realization. At reduced degree eight with three distinct positive poles, it has one or two. A repeated negative pole forces one. Every two-realization record in that class has the root allocation in Table 1, and that allocation occurs for positive components.\end{quote}
+\begin{quote}\textbf{Result 1(a).} \emph{Unique recovery at degree nine.} Every physically realizable record with reduced denominator of degree nine determines all component values up to interchange of the two resistive branches.\end{quote}
 
-\begin{proof}[Proof of Result 1]
-At \emph{degree nine}, put $P=D_1D_2D_3$ and $N=\sum_i b_i P/D_i$. Pairwise coprimality gives $N=b_iP/D_i$ modulo $D_i$, so there is no common divisor of $N,P$. Conversely a shared factor lowers the degree of the least common multiple. At degree nine every competing realization has exactly the same product $P$ and numerator $N$. If two branch cubics in competing factorizations share a factor $K$ of degree at least two, write them as $KA_0,KU_0$. Reducing the two expressions for the numerator modulo $K$ after removing the shared factor from the product identity gives $K\mid bU_0-cA_0$, where $b,c$ are their weights. The residual factors have degree at most one, hence $b=c$ and the cubics coincide.
+\begin{proof}[Proof of Result 1(a)]
+Put $P=D_1D_2D_3$ and $N=\sum_i b_iP/D_i$. If the three cubics are pairwise coprime, $N\equiv b_iP/D_i\pmod{D_i}$ is coprime to each $D_i$, so $N/P$ is reduced. If two cubics share a factor, their least common multiple with the third cubic has degree below nine. Thus, at degree nine, every competing realization gives the same monic product $P$ and numerator $N$.
 
-The pure branch supplies an irreducible real quadratic in any factorization. Remove the matched term. Three factors counted with multiplicity from either remaining cubic are distributed across two coprime cubics, so one shares degree at least two. The last term follows by subtraction. Reading the cubic coefficients recovers $a=2-3w/v$ and $h$. This argument includes a repeated root within an individual branch.
+Suppose a cubic in one realization and a cubic in another share a monic factor $K$ of degree at least two. Write the cubics as $K A_0,K U_0$, their respective weights as $b,c$, and the products of the companion cubics as $S,T$. The common product and numerator give
+\[
+ A_0 S=U_0 T,\qquad bS\equiv N\equiv cT\pmod K .
+\]
+Multiplying the congruence by $U_0$ gives $K\mid S(bU_0-cA_0)$. As $\gcd(K,S)=1$, the factor $K$ divides $bU_0-cA_0$. This polynomial has degree at most one and must vanish. Comparing leading coefficients gives $b=c$, then $A_0=U_0$. Hence the shared factor fixes the entire weighted branch.
 
-At \emph{degree eight}, the least common denominator has degree eight as well. A degree-nine product with coprime factors could not reduce at all. With three distinct positive poles the single common factor must be a negative root of the two resistive branches. It stays visible in their sum. Both resistive cubics now have only real roots. Write the pure denominator as $D_3=(z-r_3)K$, where $K$ is irreducible over the reals. At either zero $\xi$ of $K$, the record gives $(KF)(\xi)=b_3/(\xi-r_3)$. Since $\xi$ is nonreal and $b_3,r_3$ are real with $b_3>0$, this value fixes both $b_3$ and $r_3$.
+The irreducible real quadratic from the pure branch must divide a cubic in every competing factorization, so that branch matches first. After subtraction, the irreducible factors of either remaining cubic, counted with multiplicity, have total degree three and are distributed between two coprime cubics. One of the two therefore shares degree at least two. The same argument matches that branch, and subtraction fixes the last. Each recovered cubic gives $a=2-3w/v$ and $h=a+[z^2]D$, where $[z^2]D$ is its quadratic coefficient. The recovered weights and baseline now determine every component by Section~2.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{quote}\textbf{Result 1(b).} \emph{Root exchange at degree eight.} A physically realizable record of reduced degree eight with three distinct positive poles has one or two realizations. A repeated negative pole forces uniqueness. Every two-realization record in this class has the root allocation in Table~\ref{tab:root-allocation}, and that allocation occurs for positive components.\end{quote}
+
+\begin{proof}[Proof of Result 1(b)]
+
+The least common denominator has degree eight. The coprime case in part~(a) rules out a least common denominator of degree nine reducing to degree eight. With three distinct positive poles the single common factor must be a negative root of the two resistive branches. It stays visible in their sum. Both resistive cubics now have only real roots. Write the pure denominator as $D_3=(z-r_3)K$, where $K$ is irreducible over the reals. At either zero $\xi$ of $K$, the record gives $(KF)(\xi)=b_3/(\xi-r_3)$. Since $\xi$ is nonreal and $b_3,r_3$ are real with $b_3>0$, this value fixes both $b_3$ and $r_3$.
 
 After subtraction of the pure branch, the monic denominator is $(z-p)(z-q)\prod_{\nu=1}^3(z+s_\nu)$ with $p>q>0$, $s_\nu>0$, and the numerator $N_2$ is quadratic. With omitted magnitudes $i,j$ at the higher and lower poles, respectively, the candidate numerator and its evaluations at $p,q$ give
 \[
@@ -99,7 +111,7 @@ After subtraction of the pure branch, the monic denominator is $(z-p)(z-q)\prod_
  v_0=\frac{N_2(q)}{(q-p)(q+j)} .
 \end{aligned}
 \]
-The remaining equality is $u+v_0=[z^2]N_2$, where $[z^2]N_2$ denotes the quadratic coefficient. Two values and this coefficient determine the numerator. For positive weights, each proposed cubic $(r;j,k)=(z-r)(z+j)(z+k)$ must also pass Lemma~\ref{lem:cubic-test}.
+The remaining equality is $u+v_0=[z^2]N_2$. Two values and this coefficient determine the numerator. For positive weights, each proposed cubic $(r;j,k)=(z-r)(z+j)(z+k)$ must also pass Lemma~\ref{lem:cubic-test}.
 
 \begin{table}[htbp]\centering\caption{Unique root allocation in a degree-eight double realization with three distinct positive poles. The notation $(r;j,k)$ denotes the roots $r,-j,-k$.}\label{tab:root-allocation}\small\begin{tabular}{@{}lll@{}}\toprule
 Positive pole & Realization I & Realization II\\\midrule
@@ -116,13 +128,22 @@ To exclude the other exchanges, we express the physical cubics as points on a st
 
 \[Y=f(X)=\frac{X^3}{(X-3/2)(3-X)},\qquad 3/2<X<3 .\]
 
-The leading-coefficient test requires opposite changes in the two omitted magnitudes between different solutions. Strict convexity excludes assigning the same two negative roots to both positive poles and then enlarging the unshared magnitude at the lower pole. For the remaining reversed ordering $t<n<m$, let $P=1/p$, $Q=1/q$, $N=1/n$, $M=1/m$, $d_0=Q-P>0$, $e=N-M>0$. The divided-difference bound in Appendix~C gives the first inequality below. Substitution of $Q=P+d_0$ and $N=M+e$ gives the middle equality, so the reversed ordering would require
+The weights $u,v_0$ decrease strictly in their respective omitted magnitudes $i,j$. Their fixed sum therefore forces any two distinct solutions to have oppositely ordered omissions. Omitting the same magnitude at both poles would leave identical negative factors in the two cubics and could not give a quintic denominator. For three distinct magnitudes, three solutions would use all three in each coordinate, in opposite orders. The middle solution would then omit the middle magnitude twice. There are at most two solutions.
+
+The following consequence of convexity restricts which two can coexist. Suppose $(p;j,k)$ and $(q;j,k)$ are physical, with $p>q$. A third physical cubic $(q;j,\ell)$ with $\ell>k$ would give abscissae $X_\ell<X_q<X_p$. In this order the slopes would be
+\begin{equation}\label{eq:secant-obstruction}
+ f[X_\ell,X_q]=\frac{1}{qj}>0,\qquad
+ f[X_q,X_p]=-\frac{1}{jk}<0 .
+\end{equation}
+Here $X_q,X_p$ correspond to the original two cubics, and $f[x,y]=(f(y)-f(x))/(y-x)$. The slopes of the strictly convex $f$ must increase from left to right, so the third cubic is impossible.
+
+If two solutions swap their omitted magnitudes, both poles must carry each of two negative-factor pairs with one magnitude in common. The larger alternative at $q$ violates Eq.~\eqref{eq:secant-obstruction}. This also proves uniqueness when a negative magnitude repeats, since a swap is then the only possible alternative. For three distinct magnitudes, the two sets of omissions at $p$ and $q$ must therefore overlap at exactly one magnitude. It cannot be the middle one, which opposite ordering would pair with itself. If it were the largest, omitting it at both poles in different realizations would leave the same two smaller roots at $p$ and $q$. The other $q$-cubic would replace one of them by the largest, again violating Eq.~\eqref{eq:secant-obstruction}. The overlap is thus the smallest magnitude $t$. Labelling the others $n,m$ yields the four cubics in Table~\ref{tab:root-allocation}, with the order of $n,m$ still to be determined.
+
+For the remaining reversed ordering $t<n<m$, let $P=1/p$, $Q=1/q$, $N=1/n$, $M=1/m$, $d_0=Q-P>0$, $e=N-M>0$. The divided-difference bound in Appendix~C gives the first inequality below. Substitution of $Q=P+d_0$ and $N=M+e$ gives the middle equality, so the reversed ordering would require
 \[
  P(2d_0+e)<PN-QM=Pe-Md_0<Pe .
 \]
 Since $P,d_0>0$, the leftmost expression exceeds the rightmost one.
-
-For a repeated negative magnitude the only competing assignments would attach the repeated pair first to $p$ and then to $q$, which violates the same convexity constraint.
 
 For the surviving ordering $0<t<m<n$, let $F_{\rm res}^{\mathrm I}$ and $F_{\rm res}^{\mathrm{II}}$ denote the two resistive sums in $F$. Clearing their common denominator $L=(z-p)(z-q)(z+n)(z+m)(z+t)$ using Table~\ref{tab:root-allocation} gives
 \[
@@ -144,7 +165,7 @@ At $p,q,-n,-m,-t$ the common numerator has signs $+,-,+,+,-$, respectively. Thus
 \Needspace{13\baselineskip}
 \section*{4. Exponent arcs and conductances for the root exchange}
 
-Consider the degree-eight records of Result~1 with three distinct positive poles. Order the two resistive branches of one circuit by their positive poles $p>q$. Let $(\alpha,\beta)$ and $(h_1,h_2)$ be their exponents and normalized conductances in that order. A conductance pair is admissible for $(\alpha,\beta)$ if some positive weights allow a second realization of the same impedance.
+Consider the degree-eight records with three distinct positive poles in Result~1(b). Order the two resistive branches of one circuit by their positive poles $p>q$. Let $(\alpha,\beta)$ and $(h_1,h_2)$ be their exponents and normalized conductances in that order. A conductance pair is admissible for $(\alpha,\beta)$ if some positive weights allow a second realization of the same impedance.
 
 \begin{quote}\textbf{Result 2(a).} \emph{Conductance recovery at fixed exponents.} For each $(\alpha,\beta)\in(0,1)^2$ the set of admissible ordered conductance pairs is empty or a singleton. A pair exists exactly when a shared negative-root magnitude $s>0$ passes the test below. It then equals $(h(\alpha,s),h(\beta,s))$.\end{quote}
 
@@ -192,14 +213,20 @@ Use $g,y$ for the lower-pole exponents paired with $c,x$, respectively. The expo
 \]
 Appendix~B shows that the zeros satisfying the strict cubic and root-order tests give exactly the physical family. It confines all such zeros to a strip. The two boundaries of the strip have opposite residual signs at each $c$, and $\partial_x\Phi>0$ at every zero in the strip. Each vertical section therefore has exactly one crossing. The implicit function theorem gives an analytic graph $x=X(c)$. The derivative signs and strict root-order tests in Appendix~B restrict its physical part to $c_L<c<c_R$.
 
-Along this graph $X$ decreases, $g$ increases and $y$ decreases with $c$. Let $x_R$ denote the limit of $X(c)$ at $c_R$. Projecting onto the exponents of a single circuit gives
+On this graph, primes denote total derivatives with respect to $c$. Appendix~B gives $X^\prime<0$, $g^\prime>0$ and $y^\prime<0$. Let $x_R$ denote the limit of $X(c)$ at $c_R$. Projecting onto the exponents of a single circuit gives
 \[
 \begin{alignedat}{3}
  \mathrm{I}\quad  &(\alpha,\beta)=(c,g),    &\qquad &c_L<\alpha<c_R,&\qquad &s=n,\\
  \mathrm{II}\quad &(\alpha,\beta)=(X(c),y), &        &x_R<\alpha<c_L,&       &s=m .
 \end{alignedat}
 \]
-Each projection gives an increasing graph of $\beta$ against $\alpha$. In realization~I the horizontal coordinate is $c$ itself. In realization~II the strictly decreasing function $X$ fixes one $c$ for each $\alpha$ in its range.
+The slopes in the coordinates of a single circuit are therefore
+\[
+ \left.\frac{d\beta}{d\alpha}\right|_{\mathrm I}=g'(c)>0,\qquad
+ \left.\frac{d\beta}{d\alpha}\right|_{\mathrm{II}}
+   =\frac{y'(c)}{X'(c)}>0 .
+\]
+In realization~II, $X'(c)<0$ also gives an analytic inverse on its range, so each projected arc is an analytic graph over its stated interval.
 
 At the left limit $c=x=c_L$ and $m=t$. In the own-circuit plane this gives two distinct excluded limiting points, $(c_L,g_L)$ and $(c_L,y_L)$, where $0.29036<g_L<0.29038$ and $0.68785<y_L<0.68787$. At the right limit $m=n$, $p=q$, $g=x_R$ and $y=c_R$. The two excluded limiting points there are $(c_R,x_R)$ and $(x_R,c_R)$. The thresholds satisfy
 
@@ -243,16 +270,26 @@ Let $r>0$ be a positive pole of one or more branches. For each incident branch w
 \end{equation}
 The pole therefore remains simple and visible when several branches share it.
 
-To identify a branch with a nonreal pole, fix its quadratic factor $Q=z^2+kz+\ell$. Every compatible exponent obeys
+To identify a branch with a nonreal pole, fix its quadratic factor $Q=z^2+kz+\ell$. Eliminating $r$ gives $k\,w(a)=\ell(v(a)+\ell)$, so every compatible exponent obeys
 
 \[ka^3+(3\ell-3k)a^2+(2k-3\ell)a-6\ell^2=0 .\]
 
-This cubic is negative at 1 and has positive leading coefficient. It cannot have three distinct roots in $(0,1)$. For each exponent $r=(v(a)+\ell)/k$ is fixed. At a nonreal zero $\xi$ of $Q$, the value of $QF$ is therefore a real linear combination of at most two numbers $1/(\xi-r_i)$. For distinct $r_i$ their ratio is nonreal, so the coefficients are unique. Within one circuit a repeated $(r,Q)$ would be an identical denominator. Thus the pure branch is identifiable through its nonreal factor, even if it shares its positive root. A resistive branch with a nonreal factor is also identified, in which case subtraction identifies the entire circuit.
+This cubic is negative at 1 and has positive leading coefficient, so at most two distinct roots lie in $(0,1)$. Each determines $r=(v(a)+\ell)/k$. For the zero $\xi$ of $Q$ in the upper half-plane, let $J_Q=\{i:Q\mid D_i\}$. Cancelling $Q$ in the incident terms of $F$ gives
+\[
+ (QF)(\xi)=\sum_{i\in J_Q}\frac{b_i}{\xi-r_i},\qquad
+ \operatorname{Im}\bigl((QF)(\xi)\bigr)
+   =-(\operatorname{Im}\xi)\sum_{i\in J_Q}\frac{b_i}{|\xi-r_i|^2}<0 .
+\]
+Thus every nonreal factor carried by a branch remains visible. The record determines the complex value on the left. For two distinct candidate roots $r_1,r_2$, the ratio of $1/(\xi-r_1)$ to $1/(\xi-r_2)$ is nonreal, so their real weights, allowing zero for an absent candidate, are unique. A given $(r,Q)$ occurs at most once in each circuit by distinctness of the denominators, and its cubic determines $a,h$. In particular the branch with $h=0$ is recovered even when it shares its positive pole. If a resistive branch also has a nonreal factor, subtraction of the two recovered terms identifies the last branch.
 
 \smallskip\noindent\emph{Distinct resistive poles.}
-After subtraction of the pure branch, suppose the remaining positive poles are $p>q$. If three distinct realizations existed, take the minimum and maximum negative-root magnitudes over all their resistive cubics, including hidden roots with multiplicity. Both extrema must occur in every realization. At an extremum the leading nonzero principal-part contributions from incident branches have consistent sign. If two circuits carry the same extremum in the same sole branch, its two exclusive pole conditions force their weighted cubics to match. Subtraction then matches the other branch.
+After subtraction of the pure branch, suppose the remaining positive poles are $p>q$. If three distinct realizations existed, take the minimum and maximum negative-root magnitudes over all their resistive cubics, including hidden roots with multiplicity. Both extrema must occur in every realization. At an extremum the leading nonzero principal-part contributions from incident branches have consistent sign. Suppose two circuits carry the same extremum $-s$ exclusively on the branch at the same positive pole $r$. Write their incident terms as $b/D$ and $\tilde b/\widetilde D$. The difference of these terms is regular at $r$ and $-s$, because the companion terms are regular there. Hence
+\[
+ (z-r)^2(z+s)^2\ \mid\ b\widetilde D-\tilde b D .
+\]
+The polynomial on the right has degree at most three, so it vanishes identically. Monicity fixes identical weights and cubics, and subtraction matches the other branch.
 
-Consequently each extremum must occur at $p$ in at least two circuits and at $q$ in at least two. Intersecting the index sets forces cubics $(p;n,m),(q;n,m),(q;n,k)$ with $m<k$ when the extrema $m<n$ differ. Strict convexity from Section 3 rules this out. If $m=n$, the pole positions already fix both cubics and the positive residues determine their weights.
+Consequently each extremum must occur at $p$ in at least two circuits and at $q$ in at least two. When the extrema $m<n$ differ, the two sets of circuit indices carrying $m$ and $n$ at $p$ must intersect, since each has size at least two out of three. This gives $(p;n,m)$, and the same reasoning at $q$ gives $(q;n,m)$. A fixed $q$-cubic has its weight fixed by the residue at $q$, so subtraction would identify its whole circuit. Hence a second circuit carrying $n$ at $q$ must contain $(q;n,k)$ for some $k>m$. Equation~\eqref{eq:secant-obstruction} excludes precisely this triple of cubics. If $m=n$, the pole positions already fix both cubics and the positive residues determine their weights.
 
 \smallskip\noindent\emph{Coincident resistive poles.}
 Suppose both resistive branches share $p$. Write $F_{\mathrm{res}}$ for their sum in $F$. Then $G(z)=(z-p)F_{\mathrm{res}}(z)$ is a sum of two positive-weight terms with denominators of the form $(z+i)(z+j)$. In three proposed realizations, let $m$ be the smallest negative-root magnitude and $\nu\in\{1,2\}$ its largest multiplicity in an individual denominator. A term containing a double $m$ contributes 1 per unit weight to the double-pole coefficient. If all occurrences are simple, a term with pair $m,j$ contributes $1/(j-m)>0$ to the simple-pole coefficient. All other terms contribute zero to the selected coefficient. Write $f_i$ for these nonnegative unit contributions. At least one term of order $\nu$ occurs, so its coefficient stays positive in the common record. The common record determines the total weight and the pole coefficient through the limits
@@ -304,9 +341,13 @@ Putting $K=ru$ gives $w(a)=Ks$, $w(d_1)=Kz_0$ and $(d_1-a)v(a)v(d_1)=3K^2(s-z_0)
 
 After clearing positive factors, every physical candidate is a root of the octic
 
-\[P(d_1)=w(b')EC\big((2-a)C+(2-d_1)E\big)-v(b')(2-a)(2-d_1)JEC\]
-
-\[\hspace{24pt} -(2-a)^2(2-d_1)^2J^3 .\]
+\[
+\begin{aligned}
+ P(d_1)={}&w(b')EC\big((2-a)C+(2-d_1)E\big)\\
+          &-v(b')(2-a)(2-d_1)JEC-(2-a)^2(2-d_1)^2J^3 .
+\end{aligned}
+\]
+Only the last term contributes to degree eight, with leading coefficient $(2-a)^2>0$.
 
 Keep roots satisfying $a<d_1<1$, $0<Z<S$ and $Z<2/3$. The last condition follows from $(SZ)^2<w(b')(S+Z)<2w(b')S$ and $Z^3<2w(b')<1/6$. For fixed $a$, $S$ increases strictly with $d_1$. The numerator $(2-d_1)J$ of $Z$ is strictly concave, with second derivative $6d_1+2a-10<0$. At $d_1=1$, $Z=(2-a)/(3(1-a))>2/3$. Between any two candidates below $2/3$, $Z$ therefore increases strictly. The right-hand side of the displayed equation for $v(b')$ must decrease strictly. This proves uniqueness before applying the remaining cubic and weight tests. For algebraic inputs, real-root isolation followed by the tests in the proof of Result~2(a) decides existence exactly.
 
@@ -334,7 +375,7 @@ An independent narrow-band certificate checks every $0.49\leq c\leq0.51$. With $
 
 For Section 3, write $x=N+M-P$, $y=N+M-Q$, $z=N+T'-P$, $w=M+T'-Q$, where $T'=1/t$ in the reversed ordering. Then $f[x,z]=PN$ and $f[y,w]=QM$. Divided differences of the rational function in Section 3 satisfy $f[i,j,k]>18$ and $f[x,j,k]>(4/9)f(x)$ on its physical interval. Indeed, $f(X)=-X-9/2+(9/4)/(X-3/2)+18/(3-X)$. The second divided differences of the two reciprocal terms are positive products of reciprocal distances. When $P\leq18$ the first bound is sufficient. When $P>18$, $z<3$ and $x>3/2$ give $P<2M$ and $NM>9/4$, so the second bound exceeds $P$. The identity $PN-QM=d_0 f[y,w,x]+(d_0+e)f[w,x,z]$ yields the inequality in Section 3. Repeated arguments are interpreted by continuity.
 
-For Section 5, fix a positive root $p$ and negative root $-m$. Write $s_0=p-m$ and $t_0=pm>0$. Eliminating the coefficient of $z^2$ gives
+For Section 5, fix a positive root $p$ and negative root $-m$. Write $s_0=p-m$ and $t_0=pm>0$. If $-u$ is the third root, coefficient comparison gives $w(a)=t_0u$ and $v(a)=t_0+s_0u$. Eliminating $u$ yields $t_0v(a)=t_0^2+s_0w(a)$. Substituting the GL coefficients gives
 
 \[s_0a^3+(3t_0-3s_0)a^2+(2s_0-3t_0)a+6t_0^2=0 .\]
 
