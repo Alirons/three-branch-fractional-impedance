@@ -91,8 +91,13 @@ theorem observed_exponents_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
   have pair : ContDiffAt ℝ ω (fun t : ℝ => (t,b.graph.root t)) c :=
     contDiffAt_id.prodMk (root_analytic ends hc).contDiffAt
   have facts := b.at_root (interior_subset (parameter_interior ends hc))
-  exact ⟨((facts.smooth .g (by decide)).comp c pair).analyticAt,
-    ((facts.smooth .y (by decide)).comp c pair).analyticAt⟩
+  have observedAt (key : Quantity) (hk : key ∈ shapeKeys) : AnalyticAt ℝ (b.observed key) c := by
+    let observable : ℝ × ℝ → ℝ := fun z => continuation key z.1 z.2
+    let coords : ℝ → ℝ × ℝ := fun t => (t,b.graph.root t)
+    have outer : ContDiffAt ℝ ω observable (coords c) := facts.smooth key hk
+    change AnalyticAt ℝ (observable ∘ coords) c
+    exact (ContDiffAt.comp (g := observable) (f := coords) c outer pair).analyticAt
+  exact ⟨observedAt .g (by decide), observedAt .y (by decide)⟩
 
 /-- The value off the image is immaterial; on the image this is the unique physical preimage. -/
 def inverseX (b : GlobalEnclosure) (l r α : ℝ) : ℝ := by
@@ -103,7 +108,7 @@ theorem inverseX_apply {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endpoints 
     (hc : c ∈ Set.Ioo l r) : b.inverseX l r (b.X c) = c := by
   classical
   have h : ∃ t ∈ Set.Ioo l r, b.X t = b.X c := ⟨c,hc,rfl⟩
-  rw [inverseX, dif_pos h]
+  rw [inverseX, dite_eq_left h]
   exact b.x_decreases.injOn (interior_subset (parameter_interior ends h.choose_spec.1))
     (interior_subset (parameter_interior ends hc)) h.choose_spec.2
 
@@ -115,18 +120,23 @@ theorem inverse_projection_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
     AnalyticAt ℝ (fun α => b.observed .y (b.inverseX l r α)) (b.X c) := by
   have hi := parameter_interior ends hc
   have facts := b.at_root (interior_subset hi)
-  have slope := b.graph.observable_slope hi (facts.smooth .x (by decide))
+  have slope : deriv (b.observed .x) c *
+      RegularSections.verticalDeriv (continuation .residual) c (b.graph.root c) =
+      tangent .x c (b.graph.root c) :=
+    b.graph.observable_slope hi (facts.smooth .x (by decide))
   have neg : tangent .x c (b.graph.root c) < 0 := facts.tangents .x false (by decide)
   rw [← slope] at neg
   have de : deriv (b.observed .x) c < 0 := neg_of_mul_neg_left neg facts.transverse.le
   rw [show b.observed .x = b.X from funext b.observed_x] at de
   have ax := graph_analytic ends hc
+  have second : ContDiffAt ℝ ω (b.X ∘ (Prod.snd : ℝ × ℝ → ℝ)) (b.X c,c) :=
+    ContDiffAt.comp (g := b.X) (f := Prod.snd) _ ax.contDiffAt contDiffAt_snd
   have smooth : ContDiffAt ℝ ω (fun z : ℝ × ℝ => b.X z.2 - z.1) (b.X c,c) :=
-    (ax.contDiffAt.comp (b.X c,c) contDiffAt_snd).sub contDiffAt_fst
+    second.sub contDiffAt_fst
   have regular : deriv (fun t => b.X t - b.X c) c ≠ 0 := by
-    rw [(ax.differentiableAt.hasDerivAt.sub_const (b.X c)).deriv]
-    exact de.ne
-  obtain ⟨ψ,hψ,analytic,zero⟩ := analytic_zero smooth (sub_self _) regular
+    simpa only [deriv_sub_const] using de.ne
+  obtain ⟨ψ,hψ,analytic,zero⟩ := analytic_zero
+    (f := fun z : ℝ × ℝ => b.X z.2 - z.1) (c := b.X c) (x := c) smooth (sub_self _) regular
   have stays : ∀ᶠ α in 𝓝 (b.X c), ψ α ∈ Set.Ioo l r :=
     analytic.continuousAt (isOpen_Ioo.mem_nhds (hψ ▸ hc))
   have agree : ψ =ᶠ[𝓝 (b.X c)] b.inverseX l r := by
@@ -138,7 +148,7 @@ theorem inverse_projection_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
   have along : AnalyticAt ℝ (b.observed .y) (b.inverseX l r (b.X c)) := by
     rw [inverseX_apply ends hc]
     exact (observed_exponents_analytic ends hc).2
-  exact along.comp inv
+  exact AnalyticAt.comp (g := b.observed .y) (f := b.inverseX l r) along inv
 
 theorem endpoints (b : GlobalEnclosure) : ∃ l r xr, Endpoints b l r xr := by
   obtain ⟨l,⟨hl,dia⟩,_⟩ := left_section.1

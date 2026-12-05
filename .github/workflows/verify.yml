@@ -56,6 +56,7 @@ jobs:
           key: circuit-proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'ChemProofs.lean', 'ChemProofs/*.lean') }}
       - name: Check the shared-pole bound and the interval certificates
         run: |
+          lake build ChemProofs.CPEOcticPhysicalArc
           lake build ChemProofs.CPESharedPositiveSharp
           lake build ChemProofs.CPEOcticNarrowFamily
           lake build ChemProofs.CPEOcticSectionChecks ChemProofs.CPEOwnEndpointBounds
