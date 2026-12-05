@@ -62,3 +62,5 @@ end ChemProofs.CPERecovery.Cert
 #print axioms ChemProofs.CPERecovery.Cert.physical_distribution
 #print axioms ChemProofs.CPERecovery.Cert.branch_directions
 #print axioms ChemProofs.CPERecovery.Cert.half_order_unique
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.observed_exponents_analytic
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.inverse_projection_analytic

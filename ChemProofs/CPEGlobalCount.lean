@@ -203,6 +203,19 @@ private theorem weakOrdered_obs {A B D : Branch} (I : DistinctPhysical A B D) :
     flow (weakOrdered I).rows=response A B D ∧ (weakOrdered I).parts=bag A B D :=
   orderRows_obs _ _ _ I
 
+/-- Any two physical realizations with pairwise distinct denominators have the
+    same baseline and pure CPE, including its weight, even at a shared positive pole. -/
+theorem baseline_and_pure_unique_distinct_denominators {A B D U V W : Branch} {d e : ℝ}
+    (I : DistinctPhysical A B D) (J : DistinctPhysical U V W)
+    (same : Same d A B D e U V W) : d = e ∧ D = W := by
+  have obs := same_response same
+  have eqn := pure_eq _ _ ((weakOrdered_obs I).1.trans (obs.2.trans (weakOrdered_obs J).1.symm))
+  have pure (a b d : Row) (h : DistinctPhysical a.branch b.branch d.branch) :
+      (orderRows a b d h).D.branch = d.branch := by
+    unfold orderRows
+    split <;> rfl
+  simpa only [weakOrdered, pure] using And.intro obs.1 eqn
+
 /-- For two circuits labelled by decreasing resistive positive pole, the full record
     identifies the baseline, the entire pure branch and both labelled positive poles. -/
 theorem ordered_alignment {A B D U V W : Branch} {d e : ℝ}
@@ -257,3 +270,5 @@ theorem two_attained (d : ℝ) : ∃ A B D U V : Branch, Nonempty (Physical A B 
 
 end
 end ChemProofs.CPERecovery.Global
+
+#print axioms ChemProofs.CPERecovery.Global.baseline_and_pure_unique_distinct_denominators

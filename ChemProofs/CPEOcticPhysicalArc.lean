@@ -6,7 +6,7 @@ public import ChemProofs.CPEOwnPencilProjection
 @[expose] public section
 namespace ChemProofs.CPERecovery.Cert
 open Collision Octic.Observation
-open scoped Topology
+open scoped Topology ContDiff
 noncomputable section
 
 attribute [local irreducible] evaluate
@@ -64,17 +64,80 @@ private theorem image_inside {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endp
   have rt := b.x_decreases cin (right_box ends.right ends.lastX).1 hc.2
   exact ⟨ends.finish ▸ rt,ends.start ▸ lt⟩
 
+private theorem parameter_interior {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endpoints b l r xr)
+    (hc : c ∈ Set.Ioo l r) : c ∈ interior parameterInterval := by
+  apply mem_interior_iff_mem_nhds.mpr
+  exact Filter.mem_of_superset (isOpen_Ioo.mem_nhds hc)
+    (fun v hv => parameters_inside ends ⟨hv.1.le,hv.2.le⟩)
+
+private theorem root_analytic {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endpoints b l r xr)
+    (hc : c ∈ Set.Ioo l r) : AnalyticAt ℝ b.graph.root c := by
+  have hi := parameter_interior ends hc
+  obtain ⟨ψ,_,analytic,_,agree⟩ := b.graph.analytic_extension (interior_subset hi)
+  rw [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp hi)] at agree
+  exact analytic.congr agree.symm
+
 theorem graph_analytic {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endpoints b l r xr)
     (hc : c ∈ Set.Ioo l r) : AnalyticAt ℝ b.X c := by
-  have interiorC : c ∈ interior parameterInterval := by
-    apply mem_interior_iff_mem_nhds.mpr
-    exact Filter.mem_of_superset (isOpen_Ioo.mem_nhds hc) (fun v hv => parameters_inside ends ⟨hv.1.le,hv.2.le⟩)
-  obtain ⟨ψ,_,analytic,_,agree⟩ := b.graph.analytic_extension (interior_subset interiorC)
-  rw [nhdsWithin_eq_nhds.mpr (mem_interior_iff_mem_nhds.mp interiorC)] at agree
   have guide : AnalyticAt ℝ wideGuide c := by
     apply ContDiffAt.analyticAt
     unfold wideGuide; fun_prop
-  exact (guide.add analytic).congr (agree.symm.mono fun t h => congrArg (wideGuide t+·) h)
+  exact guide.add (root_analytic ends hc)
+
+/-- Both lower-pole exponents are analytic along the certified open branch. -/
+theorem observed_exponents_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
+    (ends : Endpoints b l r xr) (hc : c ∈ Set.Ioo l r) :
+    AnalyticAt ℝ (b.observed .g) c ∧ AnalyticAt ℝ (b.observed .y) c := by
+  have pair : ContDiffAt ℝ ω (fun t : ℝ => (t,b.graph.root t)) c :=
+    contDiffAt_id.prodMk (root_analytic ends hc).contDiffAt
+  have facts := b.at_root (interior_subset (parameter_interior ends hc))
+  exact ⟨((facts.smooth .g (by decide)).comp c pair).analyticAt,
+    ((facts.smooth .y (by decide)).comp c pair).analyticAt⟩
+
+/-- The value off the image is immaterial; on the image this is the unique physical preimage. -/
+def inverseX (b : GlobalEnclosure) (l r α : ℝ) : ℝ := by
+  classical
+  exact if h : ∃ t ∈ Set.Ioo l r, b.X t = α then h.choose else l
+
+theorem inverseX_apply {b : GlobalEnclosure} {l r xr c : ℝ} (ends : Endpoints b l r xr)
+    (hc : c ∈ Set.Ioo l r) : b.inverseX l r (b.X c) = c := by
+  classical
+  have h : ∃ t ∈ Set.Ioo l r, b.X t = b.X c := ⟨c,hc,rfl⟩
+  rw [inverseX, dif_pos h]
+  exact b.x_decreases.injOn (interior_subset (parameter_interior ends h.choose_spec.1))
+    (interior_subset (parameter_interior ends hc)) h.choose_spec.2
+
+/-- At every point of the second projected arc, both the inverse coordinate and
+    the lower-pole exponent expressed in that coordinate are real analytic. -/
+theorem inverse_projection_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
+    (ends : Endpoints b l r xr) (hc : c ∈ Set.Ioo l r) :
+    AnalyticAt ℝ (b.inverseX l r) (b.X c) ∧
+    AnalyticAt ℝ (fun α => b.observed .y (b.inverseX l r α)) (b.X c) := by
+  have hi := parameter_interior ends hc
+  have facts := b.at_root (interior_subset hi)
+  have slope := b.graph.observable_slope hi (facts.smooth .x (by decide))
+  have neg : tangent .x c (b.graph.root c) < 0 := facts.tangents .x false (by decide)
+  rw [← slope] at neg
+  have de : deriv (b.observed .x) c < 0 := neg_of_mul_neg_left neg facts.transverse.le
+  rw [show b.observed .x = b.X from funext b.observed_x] at de
+  have ax := graph_analytic ends hc
+  have smooth : ContDiffAt ℝ ω (fun z : ℝ × ℝ => b.X z.2 - z.1) (b.X c,c) :=
+    (ax.contDiffAt.comp (b.X c,c) contDiffAt_snd).sub contDiffAt_fst
+  have regular : deriv (fun t => b.X t - b.X c) c ≠ 0 := by
+    rw [(ax.differentiableAt.hasDerivAt.sub_const (b.X c)).deriv]
+    exact de.ne
+  obtain ⟨ψ,hψ,analytic,zero⟩ := analytic_zero smooth (sub_self _) regular
+  have stays : ∀ᶠ α in 𝓝 (b.X c), ψ α ∈ Set.Ioo l r :=
+    analytic.continuousAt (isOpen_Ioo.mem_nhds (hψ ▸ hc))
+  have agree : ψ =ᶠ[𝓝 (b.X c)] b.inverseX l r := by
+    filter_upwards [stays,zero] with α inside eqn
+    have hx : b.X (ψ α) = α := sub_eq_zero.mp eqn
+    exact (hx ▸ inverseX_apply ends inside).symm
+  have inv := analytic.congr agree
+  refine ⟨inv,?_⟩
+  have along := (observed_exponents_analytic ends hc).2
+  rw [← inverseX_apply ends hc] at along
+  exact along.comp inv
 
 theorem endpoints (b : GlobalEnclosure) : ∃ l r xr, Endpoints b l r xr := by
   obtain ⟨l,⟨hl,dia⟩,_⟩ := left_section.1
