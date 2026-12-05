@@ -49,7 +49,7 @@ def check_references():
     archived = rows(ROOT / "literature/survey.csv")
     audit = rows(ROOT / "literature/work-audit.csv")
     tex = (ROOT / "manuscript/manuscript.tex").read_text(encoding="utf-8")
-    entries = re.findall(r"\\bibitem\{([^}]+)\}.*?\\href\{(https://doi\.org/[^}]+)\}", tex)
+    entries = re.findall(r"\\bibitem\{([^}]+)\}.*?\\href\{(https://[^}]+)\}", tex)
     sections = {}
     for line in tex.splitlines():
         heading = re.match(r"\\section\*\{(\d+)\.", line)
@@ -79,8 +79,9 @@ def check_references():
                    key=lambda r: int(r["Revised reference number"]))
     assert len(cited) == len(entries) == len(sections) and cited
     assert list(sections) == [key for key, _ in entries]
-    for n, ((key, doi), row) in enumerate(zip(entries, cited), 1):
-        assert int(row["Revised reference number"]) == n and row["Canonical DOI"].lower() == doi.lower()
+    for n, ((key, locator), row) in enumerate(zip(entries, cited), 1):
+        expected = row["Canonical DOI"] or row["Evidence URL"]
+        assert int(row["Revised reference number"]) == n and expected.casefold() == locator.casefold()
         assert row["Revised sections"] == ", ".join(sections[key])
     return len(cited), len(audit)
 

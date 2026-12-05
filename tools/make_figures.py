@@ -84,8 +84,10 @@ def example():
     return values
 
 def output(fig, name):
-    for ext in ("pdf","png"):
-        fig.savefig(OUT/(name+"."+ext), dpi=255, bbox_inches="tight", pad_inches=.06, facecolor="white")
+    for ext in ("pdf", "png"):
+        metadata = {"CreationDate": None} if ext == "pdf" else {}
+        fig.savefig(OUT / (name + "." + ext), dpi=255, bbox_inches="tight",
+                    pad_inches=.06, facecolor="white", metadata=metadata)
     plt.close(fig)
 
 def topology():
@@ -162,13 +164,18 @@ def curves():
     def trace(ax,X,Y,color,ls="-",label=None):
         ax.plot(X,Y,color=color,ls=ls,lw=2.25,label=label)
         ax.plot([X[0],X[-1]],[Y[0],Y[-1]],"o",mfc="white",mec=color,mew=1.5,ms=5)
-    trace(ax,c,x,ink);ax.set(xlabel=r"Higher-pole exponent $c$",ylabel=r"Higher-pole exponent $x$",
+    cut = section(.5)
+    trace(ax,c,x,ink)
+    ax.plot(cut["c"], cut["x"], "s", ms=4.2, color=ink, zorder=4)
+    ax.set(xlabel=r"Higher-pole exponent $c$",ylabel=r"Higher-pole exponent $x$",
                              xlim=(.468,.60),ylim=(.365,.493))
     ax.set_title("A   Across two circuits",loc="left",fontsize=10,fontweight="bold")
+    bx.axvline(cL, color="#c8cfd2", ls=":", lw=.9, zorder=1)
+    bx.annotate(r"$c_L$", (cL, .263), xytext=(-4, 1.5), textcoords="offset points",
+                ha="right", va="bottom", fontsize=7.5, color=gray)
     bx.plot([.365,.61],[.365,.61],color="#acb2b5",ls=":",lw=1)
     trace(bx,c,g,blue,label="Realization I")
     trace(bx,x,y,red,"--",label="Realization II")
-    cut=section(.5)
     for px,py,color in [(cut["c"],cut["g"],blue),(cut["x"],cut["y"],red)]:
         bx.plot(px,py,"s",ms=4,color=color)
     bx.legend(loc="upper right", frameon=False, fontsize=8, handlelength=2.5,
@@ -212,7 +219,7 @@ def nyquist(branches):
     for point, (_, label, offset, align) in zip(matched, labels):
         ax.annotate(label, (point.real, -point.imag), xytext=offset, textcoords="offset points",
                     ha=align, va="bottom", fontsize=8.4, color=ink)
-    ax.set(xlabel=r"$\mathrm{Re}\,H$", ylabel=r"$-\mathrm{Im}\,H$",
+    ax.set(xlabel=r"$\mathrm{Re}\,H$ (normalized)", ylabel=r"$-\mathrm{Im}\,H$ (normalized)",
            xlim=(-.08, 3.20), ylim=(-.065, 1.39), aspect="equal")
     ax.set_xticks(np.arange(0, 3.1, .5))
     ax.set_yticks(np.arange(0, 1.3, .4))
@@ -278,12 +285,20 @@ def shared_positive_pole(branches):
     output(fig, "shared-positive-pole")
 
 
-if __name__=="__main__":
-    topology();curves()
-    vals=example()
-    root_exchange(vals)
-    nyquist(vals)
-    shared_positive_pole(vals)
-    with (DATA/"half-order.csv").open("w",newline="",encoding="utf8") as f:
-        writer=csv.DictWriter(f,fieldnames=list(vals[0]));writer.writeheader();writer.writerows(vals)
-    print(json.dumps(vals,indent=1))
+if __name__ == "__main__":
+    topology()
+    curves()
+    branches = example()
+    table = DATA / "half-order.csv"
+    with table.open("w", newline="", encoding="utf8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(branches[0]))
+        writer.writeheader()
+        writer.writerows(branches)
+    with table.open(encoding="utf8", newline="") as f:
+        archived = [{key: value if key in ("circuit", "branch") else float(value)
+                     for key, value in row.items()} for row in csv.DictReader(f)]
+    assert archived == branches
+    root_exchange(archived)
+    nyquist(archived)
+    shared_positive_pole(archived)
+    print(json.dumps(archived, indent=1))

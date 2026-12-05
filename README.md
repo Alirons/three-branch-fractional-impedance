@@ -9,7 +9,7 @@ This repository accompanies the study of a series resistance, two parallel resis
 | [Paper (PDF)](manuscript/manuscript.pdf) · [LaTeX source](manuscript/manuscript.tex) | Three results, their proofs, five figures, and two tables. |
 | [Data and column definitions](data/README.md) | Both projections of the ambiguous family and the half-order worked example. |
 | [Verification guide](VERIFICATION.md) · [Lean entry point](ChemProofs.lean) | The proof modules and numerical checks for each result. |
-| [Priority audit](literature/priority-audit.md) · [Work and citation register](literature/work-audit.csv) | The original 77-work register and 17 subsequent comparisons, with the locations of all 28 manuscript references. |
+| [Priority audit](literature/priority-audit.md) · [Work and citation register](literature/work-audit.csv) | The original 77-work register and 17 subsequent comparisons, with the locations of all 29 manuscript references. |
 
 When the reduced denominator has degree nine, the complete impedance uniquely determines every component value up to interchange of the resistive branches. At degree eight with three distinct positive poles, only one exchange of negative roots can give a second realization. For a single circuit, the exponent pairs admitting that exchange form two open arcs. Fixing the exponent at the higher resistive pole already gives at most one triple consisting of the other exponent and the two normalized conductances. At every reduced degree, pairwise distinct branch denominators give a sharp upper bound of two realizations, including an example where a positive pole is shared.
 
@@ -23,13 +23,30 @@ python3 tools/build_manuscript.py
 
 The script compiles the TeX, resolves its citations, checks the PDF text and fonts reported by the log, and writes `manuscript/manuscript.pdf`. It also creates `build/latex-source.zip` with the TeX file and all five vector figures. The [typesetting workflow](.github/workflows/manuscript.yml) performs the same steps on GitHub, saves the PDF, source ZIP and log as a run artifact, and updates the PDF on the default branch when the typesetting inputs are current.
 
-## Reproduce the figures and theorems
+## Reproduce the figures, numerical checks, and Lean proofs
+
+From the repository root, install the pinned packages and run the same checks as the [verification workflow](.github/workflows/verify.yml). The commands use Python 3 with assertions enabled. On Windows, use `python` in place of `python3`. The `-O` option disables the assertions used by the checkers.
 
 ```sh
 python3 -m pip install -r requirements.txt
-python3 tools/make_figures.py
-python3 tools/check_data.py
-python3 tools/certify_arcs.py
+python3 -B tools/check_data.py
+python3 -B tools/check_cpe_coprime_identification.py
+python3 -B tools/check_cpe_two_cancellations.py
+python3 -B tools/check_cpe_cancellation_ambiguity.py
+python3 -B tools/check_cpe_octic.py
+python3 -B tools/certify_arcs.py
+python3 -B tools/check_cpe_octic_family.py
+python3 -B tools/check_cpe_octic_distribution.py
+python3 -B tools/make_cpe_octic_cover.py
+git diff --exit-code -- ChemProofs/CPEOcticCoverData.lean "ChemProofs/CPEOcticCoverPart*.lean" ChemProofs/CPEOcticGlobalChecks.lean
+python3 -B tools/make_figures.py
 ```
 
-The independent interval checker uses the Python standard library. With the Lean toolchain manager [elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and `lake build` from the repository root. The exact toolchain and mathlib revision are pinned in [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json).
+The handwritten Lean modules give the model, theorems and certificate checker. The cover generator writes the integer subdivisions to `CPEOcticCoverData.lean`, the eight `CPEOcticCoverPart*.lean` files and `CPEOcticGlobalChecks.lean`. The independent interval checker in `tools/certify_arcs.py` uses only the Python standard library. The figure generator writes the two model-derived CSV files, five vector PDFs used by the manuscript, and their PNG previews. The literature register is maintained separately.
+
+With [elan](https://github.com/leanprover/elan) installed, run the following commands from the same directory. [lean-toolchain](lean-toolchain) and [lake-manifest.json](lake-manifest.json) pin Lean and mathlib, respectively.
+
+```sh
+lake exe cache get
+lake build
+```

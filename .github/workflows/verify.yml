@@ -89,5 +89,9 @@ jobs:
         run: |
           python -B tools/make_cpe_octic_cover.py
           git diff --exit-code -- ChemProofs/CPEOcticCoverData.lean 'ChemProofs/CPEOcticCoverPart*.lean' ChemProofs/CPEOcticGlobalChecks.lean
-      - name: Regenerate the manuscript figures
-        run: python -B tools/make_figures.py
+      - name: Regenerate the manuscript figures and verify deterministic output
+        run: |
+          python -B tools/make_figures.py
+          sha256sum data/*.csv manuscript/figures/*.pdf manuscript/figures/*.png > "$RUNNER_TEMP/figure-checksums"
+          python -B tools/make_figures.py
+          sha256sum --check "$RUNNER_TEMP/figure-checksums"

@@ -1,6 +1,6 @@
 # Constructed circuit data
 
-The four rows in `half-order.csv` give the branch-root assignments in Figure 2, the two filled squares in Figure 3B, and the element values in Table 2. The 221 sections in `curves.csv` trace the two projections in Figure 3. The equations and normalization are given in Sections 2–4 and Appendix B of the [manuscript](../manuscript/manuscript.tex). The model uses a known sampling interval. No measured spectra enter these files.
+The four rows in `half-order.csv` give the branch-root assignments in Figure 2, the half-order square in Figure 3A and both squares in Figure 3B, and the element values in Table 2. The 221 sections in `curves.csv` trace the two projections in Figure 3. The equations and normalization are given in Sections 2–4 and Appendix B of the [manuscript](../manuscript/manuscript.tex). The model uses a known sampling interval. No measured spectra enter these files.
 
 ## Exponent arcs
 
@@ -16,11 +16,11 @@ The four rows in `half-order.csv` give the branch-root assignments in Figure 2, 
 
 ## Half-order example
 
-[half-order.csv](half-order.csv) has one row for each of the four resistive branches in the two realizations. The example fixes the sampling interval, baseline and weight scale to one. The shared pure branch has exponent $1/3$, normalized conductance zero and weight one. Section 5 gives a second choice of pure branch that shares the higher positive pole.
+[half-order.csv](half-order.csv) has one row for each of the four resistive branches in the two realizations. The example uses dimensionless normalized units with sampling interval, baseline and weight scale equal to one. The shared pure branch has exponent $1/3$, normalized conductance zero and weight one. Section 5 gives a second choice of pure branch that shares the higher positive pole.
 
 Figure 4 uses the full-precision branch parameters to evaluate the terminal impedance on 4,097 uniformly spaced normalized angular frequencies from zero to $\pi$, with $z=\exp(i\omega\Delta)$. The line uses realization I. The circles sample realization II at the labeled frequencies. The inset subtracts the realization-I branch contributions from those of realization II at $\omega\Delta=\pi/2$ and scales both axes by $10^4$.
 
-Figure 5 keeps the two resistive-branch pairs, baseline and pure CPE weight fixed. The curve follows the positive root of the pure CPE denominator over the displayed exponent interval $0.025\le a_3\le0.40$. The circle uses $a_3=1/3$. The diamond uses a root of $D_{a_3,0}(p)=0$, with $p$ taken from the higher-pole rows of the table. At that exponent the pure CPE shares $p$ in both realizations.
+Figure 5 keeps the two resistive-branch pairs, baseline and pure CPE weight fixed. The curve follows the positive root of the pure CPE denominator over the displayed exponent interval $0.025\le a_3\le0.40$. The circle uses $a_3=1/3$. The diamond uses a root of $D_{a_3,0}(p)=0$, with $p$ taken from the higher-pole rows of the table. At that exponent the pure CPE shares $p$ in both realizations. Their equal terminal response then has reduced degree seven. The original circle gives two degree-eight realizations.
 
 | Columns | Meaning |
 | --- | --- |
