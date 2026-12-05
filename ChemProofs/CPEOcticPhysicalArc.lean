@@ -137,8 +137,10 @@ theorem inverse_projection_analytic {b : GlobalEnclosure} {l r xr c : ℝ}
     simpa only [deriv_sub_const] using de.ne
   obtain ⟨ψ,hψ,analytic,zero⟩ := analytic_zero
     (f := fun z : ℝ × ℝ => b.X z.2 - z.1) (c := b.X c) (x := c) smooth (sub_self _) regular
+  have center : ψ (b.X c) ∈ Set.Ioo l r := by
+    simpa only [hψ] using hc
   have stays : ∀ᶠ α in 𝓝 (b.X c), ψ α ∈ Set.Ioo l r :=
-    analytic.continuousAt (isOpen_Ioo.mem_nhds (hψ ▸ hc))
+    analytic.continuousAt (isOpen_Ioo.mem_nhds center)
   have agree : ψ =ᶠ[𝓝 (b.X c)] b.inverseX l r := by
     filter_upwards [stays,zero] with α inside eqn
     have hx : b.X (ψ α) = α := sub_eq_zero.mp eqn
