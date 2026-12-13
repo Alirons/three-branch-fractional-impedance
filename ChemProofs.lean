@@ -1,3 +1,4 @@
+import ChemProofs.CPEPrescribedCircuit
 import ChemProofs.CPESharedComplexLimits
 import ChemProofs.CPEPolynomialDetails
 import ChemProofs.CPEAppendixCalculus
@@ -483,3 +484,5 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_infinity
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_nearest
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_unit
+
+#print axioms ChemProofs.CPERecovery.Model.Network.prescribed_circuit_iff
