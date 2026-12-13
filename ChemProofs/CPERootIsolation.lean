@@ -139,16 +139,17 @@ theorem correct (n : ℕ) (p : ℝ[X]) (deg : p.natDegree=n) (nz : p≠0) (x : �
       ih _ (by rw [natDegree_derivative,deg]; rfl)
         (derivative_ne_zero.mpr (by omega)) y
     rw [solve]
-    simp only [Finset.mem_union,Finset.mem_filter,Finset.mem_biUnion,pick_iff crit]
+    simp only [Finset.mem_union,Finset.mem_filter,Finset.mem_biUnion]
     constructor
-    · rintro (⟨k,z⟩|⟨a,_,b,_,g,hx,z⟩)
+    · rintro (⟨k,z⟩|⟨a,_,b,_,hit⟩)
       · exact ⟨((crit x).mp k).1,z⟩
-      · exact ⟨⟨g.1.trans_lt hx.1,hx.2.trans_le g.2.2.1⟩,z⟩
+      · obtain ⟨g,hx,z⟩ := (pick_iff crit).mp hit
+        exact ⟨⟨g.1.trans_lt hx.1,hx.2.trans_le g.2.2.1⟩,z⟩
     · rintro ⟨hx,z⟩
       by_cases k : x ∈ s
       · exact Or.inl ⟨k,z⟩
       obtain ⟨a,ha,b,hb,ax,xb,al,br,sep⟩ := neighbors s hx
-      refine Or.inr ⟨a,ha,b,hb,⟨al,ax.trans xb,br,?_⟩,⟨ax,xb⟩,z⟩
+      refine Or.inr ⟨a,ha,b,hb,(pick_iff crit).mpr ⟨⟨al,ax.trans xb,br,?_⟩,⟨ax,xb⟩,z⟩⟩
       intro y hy
       rcases sep y hy with h|rfl|h
       · exact Or.inl h

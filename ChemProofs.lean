@@ -1,3 +1,4 @@
+import ChemProofs.CPEOcticDecision
 import ChemProofs.CPERootIsolation
 import ChemProofs.CPENyquistBounds
 import ChemProofs.CPEFigureFour
@@ -245,3 +246,9 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.Isolation.correct
 #print axioms ChemProofs.CPERecovery.Isolation.isolate
+
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.candidate_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.unique_candidate
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.isolated_candidate
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.accepted_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.physical_decision

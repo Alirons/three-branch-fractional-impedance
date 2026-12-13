@@ -49,7 +49,7 @@ theorem figure4 (h : Octic.Calibrated e) :
   refine ⟨(bound _ a.safe).2,(bound _ v.safe).2,(bound _ d.safe).2,?_,?_,?_,?_,?_,?_,?_,?_,?_,exactDelta⟩
   all_goals simp only [response,at1,atM,ofReal_im,ofReal_re,add_im,add_re,sub_re,sub_im,
     (at_i _).1,(at_i _).2,zero_add]
-  all_goals first | exact lt | exact dc0 | exact pi0 | exact re0 | exact im0 | exact dr | exact di | rfl
+  all_goals first | exact lt | exact dc0 | exact pi0 | exact re0 | exact im0 | exact dr | exact di
 
 /-- The numerical and analytic statements refer to the same record whose
     entire physical fibre consists of these two classes. -/

@@ -123,7 +123,7 @@ theorem infinity {ι : Type*} {f : Filter ι} {z : ι → ℂ}
     change g ((z i)⁻¹) = part C (z i)
     unfold g part den
     rw [← mul_div_mul_right _ _ (pow_ne_zero 3 nz)]
-    congr 1 <;> field_simp <;> ring
+    congr 1 <;> field_simp
   have c : Tendsto (fun _ : ι => (d:ℂ)) f (𝓝 (d:ℂ)) := tendsto_const_nhds
   have t := ((c.add (branch A)).add (branch B)).add (branch D)
   simp only [add_zero] at t
