@@ -47,7 +47,7 @@ theorem global_optimum (s : Step) {d : ℝ} (hd : 0<d) :
     obtain ⟨i,j,ne,e⟩ := count_traces s (fun a => T (index a))
       (fun a => (valid (index a)).2)
       (fun a => equal (index 0) (index a) _ pulse_causal)
-    exact ne (Fin.ext (congrArg Fin.val (unique (index i) (index j) e)))
+    exact ne (Fin.ext (congrArg (fun a : Fin n => a.val) (unique (index i) (index j) e)))
 
 end
 end ChemProofs.CPERecovery.Model.Network
