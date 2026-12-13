@@ -1,3 +1,4 @@
+import ChemProofs.CPEPoleComparisons
 import ChemProofs.CPEAllocationSteps
 import ChemProofs.CPEExactInequalities
 import ChemProofs.CPEFiniteMemory
@@ -549,3 +550,6 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Cert.strip_inputs
 #print axioms ChemProofs.CPERecovery.pure_endpoint_values
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Layout.distinct_extras
+#print axioms ChemProofs.CPERecovery.Global.weak_pair_alignment
+#print axioms ChemProofs.CPERecovery.Hidden.residue_weight
+#print axioms ChemProofs.CPERecovery.Hidden.cancellation_interpolation

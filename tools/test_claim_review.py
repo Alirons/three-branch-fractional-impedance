@@ -25,18 +25,39 @@ class ReviewTests(unittest.TestCase):
     def test_unrelated_valid_theorem(self):
         self.reject(494, lambda links: self.links["recover_nine"])
 
+    def test_every_reviewed_link_is_required(self):
+        """Delete each passage-to-theorem link in isolation, including single-line passages."""
+        block = self.guide.split(audit.START)[1].split(audit.END)[0]
+        bindings = {int(m[1]): set(m[5].split(", ")) for row in block.splitlines()
+                    if (m := audit.ROW.fullmatch(row)) and m[5] != "Context"}
+        self.assertTrue(bindings)
+        for line, links in bindings.items():
+            for link in sorted(links):
+                with self.subTest(line=line, link=link):
+                    changed = dict(bindings)
+                    changed[line] = links - {link}
+                    with self.assertRaisesRegex(SystemExit, rf"Missing reviewed evidence for {line}\."):
+                        audit.check_review(self.guide, changed)
+
+    def test_specific_implications(self):
+        """Protect the direction, hypotheses and scope of previously mismatched references."""
+        rows = {f"{m[1]}.{m[2]}": {ref[1] for ref in audit.PROOF.finditer(m[5])}
+                for row in audit.read("CLAIMS.md").splitlines() if (m := audit.ITEM.fullmatch(row))}
+        for key, names in {
+            "329.4": {"shape_of_root_and_key"},
+            "339.2": {"weak_pair_alignment"},
+            "376.4": {"residue_weight", "cancellation_interpolation"},
+            "376.6": {"count_traces", "global_optimum"},
+            "476.7": {"order_positive_on_lower_interval"},
+            "509.5": {"gap_products"},
+        }.items():
+            with self.subTest(key=key):
+                self.assertTrue(names <= rows[key], (key, names - rows[key]))
+
     def test_incomplete_evidence_in_mixed_paragraph(self):
         for line, name in [(494, "half_root_algebraic"), (156, "octic_either_zero"),
                            (329, "incidence_root_bound"), (529, "pair_root_bound"),
-                           (329, "shape_of_root_and_key"), (329, "distinct_exponents_distinct_poles"),
-                           (476, "order_positive_on_lower_interval"), (476, "physical_ratio"),
-                           (476, "lower_reciprocal_identity"), (509, "gap_products"),
-                           (509, "second_strict_chain"), (518, "secant_coefficients"),
-                           (516, "secant_controls"), (356, "selected_bounds"),
-                           (356, "fixed_pair_weights"), (491, "endpoint_sign_tests"),
-                           (181, "Layout.distinct_extras"), (186, "reversed_comparison"),
-                           (252, "allocation_secants"), (284, "strip_inputs"),
-                           (358, "pure_endpoint_values")]:
+                           (339, "weak_pair_alignment"), (376, "global_optimum")]:
             with self.subTest(name=name):
                 self.reject(line, lambda links: ", ".join(
                     link for link in links.split(", ") if link != self.links[name]))
