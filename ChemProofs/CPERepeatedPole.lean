@@ -48,7 +48,7 @@ theorem product_eq {A V D : Branch} {p q n m t d : ℝ} {N Q : ℝ[X]}
   rw [md.natDegree_mul mono,degree,CoprimeCubics.cubic_degree,o.degree]
 
 theorem product_simple {D : Branch} {p q n m t : ℝ} (hd : D.h = 0)
-    (hq : 0 < q) (qp : q < p) (ht : 0 < t) (tm : t < m) (mn : m < n) :
+    (hq : 0 < q) (qp : q < p) (_ht : 0 < t) (tm : t < m) (mn : m < n) :
     ¬ RepeatedNegative (product8 D p q n m t) := by
   rintro ⟨x,hx,z,dz⟩
   have dn : D.P.eval x ≠ 0 := by

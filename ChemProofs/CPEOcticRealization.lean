@@ -20,7 +20,9 @@ private theorem regular {A V : Branch} {p q : ℝ} (l : Layout A V p q) {F : ℝ
   ((coprime_linear_of_eval hp).mul_right (coprime_linear_of_eval hq)).mul_right
     (((coprime_linear_of_eval hs).mul_right (coprime_linear_of_eval ha)).mul_right (coprime_linear_of_eval hb))
 
-private theorem full_degree {A V D : Branch} {p q n m t s : ℝ} (d : ℝ)
+/-- Every positive choice of the two weights keeps this outer shared root
+    visible. No tuning of their ratio is needed to obtain degree eight. -/
+theorem full_degree {A V D : Branch} {p q n m t s : ℝ} (d : ℝ)
     (hq : 0<q) (qp : q<p) (ht : 0<t) (tm : t<m) (mn : m<n)
     (hs : 0<s) (ps : p≠s) (qs : q≠s) (ds : D.val s=0)
     (hd : D.h=0) (wd : 0<D.b) (wa : 0<A.b) (wv : 0<V.b)

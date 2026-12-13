@@ -57,7 +57,7 @@ theorem continuum {d a h b : ℝ} (hd : 0<d) (ha : 0<a) (hu : a<1) (hh : 0<h) (h
         emb (Polynomial.C (b-x)) / emb (branch b).P = emb (Polynomial.C b) / emb (branch b).P
       rw [← add_div,← map_add,← map_add,show x+(b-x)=b by ring]
     unfold response
-    rw [mass,mass] <;> rfl
+    rw [mass,mass]
   · rintro u v ⟨_,_,⟨left,_⟩|⟨right,_⟩⟩
     · change l u = l v at left
       have x := congrArg (Leg.normal s) left

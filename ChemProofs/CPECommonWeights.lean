@@ -19,7 +19,7 @@ def weightAt (h : ℝ) : Rows → ℝ
 theorem value_one (a : ℝ) (k : ℕ) :
     a * (base a k).eval 1 = ((k:ℝ)+1-a)*lag a k := by
   induction k with
-  | zero => simp [base,lag]
+  | zero => simp [base,lag,mul_comm]
   | succ k ih =>
     rw [base,eval_sub,eval_mul,eval_X,eval_C,one_mul,mul_sub,ih,lag,Nat.cast_succ]
     have h : (k:ℝ)+2 ≠ 0 := by positivity
@@ -56,12 +56,12 @@ theorem evaluate_weight {a h z : ℝ} {n : ℕ} (lo : 0<a) (hi : a<1)
     rw [sum,mul_add,weightAt]
     apply At.add _ ih
     by_cases e : r.1 = h
-    · rw [if_pos e,e]
+    · rw [ite_eq_left e,e]
       have nz : (branch a n h).eval 0 ≠ 0 := by simp [(lag_pos lo hi (n+2)).ne']
       refine ⟨C r.2,1,by simp,?_,?_⟩
       · rw [map_one,div_one,mul_comm,div_mul_cancel₀ _ (regular nz)]
       · simp
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       have nz : (branch a n r.1).eval z ≠ 0 := by
         intro eq
         have sep : (r.1-h) * (delay n).eval z = 0 := by
