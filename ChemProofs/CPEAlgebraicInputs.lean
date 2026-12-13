@@ -7,7 +7,7 @@ public import Mathlib.FieldTheory.AlgebraicClosure
 @[expose] public section
 namespace ChemProofs.CPERecovery.Octic.Observation.Own
 open Polynomial Collision
-open scoped Polynomial
+open scoped Polynomial Classical
 noncomputable section
 
 local notation "K" => algebraicClosure ℚ ℝ
@@ -25,7 +25,9 @@ theorem over_algebraics {a b : ℝ} (ha : a ∈ K) (hb : b ∈ K) :
   let e : (↥K)[X] := 3*X*(1-X)
   let j := 3*(C u+X)-2-C (u^2)-C u*X-X^2
   refine ⟨C W*e*k*(A*k+B*e)-C V*A*B*j*e*k-A^2*B^2*j^3,?_⟩
-  simp [eliminantPoly,V,W,A,B,k,e,j,u,t,w,v]
+  have c2 : ((2:K):ℝ) = 2 := map_ofNat (algebraMap (↥K) ℝ) 2
+  have c3 : ((3:K):ℝ) = 3 := map_ofNat (algebraMap (↥K) ℝ) 3
+  simp [eliminantPoly,V,W,A,B,k,e,j,u,t,w,v,c2,c3]
 
 theorem algebraic_candidate {α β d : ℝ} (ha : α ∈ K) (hb : β ∈ K)
     (hi : α<1) (hit : d ∈ candidates α β) : d ∈ K := by

@@ -1,3 +1,4 @@
+import ChemProofs.CPEObservedCancellation
 import ChemProofs.CPEAlgebraicInputs
 import ChemProofs.CPEOcticDecision
 import ChemProofs.CPERootIsolation
@@ -256,3 +257,6 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.algebraic_candidate
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.algebraic_parameters
+
+#print axioms ChemProofs.CPERecovery.Model.Network.missing_negative
+#print axioms ChemProofs.CPERecovery.Model.Network.cancellation_from_record
