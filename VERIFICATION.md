@@ -128,6 +128,10 @@ The scope is the mathematical claims made here about the stated models. It inclu
 
 The [source audit](tools/audit_claims.py) checks the manuscript digest after LF normalization, an ordered partition of all nonblank lines before the bibliography, theorem names, source positions and individual axiom reports. It also checks that the encoded tiles are the ones assembled into the four covers. The Lean kernel checks the statements and proofs, including all four leaf counts. Matching the natural-language meaning to the formal statements requires mathematical review. The index records that correspondence for inspection.
 
+The [statement review](CLAIMS.md) splits the mathematical passages into assertions and calculations. The checker compares the exact sets of reviewed links at each passage. Replacing them with another valid theorem, or dropping an item such as the half-order algebraicity argument, fails the audit. Run `python -B -m unittest tools.test_claim_review` to exercise these negative controls.
+
+Review SHA-256 (LF) `20832278433e2d20ac69d990fc4ff536f1673391e800a67841a19772f334f466`
+
 Manuscript SHA-256 (LF) `9c3a5456fbb18e24b138eb3c0caa0a6fd9736ea3d5c6626f2bbeb948e4bf2ff1`
 
 <!-- claim-index-start -->

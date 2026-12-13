@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'VERIFICATION.md'
+      - 'CLAIMS.md'
       - 'ChemProofs*'
       - 'ChemProofs/**'
       - 'lake*'
@@ -80,6 +81,10 @@ jobs:
           python-version: '3.11'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Check the statement review and its negative controls
+        run: |
+          python -B tools/audit_claims.py
+          python -B -m unittest tools.test_claim_review
       - name: Check archived data and the citation map
         run: python -B tools/check_data.py
       - name: Check exact algebraic examples

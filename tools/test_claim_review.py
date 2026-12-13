@@ -1,0 +1,36 @@
+"""Negative controls for the manuscript-to-Lean correspondence audit."""
+import re
+import unittest
+
+from tools import audit_claims as audit
+
+
+class ReviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.guide = audit.read("VERIFICATION.md")
+        cls.paper = audit.read("manuscript/manuscript.tex")
+        cls.reports = set(re.findall(r"^#print axioms (\S+)", audit.read("ChemProofs.lean"), re.M))
+        cls.links = {m[1]: m[0] for m in audit.PROOF.finditer(cls.guide)}
+
+    def reject(self, line, change):
+        row = next(s for s in self.guide.splitlines() if s.startswith(f"| [{line}–"))
+        proofs = audit.ROW.fullmatch(row)[5]
+        mutated = row.replace(proofs, change(proofs))
+        self.assertNotEqual(mutated, row)
+        with self.assertRaisesRegex(SystemExit, f"Missing reviewed evidence for {line}\\."):
+            audit.check_index(self.guide.replace(row, mutated), self.paper, self.reports)
+
+    def test_unrelated_valid_theorem(self):
+        self.reject(494, lambda links: self.links["recover_nine"])
+
+    def test_incomplete_evidence_in_mixed_paragraph(self):
+        for line, name in [(494, "half_root_algebraic"), (156, "octic_either_zero"),
+                           (329, "incidence_root_bound"), (529, "pair_root_bound")]:
+            with self.subTest(name=name):
+                self.reject(line, lambda links: ", ".join(
+                    link for link in links.split(", ") if link != self.links[name]))
+
+
+if __name__ == "__main__":
+    unittest.main()

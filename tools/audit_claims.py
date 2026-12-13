@@ -41,6 +41,39 @@ def proof_locations(path):
     return result
 
 
+ITEM = re.compile(
+    r"\| \[(\d+)\.(\d+)\]\(manuscript/manuscript\.tex#L(\d+)\) \| ([^|]+) \| ([^|]+) \|"
+)
+
+
+def check_review(guide, bindings):
+    """Check the named evidence agreed in the statement-by-statement review."""
+    review = read("CLAIMS.md")
+    digest = hashlib.sha256(review.encode("utf-8")).hexdigest()
+    require(f"Review SHA-256 (LF) \x60{digest}\x60" in guide,
+            "The review changed. Check its correspondence before updating the digest.")
+    used, total, last, item = {}, 0, 0, 0
+    for line in review.splitlines():
+        if not line.startswith("| ["):
+            continue
+        m = ITEM.fullmatch(line)
+        require(m, f"Malformed statement row: {line[:80]}")
+        start, number, target, assertion, references = m.groups()
+        key = int(start)
+        item = item + 1 if key == last else 1
+        require(key >= last and key in bindings and key == int(target) and int(number) == item,
+                f"Invalid statement number or manuscript anchor at {start}.{number}")
+        require(assertion.strip(), f"Missing statement at {start}.{number}")
+        total += 1
+        last = key
+        for link in references.split(", "):
+            require(link in bindings[key],
+                    f"Missing reviewed evidence for {start}.{number}: {link}")
+            used.setdefault(key, set()).add(link)
+    require(used == bindings, "The review must account for all linked passages and evidence.")
+    print(f"Matched {total} reviewed assertions and calculations to {len(bindings)} passages.")
+
+
 def check_index(guide, paper, reports):
     digest = hashlib.sha256(paper.encode("utf-8")).hexdigest()
     require(f"Manuscript SHA-256 (LF) \x60{digest}\x60" in guide,
@@ -51,7 +84,7 @@ def check_index(guide, paper, reports):
     require(marker, "Cannot locate the bibliography.")
     lines = {i for i, line in enumerate(body.splitlines(), 1) if line.strip()}
     seen, contexts, selected = set(), set(), set()
-    sources = {}
+    sources, bindings = {}, {}
     last = rows = claims = 0
     for line in block.splitlines():
         if not line.startswith("| ["):
@@ -71,6 +104,8 @@ def check_index(guide, paper, reports):
             contexts.add((lo, hi))
             continue
         claims += 1
+        bindings[lo] = set(references.split(", "))
+        require(len(bindings[lo]) == len(references.split(", ")), f"Duplicate evidence at {lo}.")
         for link in references.split(", "):
             match = PROOF.fullmatch(link)
             require(match, f"Invalid proof link for manuscript line {lo}: {link}")
@@ -84,6 +119,7 @@ def check_index(guide, paper, reports):
             selected.add(name)
     require(contexts == CONTEXT, "The set of context-only passages changed.")
     require(not (lines - seen), f"Unindexed manuscript lines: {sorted(lines - seen)}")
+    check_review(guide, bindings)
     print(f"Verified the manuscript digest and {rows} passages covering {len(lines)} nonblank lines.")
     print(f"Verified {claims} mathematical passages linked to {len(selected)} named Lean theorems.")
 
