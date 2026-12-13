@@ -26,7 +26,7 @@ theorem terminal {i : Trace} (hi : Causal i) :
     act (I.bottom s) (I.output s i) = act (I.top s) i := by
   have remove (a : Branch) (m : ℝ[X]) (eq : I.bottom s = m * a.P) :
       act (I.bottom s) (voltage a i) = act (m * (X^2 * C a.b)) i := by
-    rw [eq,act_mul,branch_law a hi,act_mul]
+    rw [eq,act_mul,branch_law a hi,← act_mul]
   have h1 := remove (I.A s) ((I.B s).P * (I.D s).P) (by unfold bottom den; ring)
   have h2 := remove (I.B s) ((I.A s).P * (I.D s).P) (by unfold bottom den; ring)
   have h3 := remove (I.D s) ((I.A s).P * (I.B s).P) (by unfold bottom den; ring)
