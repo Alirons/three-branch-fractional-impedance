@@ -32,7 +32,7 @@ theorem no_common_variable {a c : ℝ} (la : 0<a) (ha : a<1) (ac : a≠c)
   have s := congrArg (fun p : ℝ[X] => p.derivative.eval 0) same
   simp only [branch_zero,neg_inj] at z
   simp [branch,derivative_mul] at s
-  rw [lag a (n+2),lag c (n+2),s] at z
+  change ((((n+1:ℕ):ℝ)+1-a)/(((n+1:ℕ):ℝ)+2))*lag a (n+1)=((((n+1:ℕ):ℝ)+1-c)/(((n+1:ℕ):ℝ)+2))*lag c (n+1) at z; rw [s] at z
   have e := mul_right_cancel₀ (lag_pos la ha (n+1)).ne' (by rw [s]; exact z :
       (((n+1:ℕ):ℝ)+1-a)/(((n+1:ℕ):ℝ)+2)*lag a (n+1) =
       (((n+1:ℕ):ℝ)+1-c)/(((n+1:ℕ):ℝ)+2)*lag a (n+1))
@@ -59,7 +59,7 @@ theorem reduced_divides_common {A B D : Branch} {N Q M : ℝ[X]} {d : ℝ}
     exact mul_ne_zero (CoprimeCubics.cubic_monic A).ne_zero
       (mul_ne_zero (CoprimeCubics.cubic_monic B).ne_zero (CoprimeCubics.cubic_monic D).ne_zero)
   apply mul_right_cancel₀ nz
-  unfold den num at rep ⊢
+  unfold den num at rep; unfold den
   linear_combination -M*rep + X^2*Q*(C A.b*B.P*D.P*hu + C B.b*A.P*D.P*hv + C D.b*A.P*B.P*hw)
 
 /-- A shared positive-degree factor supplies a common denominator below degree nine. -/
@@ -129,7 +129,7 @@ theorem unique_quadratic {d : ℝ} {A B D : Branch} {N Q : ℝ[X]}
     rw [fac,Layout.quintic] at dv
     rcases split _ _ dv with v|v
     · have jk := (split _ _ v).resolve_left (avoid _)
-      exact eq_of_monic_of_dvd_of_natDegree_le mj mon jk (by rw [deg,dj])
+      exact (eq_of_monic_of_dvd_of_natDegree_le mj mon jk (by rw [deg,dj])).symm
     · rcases split _ _ v with e|e
       · exact (avoid _ ((split _ _ e).resolve_left (avoid _))).elim
       · have ab := (split _ _ e).resolve_right (avoid _)

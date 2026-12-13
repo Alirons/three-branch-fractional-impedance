@@ -1,3 +1,4 @@
+import ChemProofs.CPEAuxiliaryClaims
 import ChemProofs.CPERecordFactors
 import ChemProofs.CPEHalfAlgebraicity
 import ChemProofs.CPEHalfNorm
@@ -508,3 +509,11 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.smaller_common
 #print axioms ChemProofs.CPERecovery.Octic.Observation.octic_least_common
 #print axioms ChemProofs.CPERecovery.Octic.Observation.unique_quadratic
+#print axioms ChemProofs.CPERecovery.Octic.Observation.numerator_degree
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.short_estimates
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.positive_J
+#print axioms ChemProofs.CPERecovery.Nyquist.one_step_delay
+#print axioms ChemProofs.CPERecovery.Nyquist.negative_at_pi
+#print axioms ChemProofs.CPERecovery.Branch.pair_endpoints
+#print axioms ChemProofs.CPERecovery.Branch.pair_root_bound
+#print axioms ChemProofs.CPERecovery.Global.extremal_term
