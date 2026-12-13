@@ -1,3 +1,4 @@
+import ChemProofs.CPECommonJet
 import ChemProofs.CPERepeatedPole
 import ChemProofs.CPEPhysicalArcs
 import ChemProofs.CPEMeasuredPoles
@@ -59,3 +60,6 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.product_eq
 #print axioms ChemProofs.CPERecovery.Model.Network.generated_simple
 #print axioms ChemProofs.CPERecovery.Model.Network.repeated_unique
+#print axioms ChemProofs.CommonOrderCPE.record_jet
+#print axioms ChemProofs.CommonOrderCPE.ratio
+#print axioms ChemProofs.CommonOrderCPE.recover_order

@@ -43,6 +43,7 @@ theorem product_eq {A V D : Branch} {p q n m t d : ℝ} {N Q : ℝ[X]}
   have mono : L.Monic := by unfold L lin; monicity!
   have degree : L.natDegree = 5 := by unfold L lin; compute_degree!
   have md := CoprimeCubics.cubic_monic D
+  symm
   apply eq_of_monic_of_dvd_of_natDegree_le o.monic (md.mul mono) (o.reduced.symm.dvd_of_dvd_mul_left dv)
   rw [md.natDegree_mul mono,degree,CoprimeCubics.cubic_degree,o.degree]
 
