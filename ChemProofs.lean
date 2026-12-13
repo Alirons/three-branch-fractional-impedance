@@ -1,3 +1,4 @@
+import ChemProofs.CPEArcSlopes
 import Lean.Util.CollectAxioms
 import ChemProofs.CPEAlgebraicInputs
 import ChemProofs.CPECalibratedExamples
@@ -315,3 +316,7 @@ run_cmd do
 -- One physical witness for the nominal, shared-pole and changed-weight cases
 #print axioms ChemProofs.CPERecovery.Calibration.separation
 #print axioms ChemProofs.CPERecovery.Calibration.common_witness
+
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.graph_signs
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.arc_slopes
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.physical_slopes
