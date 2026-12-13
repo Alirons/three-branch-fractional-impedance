@@ -54,6 +54,7 @@ jobs:
         with:
           path: .lake/build
           key: circuit-proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'ChemProofs.lean', 'ChemProofs/*.lean') }}
+          restore-keys: circuit-proofs-${{ runner.os }}-
       - name: Check the shared-pole bound and the interval certificates
         run: |
           lake build ChemProofs.CPEOcticPhysicalArc
@@ -63,6 +64,12 @@ jobs:
           lake build ChemProofs.CPEOcticAnalysis
       - name: Compile the complete project
         run: lake build
+      - name: Audit every theorem selected by the project entry point
+        run: |
+          set -eo pipefail
+          git log -1 --format='%H %T %P %an <%ae> %at %ai %s'
+          lake env lean ChemProofs.lean | tee "$RUNNER_TEMP/axioms.log"
+          python3 tools/audit_axioms.py "$RUNNER_TEMP/axioms.log"
 
   data-and-certificates:
     runs-on: ubuntu-24.04
