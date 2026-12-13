@@ -1,3 +1,4 @@
+import ChemProofs.CPENyquistLaw
 import ChemProofs.CPEFigureFive
 import ChemProofs.CPEFrequencyLimits
 import ChemProofs.CPETableRounding
@@ -225,3 +226,12 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.low
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.leading
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.recover_limits
+
+#print axioms ChemProofs.CPERecovery.Nyquist.points
+#print axioms ChemProofs.CPERecovery.Nyquist.transfer
+#print axioms ChemProofs.CPERecovery.Nyquist.dc
+#print axioms ChemProofs.CPERecovery.Nyquist.regular
+#print axioms ChemProofs.CPERecovery.Nyquist.exchange
+#print axioms ChemProofs.CPERecovery.Nyquist.at_i
+#print axioms ChemProofs.CPERecovery.Nyquist.at_zero
+#print axioms ChemProofs.CPERecovery.Nyquist.infinity

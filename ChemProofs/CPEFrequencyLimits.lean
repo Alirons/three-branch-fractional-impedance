@@ -86,7 +86,7 @@ theorem high (K : Network) : Tendsto (axis K) atTop (𝓝 K.d) := by
   have pureLimit : Tendsto (fun x : ℝ => 1/(K.pureCPE.Q*x^K.pureCPE.a)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop ((tendsto_rpow_atTop K.pureCPE.lo).const_mul_atTop K.pureCPE.pos)
   have d : Tendsto (fun _ : ℝ => K.d) atTop (𝓝 K.d) := tendsto_const_nhds
-  simpa only [add_zero] using (d.add ((leg K.first).add (leg K.second))).add pureLimit
+  simpa only [add_zero,axis,resistive] using (d.add ((leg K.first).add (leg K.second))).add pureLimit
 
 theorem power_zero {a : ℝ} (ha : 0<a) :
     Tendsto (fun x : ℝ => x^a) (𝓝[>] 0) (𝓝 0) := by
@@ -99,8 +99,8 @@ theorem low (K : Network) : Tendsto (resistive K) (𝓝[>] 0) (𝓝 (total K)) :
     have t : Tendsto (fun x : ℝ => 1+l.R*l.cpe.Q*x^l.cpe.a) (𝓝[>] 0) (𝓝 1) := by
       simpa only [mul_zero,add_zero] using
         ((power_zero l.cpe.lo).const_mul (l.R*l.cpe.Q)).const_add 1
-    simpa only [div_one] using
-      (tendsto_const_nhds (x:=l.R)).div t one_ne_zero
+    rw [← div_one l.R]
+    exact tendsto_const_nhds.div t one_ne_zero
   exact (leg K.first).add (leg K.second)
 
 theorem leading (K : Network) :
@@ -113,7 +113,6 @@ theorem leading (K : Network) :
   change 0<x at hx
   have nz := (Real.rpow_pos_of_pos hx K.pureCPE.a).ne'
   unfold axis
-  dsimp
   field_simp [nz,K.pureCPE.pos.ne']
   <;> ring
 
@@ -132,7 +131,6 @@ theorem recover_limits {K L : Network} (e : EqualSpectra K L) :
       apply t.congr'
       filter_upwards [self_mem_nhdsWithin,s] with x hx eq
       change 0<x at hx
-      dsimp
       rw [eq,← mul_assoc,← Real.rpow_add hx,sub_add_cancel]
     exact (one_div_ne_zero B.pureCPE.pos.ne') (tendsto_nhds_unique (leading B) z)
   have a := le_antisymm (order same.symm) (order same)
