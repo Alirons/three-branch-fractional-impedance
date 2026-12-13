@@ -1,3 +1,5 @@
+import ChemProofs.CPEWeightChange
+import ChemProofs.CPEHiddenRoot
 import ChemProofs.CPECommonWeights
 import ChemProofs.CPEPhysicalExamples
 import ChemProofs.CPECommonJet
@@ -71,3 +73,7 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.trace_sharp
 #print axioms ChemProofs.CPERecovery.Model.Network.continuum
 #print axioms ChemProofs.CPERecovery.Model.Network.cancelled_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.wrong_ratio_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.doubled
+#print axioms ChemProofs.CPERecovery.Hidden.forced_shared
+#print axioms ChemProofs.CPERecovery.Hidden.shared_exists
