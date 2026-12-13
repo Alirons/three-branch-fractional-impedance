@@ -1,3 +1,4 @@
+import Lean.Util.CollectAxioms
 import ChemProofs.CPESevenBounds
 import ChemProofs.CPESharedLimits
 import ChemProofs.CPEEliminantCalculus
@@ -49,6 +50,29 @@ import ChemProofs.CPEWeightChange
 
 /-! Kernel dependency reports for the physical statements and their supporting results.
     Run tools/audit_axioms.py on the output of lake env lean ChemProofs.lean. -/
+
+-- Check every theorem in the project modules, including support lemmas
+-- outside the curated list of human-readable reports below.
+set_option maxHeartbeats 0 in
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut modules := 0
+  let mut checked := 0
+  for md in env.header.modules, data in env.header.moduleData do
+    if (`ChemProofs).isPrefixOf md.module then
+      modules := modules + 1
+      for c in data.constants do
+        match c with
+        | .axiomInfo a => throwError "Unexpected project axiom {a.name}"
+        | .thmInfo th =>
+          for ax in (← collectAxioms th.name) do
+            unless #[`propext, `Classical.choice, `Quot.sound].contains ax do
+              throwError "Unexpected axiom {ax} in {th.name}"
+          checked := checked + 1
+        | _ => pure ()
+  if checked == 0 then throwError "No project theorems found"
+  logInfo m!"Checked axiom dependencies of {checked} theorems in {modules} project modules."
 
 -- Physical coordinates and the zero-state register
 #print axioms ChemProofs.CPERecovery.Model.CPE.recover_Q
@@ -213,6 +237,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.right_degeneracy
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.to_record
 
+-- Reduced degree seven with a shared positive pole
 #print axioms ChemProofs.CPERecovery.SharedSeven.monic
 #print axioms ChemProofs.CPERecovery.SharedSeven.degree
 #print axioms ChemProofs.CPERecovery.SharedSeven.reduced
@@ -221,6 +246,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.SharedSeven.distinct
 
 #print axioms ChemProofs.CPERecovery.SharedSeven.shared_trace
+-- Exact half-order witness, Table 2 and Figure 5
 #print axioms ChemProofs.CPERecovery.Octic.table_data
 
 #print axioms ChemProofs.CPERecovery.Calibration.locate
@@ -230,6 +256,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Calibration.components
 
 #print axioms ChemProofs.CPERecovery.Calibration.figure5
+-- Continuation and high- and low-frequency limits
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.extend_axis
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.normalized_axis
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.high
@@ -237,6 +264,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.leading
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.recover_limits
 
+-- Unit-circle law, Figure 4 and physical degree-eight trace
 #print axioms ChemProofs.CPERecovery.Nyquist.points
 #print axioms ChemProofs.CPERecovery.Nyquist.transfer
 #print axioms ChemProofs.CPERecovery.Nyquist.dc
@@ -250,6 +278,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Nyquist.figure4
 #print axioms ChemProofs.CPERecovery.Nyquist.table_trace
 
+-- Root isolation and the physical decision in Appendix A
 #print axioms ChemProofs.CPERecovery.Isolation.correct
 #print axioms ChemProofs.CPERecovery.Isolation.isolate
 
@@ -262,16 +291,20 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.algebraic_candidate
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.algebraic_parameters
 
+-- Recovery from a missing simple negative pole
 #print axioms ChemProofs.CPERecovery.Model.Network.missing_negative
 #print axioms ChemProofs.CPERecovery.Model.Network.cancellation_from_record
 
+-- Principal coefficients and the coincident-pole limits
 #print axioms ChemProofs.CPERecovery.PoleLimits.positive_residue
 #print axioms ChemProofs.CPERecovery.PoleLimits.nonreal_residue
 
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.g_eq
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.at_infinity
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.nearest
+-- Differential identities of Appendix A
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.deriv_S
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.curvature_Z
 
+-- Strict numerical bounds for the Section 6 example
 #print axioms ChemProofs.CPERecovery.Model.Network.Seven.labels

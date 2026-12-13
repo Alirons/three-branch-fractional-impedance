@@ -45,10 +45,17 @@ def declarations():
         sys.exit(f"Broken proof links in VERIFICATION.md: {sorted(broken)}")
     print(f"Verified {len(links)} distinct Lean module links in the guide.")
     print(f"Verified reachability of {len(seen)} project modules.")
-    return set(expected)
+    return set(expected), len(seen)
 
 
-def audit(log, expected):
+def audit(log, selection):
+    expected, modules = selection
+    full = re.findall(
+        r"Checked axiom dependencies of (\d+) theorems in (\d+) project modules\.", log
+    )
+    if len(full) != 1 or int(full[0][1]) != modules or int(full[0][0]) < len(expected):
+        sys.exit(f"Incomplete project-wide theorem audit: {full}, expected {modules} modules")
+    print(f"Verified the project-wide audit of {full[0][0]} theorem declarations.")
     checked = set(re.findall(r"'([^']+)' does not depend on any axioms", log))
     for name, names in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
         extra = {a.strip() for a in names.split(",")} - ALLOWED
