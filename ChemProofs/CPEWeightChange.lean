@@ -12,11 +12,27 @@ namespace ChemProofs.CPERecovery.Octic
 open Collision (mkBranch mk_val)
 noncomputable section
 
-/-- Retain the exact half-order, the isolating interval for the second
-    exponent and the unit weight scale when packaging the Table 2 witness. -/
-theorem table_pair : ∃ e : CircuitPair, e.A.a=1/2 ∧ e.U.a ∈ Set.Icc left right ∧
-    e.A.b=(e.p+e.t)*(e.n-e.t) ∧ e.V.b=(e.q+e.n)*(e.m-e.t) ∧
-    e.U.b=(e.p+e.m)*(e.n-e.t) ∧ e.B.b=(e.q+e.t)*(e.m-e.t) := by
+structure Calibrated (e : CircuitPair) : Prop where
+  half : e.A.a=1/2
+  band : e.U.a ∈ Set.Icc left right
+  zero : residual e.U.a=0
+  cp : e.p=p e.U.a
+  cq : e.q=q e.U.a
+  cn : e.n=n e.U.a
+  cm : e.m=m e.U.a
+  ct : e.t=t e.U.a
+  cg : e.V.a=g e.U.a
+  cy : e.B.a=y e.U.a
+  ha : e.A.h=e.A.a+e.n+e.t-e.p
+  hv : e.V.h=e.V.a+e.n+e.m-e.q
+  hu : e.U.h=e.U.a+e.n+e.m-e.p
+  hb : e.B.h=e.B.a+e.m+e.t-e.q
+  wa : e.A.b=(e.p+e.t)*(e.n-e.t)
+  wv : e.V.b=(e.q+e.n)*(e.m-e.t)
+  wu : e.U.b=(e.p+e.m)*(e.n-e.t)
+  wb : e.B.b=(e.q+e.t)*(e.m-e.t)
+
+theorem table_data : ∃ e : CircuitPair, Calibrated e := by
   obtain ⟨x,hx,hz⟩ := root_exists
   have C := controls hx
   obtain ⟨a,u,v,b⟩ := Collision.Pencil.forward C.deltaNeg.ne C.kPos
@@ -57,7 +73,15 @@ theorem table_pair : ∃ e : CircuitPair, e.A.a=1/2 ∧ e.U.a ∈ Set.Icc left r
   exact ⟨⟨A,V,U,B,p x,q x,r,n x,m x,t x,⟨hq,qp,by linarith [rr.1]⟩,
     ⟨ht,tm,mn⟩,zr,cond,weights,fa,fv,fu,fb,
     Observation.different_of_factors hq qp ht tm mn cond.1 rfl fa fu fb,
-    fun d => exchange fa fv fu fb rfl rfl rfl rfl d⟩,rfl,hx,rfl,rfl,rfl,rfl⟩
+    fun d => exchange fa fv fu fb rfl rfl rfl rfl d⟩,rfl,hx,hz,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+/-- Retain the exact half-order, the isolating interval for the second
+    exponent and the unit weight scale when packaging the Table 2 witness. -/
+theorem table_pair : ∃ e : CircuitPair, e.A.a=1/2 ∧ e.U.a ∈ Set.Icc left right ∧
+    e.A.b=(e.p+e.t)*(e.n-e.t) ∧ e.V.b=(e.q+e.n)*(e.m-e.t) ∧
+    e.U.b=(e.p+e.m)*(e.n-e.t) ∧ e.B.b=(e.q+e.t)*(e.m-e.t) := by
+  obtain ⟨e,h⟩ := table_data
+  exact ⟨e,h.half,h.band,h.wa,h.wv,h.wu,h.wb⟩
 
 end
 end ChemProofs.CPERecovery.Octic

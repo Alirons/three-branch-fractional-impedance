@@ -204,3 +204,6 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.SharedSeven.crossed
 #print axioms ChemProofs.CPERecovery.SharedSeven.split
 #print axioms ChemProofs.CPERecovery.SharedSeven.distinct
+
+#print axioms ChemProofs.CPERecovery.SharedSeven.shared_trace
+#print axioms ChemProofs.CPERecovery.Octic.table_data
