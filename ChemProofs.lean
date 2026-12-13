@@ -1,3 +1,5 @@
+import ChemProofs.CPESharedLimits
+import ChemProofs.CPEEliminantCalculus
 import ChemProofs.CPEPoleLimits
 import ChemProofs.CPEObservedCancellation
 import ChemProofs.CPEAlgebraicInputs
@@ -264,3 +266,9 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.PoleLimits.positive_residue
 #print axioms ChemProofs.CPERecovery.PoleLimits.nonreal_residue
+
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.g_eq
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.at_infinity
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.nearest
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.deriv_S
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.curvature_Z
