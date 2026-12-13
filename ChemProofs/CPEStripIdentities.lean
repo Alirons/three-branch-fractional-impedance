@@ -17,7 +17,7 @@ set_option maxHeartbeats 1600000
 /-- Conversion from the certified rationalized expressions to the printed
     square-root formulas. No cancellation of c-x is used. -/
 theorem strip_formulas {c x : ℝ} {z : Quantity → ℝ} (f : Equations c x z)
-    (pos : ∀ q ∈ stripPositive, 0<z q) :
+    (pos : ∀ key ∈ stripPositive, 0<z key) :
     z .p=z .n-z .gap ∧ z .m=w x/z .mass ∧ z .t=w c/z .mass ∧
     z .g=(z .ell-Real.sqrt (z .disc))/2 ∧ z .residual=v (z .y)-z .coeff := by
   have vc : 0<v c := div_pos (mul_pos (f.cv ▸ pos .c (by decide))
@@ -42,9 +42,9 @@ theorem strip_formulas {c x : ℝ} {z : Quantity → ℝ} (f : Equations c x z)
     ring
   · have rt := Real.sq_sqrt (pos .disc (by decide)).le
     have ds : (z .ell*z .ell-z .disc)*(z .total*x)=24*z .prod*z .prod := by
+      apply (eq_div_iff hs.ne').mp
       rw [f.discE]
-      field_simp [hs.ne']
-      <;> ring
+      ring
     rw [f.gE]
     symm
     apply (eq_div_iff (mul_ne_zero hs.ne' (pos .ellR (by decide)).ne')).mpr

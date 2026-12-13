@@ -7,7 +7,7 @@ public import ChemProofs.CPEOcticGlobalChecks
 @[expose] public section
 namespace ChemProofs.CPERecovery.Cert
 
-private def treeSize : ℕ → ℕ → ℕ × ℕ
+def treeSize : ℕ → ℕ → ℕ × ℕ
   | 0,code => (0,code)
   | n+1,code =>
     if code=0 then (0,0)

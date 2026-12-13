@@ -1,3 +1,4 @@
+import ChemProofs.CPEAppendixCalculus
 import ChemProofs.CPEStripIdentities
 import ChemProofs.CPECoverSizes
 import ChemProofs.CPESecantIdentities
@@ -380,3 +381,9 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Cert.strip_zero
 #print axioms ChemProofs.CPERecovery.Cert.strip_vertical
 #print axioms ChemProofs.CPERecovery.Cert.section_quotient
+
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.Z_secants
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.eliminate_pole
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.divide_order
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.order_derivative
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.descending_order
