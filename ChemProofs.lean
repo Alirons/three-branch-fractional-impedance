@@ -1,3 +1,4 @@
+import ChemProofs.CPEMeasured
 import ChemProofs.CPEComponents
 import ChemProofs.CPECoprimeIdentification
 import ChemProofs.CPEGlobalCount
@@ -23,3 +24,10 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.conductances_unique
 #print axioms ChemProofs.CPERecovery.Model.Network.equivalent_iff
 #print axioms ChemProofs.CPERecovery.Model.Network.realize
+#print axioms ChemProofs.CPERecovery.Model.Network.transfer
+#print axioms ChemProofs.CPERecovery.Model.Network.strip
+#print axioms ChemProofs.CPERecovery.Model.Network.restore
+#print axioms ChemProofs.CPERecovery.Model.Network.degree_nine
+#print axioms ChemProofs.CPERecovery.Model.Network.pure_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.at_most_two
+#print axioms ChemProofs.CPERecovery.Model.Network.attained_shared
