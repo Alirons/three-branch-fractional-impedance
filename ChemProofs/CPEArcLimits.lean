@@ -41,7 +41,7 @@ theorem right_slope (h : Endpoints b l r xr) :
   constructor
   · positivity
   · field_simp
-    <;> ring
+    ring
 
 private theorem interior_ends (h : Endpoints b l r xr) :
     l ∈ interior parameterInterval ∧ r ∈ interior parameterInterval := by
