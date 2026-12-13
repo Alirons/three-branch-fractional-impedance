@@ -1,3 +1,4 @@
+import ChemProofs.CPEContinuous
 import ChemProofs.CPELogSpectrum
 import ChemProofs.CPESeven
 import ChemProofs.CPEEndToEnd
@@ -93,3 +94,7 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.same_poles_different_counts
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.entire
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.independent
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.decomposition
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.background_unique
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.spectrum_iff
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.identify
