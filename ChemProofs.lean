@@ -1,3 +1,4 @@
+import ChemProofs.CPEDensity
 import ChemProofs.CPEComplexRecovery
 import ChemProofs.CPEExchangeDetails
 import ChemProofs.CPEBranchLaws
@@ -351,3 +352,8 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.PoleLimits.one_incident
 #print axioms ChemProofs.CPERecovery.PoleLimits.nonreal_ratio
 #print axioms ChemProofs.CPERecovery.PoleLimits.pure_pair
+
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.density_independent
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.density_identifies
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.density_weight
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.coincident_iff
