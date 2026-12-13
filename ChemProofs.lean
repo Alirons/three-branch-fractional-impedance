@@ -1,3 +1,4 @@
+import ChemProofs.CPEPhysicalArcs
 import ChemProofs.CPEMeasuredPoles
 import ChemProofs.CPETraceRecovery
 import ChemProofs.CPESignal
@@ -47,3 +48,10 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.sort
 #print axioms ChemProofs.CPERecovery.Model.Network.visible_three
 #print axioms ChemProofs.CPERecovery.Model.Network.exchange_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.necessary
+#print axioms ChemProofs.CPERecovery.Model.Network.sufficient
+#print axioms ChemProofs.CPERecovery.Model.Network.admits_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.fixed_exponents
+#print axioms ChemProofs.CPERecovery.Model.Network.unique_shifts
+#print axioms ChemProofs.CPERecovery.Model.Network.physical_arcs
+#print axioms ChemProofs.CPERecovery.Model.Network.half_order_attained

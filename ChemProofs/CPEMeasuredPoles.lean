@@ -37,7 +37,6 @@ theorem visible_three {N Q : ℝ[X]} (o : FitsTrace 8 N Q (I.output s pulse))
   obtain ⟨l,h⟩ := octic_to_quintic (I.physical s P) ((I.record_iff s).mp o)
   refine ⟨P.p,P.q,P.r,P.hp,P.hq,P.hr,P.pq,P.pr,P.qr,?_⟩
   rw [h.denominator]
-  change _ ∧ _ ∧ ((I.D s).P * l.quintic).eval P.r = 0
   simp [Layout.quintic,Global.lin,physical,Branch.eval_P,P.zd]
 
 /-- A reduced fraction divides the product presentation. Three different
@@ -101,7 +100,7 @@ theorem exchange_iff {N Q : ℝ[X]} (o : FitsTrace 8 N Q (I.output s pulse))
     I.d = J.d ∧ I.pureCPE = J.pureCPE ∧
     (Generated (I.A s) (I.B s) (J.A s) (J.B s) P.p P.q ∨
      Generated (J.A s) (J.B s) (I.A s) (I.B s) P.p P.q) := by
-  have a := ambiguity_iff (I.physical s P) (J.physical s K) hp hk ((I.record_iff s).mp o)
+  have a := ambiguity_iff (e := J.d) (I.physical s P) (J.physical s K) hp hk ((I.record_iff s).mp o)
   constructor
   · rintro ⟨e,n⟩
     obtain ⟨d,p,g⟩ := a.mp ⟨(I.same_iff s J).mp ((I.impulse_iff s J).mp e),
