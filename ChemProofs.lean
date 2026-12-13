@@ -1,3 +1,4 @@
+import ChemProofs.CPESharedSeven
 import ChemProofs.CPECancellationRecovery
 import ChemProofs.CPECanonical
 import ChemProofs.CPECommonJet
@@ -196,3 +197,10 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.realize_conductances
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.right_degeneracy
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.to_record
+
+#print axioms ChemProofs.CPERecovery.SharedSeven.monic
+#print axioms ChemProofs.CPERecovery.SharedSeven.degree
+#print axioms ChemProofs.CPERecovery.SharedSeven.reduced
+#print axioms ChemProofs.CPERecovery.SharedSeven.crossed
+#print axioms ChemProofs.CPERecovery.SharedSeven.split
+#print axioms ChemProofs.CPERecovery.SharedSeven.distinct
