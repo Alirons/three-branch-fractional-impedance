@@ -68,7 +68,11 @@ theorem octic_either_zero {d : ℝ} {A B D : Branch} {N Q : ℝ[X]}
       have mon : (quad K).Monic := by unfold quad; monicity!
       have fac : D.P=lin I.poles.r*quad K := TwoRate.factor_poly D I.poles.zd
       rw [fac,map_mul]
-      field_simp [lin_nz I.poles.r,emb_nz mon.ne_zero]
+      apply (eq_div_iff (lin_nz I.poles.r)).mpr
+      calc
+        _ = (emb (C D.b)/(emb (lin I.poles.r)*emb (quad K)))*
+            (emb (lin I.poles.r)*emb (quad K)) := by ring
+        _ = _ := div_mul_cancel₀ _ (mul_ne_zero (lin_nz I.poles.r) (emb_nz mon.ne_zero))
     · simp [ev,lin]
   refine ⟨im,?_⟩
   rw [Global.response,mul_add,mul_add]

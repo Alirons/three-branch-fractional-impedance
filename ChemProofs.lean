@@ -1,3 +1,4 @@
+import ChemProofs.CPEHalfNorm
 import ChemProofs.CPEQuantifiedPoles
 import ChemProofs.CPEPhysicalCancellation
 import ChemProofs.CPEPrescribedCircuit
@@ -493,3 +494,6 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Model.Network.three_of_labels
 #print axioms ChemProofs.CPERecovery.PoleLimits.octic_either_zero
 #print axioms ChemProofs.CPERecovery.PoleLimits.incidence_root_bound
+#print axioms ChemProofs.CPERecovery.HalfNorm.test_value
+#print axioms ChemProofs.CPERecovery.HalfNorm.nonzero
+#print axioms ChemProofs.CPERecovery.HalfNorm.algebraic
