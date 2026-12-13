@@ -1,3 +1,4 @@
+import ChemProofs.CPERepeatedPole
 import ChemProofs.CPEPhysicalArcs
 import ChemProofs.CPEMeasuredPoles
 import ChemProofs.CPETraceRecovery
@@ -55,3 +56,6 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.unique_shifts
 #print axioms ChemProofs.CPERecovery.Model.Network.physical_arcs
 #print axioms ChemProofs.CPERecovery.Model.Network.half_order_attained
+#print axioms ChemProofs.CPERecovery.Model.Network.product_eq
+#print axioms ChemProofs.CPERecovery.Model.Network.generated_simple
+#print axioms ChemProofs.CPERecovery.Model.Network.repeated_unique
