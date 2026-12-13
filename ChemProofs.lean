@@ -1,3 +1,4 @@
+import ChemProofs.CPEComponents
 import ChemProofs.CPECoprimeIdentification
 import ChemProofs.CPEGlobalCount
 import ChemProofs.CPEOcticAnalysis
@@ -20,3 +21,5 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Octic.full_exchange_iff
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.candidate_unique
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.conductances_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.equivalent_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.realize
