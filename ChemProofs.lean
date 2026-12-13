@@ -1,3 +1,4 @@
+import ChemProofs.CPEStripIdentities
 import ChemProofs.CPECoverSizes
 import ChemProofs.CPESecantIdentities
 import ChemProofs.CPEArcLimits
@@ -373,3 +374,9 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Branch.fixed_denominators
 
 #print axioms ChemProofs.CPERecovery.Cert.cover_sizes
+
+#print axioms ChemProofs.CPERecovery.Cert.strip_formulas
+#print axioms ChemProofs.CPERecovery.Cert.strip_coordinates
+#print axioms ChemProofs.CPERecovery.Cert.strip_zero
+#print axioms ChemProofs.CPERecovery.Cert.strip_vertical
+#print axioms ChemProofs.CPERecovery.Cert.section_quotient
