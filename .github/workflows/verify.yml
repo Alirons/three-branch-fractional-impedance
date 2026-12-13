@@ -2,6 +2,7 @@ name: Verify circuit results
 on:
   push:
     paths:
+      - 'VERIFICATION.md'
       - 'ChemProofs*'
       - 'ChemProofs/**'
       - 'lake*'

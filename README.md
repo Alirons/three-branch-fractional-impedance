@@ -13,6 +13,12 @@ This repository accompanies the study of a series resistance, two parallel resis
 
 When the reduced denominator has degree nine, the complete impedance uniquely determines every component value up to interchange of the resistive branches. At degree eight with three distinct positive poles, only one exchange of negative roots can give a second realization. For a single circuit, the exponent pairs admitting that exchange form two open arcs. Fixing the exponent at the higher resistive pole already gives at most one triple consisting of the other exponent and the two normalized conductances. At every reduced degree, pairwise distinct branch denominators give a sharp upper bound of two realizations, including an example where a positive pole is shared.
 
+## Lean verification from the physical model
+
+The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. This branch extends the proofs from the physical $(R,Q,a)$ parameters and zero-state GL recursion through the measured rational impedance to Results 1–3. The [verification guide](VERIFICATION.md) maps the hypotheses and conclusions to Lean declarations.
+
+Start with [the observable trace predicate](ChemProofs/CPETraceRecovery.lean) and [uniqueness of the reduced record](ChemProofs/CPECanonical.lean). The [physical classification](ChemProofs/CPEEndToEnd.lean) tests octic ambiguity and counts all possible fits. The [paired arc](ChemProofs/CPEPairedArc.lean) and [single-circuit arcs](ChemProofs/CPEPhysicalArcs.lean) use the same real interval certificates. The [continuous-frequency comparison](ChemProofs/CPEContinuous.lean) has a separate proof for the principal-power model.
+
 ## Build the manuscript
 
 The editable manuscript is `manuscript/manuscript.tex`. On a machine with TeX Live, LuaLaTeX, latexmk, and Poppler installed, run the following from the repository root.
@@ -51,4 +57,6 @@ With [elan](https://github.com/leanprover/elan) installed, run the following com
 ```sh
 lake exe cache get
 lake build
+lake env lean ChemProofs.lean > .lake/build/axioms.log
+python3 tools/audit_axioms.py .lake/build/axioms.log
 ```

@@ -37,6 +37,13 @@ def declarations():
         sys.exit(f"Modules missing from the build: {sorted(unseen)}")
     if missing := internal - set(expected):
         sys.exit(f"Module reports missing from the entry point: {sorted(missing)}")
+    guide = (ROOT / "VERIFICATION.md").read_text(encoding="utf-8")
+    links = set(re.findall(r"\]\((ChemProofs/[\w/]+\.lean)\)", guide))
+    if not links:
+        sys.exit("No Lean source links found in the verification guide.")
+    if broken := links - {p.relative_to(ROOT).as_posix() for p in files.values()}:
+        sys.exit(f"Broken proof links in VERIFICATION.md: {sorted(broken)}")
+    print(f"Verified {len(links)} distinct Lean module links in the guide.")
     print(f"Verified reachability of {len(seen)} project modules.")
     return set(expected)
 
