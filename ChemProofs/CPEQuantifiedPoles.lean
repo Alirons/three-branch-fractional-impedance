@@ -14,7 +14,7 @@ noncomputable section
 
 /-- The root count in §5 is for the entire open interval, before testing
 whether a root produces a physical branch. -/
-theorem incidence_root_bound {k l x y z : ℝ} (hk : 0 < k) (hl : 0 < l)
+theorem incidence_root_bound {k l x y z : ℝ} (hk : 0 < k)
     (hx : x ∈ Set.Ioo (0:ℝ) 1) (hy : y ∈ Set.Ioo (0:ℝ) 1) (hz : z ∈ Set.Ioo (0:ℝ) 1)
     (a : k*x^3+(3*l-3*k)*x^2+(2*k-3*l)*x-6*l^2=0)
     (b : k*y^3+(3*l-3*k)*y^2+(2*k-3*l)*y-6*l^2=0)
@@ -26,7 +26,7 @@ theorem incidence_root_bound {k l x y z : ℝ} (hk : 0 < k) (hl : 0 < l)
   have eq := Branch.cubic_factor xy xz yz a b c 1
   have pos := mul_pos (mul_pos (mul_pos hk (sub_pos.mpr hx.2)) (sub_pos.mpr hy.2))
     (sub_pos.mpr hz.2)
-  nlinarith only [eq,pos,sq_pos_of_pos hl]
+  nlinarith only [eq,pos,sq_nonneg l]
 
 private theorem nonreal_zero {K : ℝ × ℝ} (hk : TwoRate.nonreal K) {z : ℂ}
     (zero : ev z (quad K)=0) : z.im ≠ 0 := by

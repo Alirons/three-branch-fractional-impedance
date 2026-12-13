@@ -1,3 +1,4 @@
+import ChemProofs.CPERecordFactors
 import ChemProofs.CPEHalfAlgebraicity
 import ChemProofs.CPEHalfNorm
 import ChemProofs.CPEQuantifiedPoles
@@ -502,3 +503,8 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Octic.half_eliminates
 #print axioms ChemProofs.CPERecovery.Octic.Calibrated.algebraic_root
 #print axioms ChemProofs.CPERecovery.Calibration.algebraic_table
+#print axioms ChemProofs.CommonOrderCPE.no_common_variable
+#print axioms ChemProofs.CPERecovery.reduced_divides_common
+#print axioms ChemProofs.CPERecovery.smaller_common
+#print axioms ChemProofs.CPERecovery.Octic.Observation.octic_least_common
+#print axioms ChemProofs.CPERecovery.Octic.Observation.unique_quadratic
