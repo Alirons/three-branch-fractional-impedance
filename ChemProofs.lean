@@ -1,3 +1,4 @@
+import ChemProofs.CPEFiniteMemory
 import ChemProofs.CPEAuxiliaryClaims
 import ChemProofs.CPERecordFactors
 import ChemProofs.CPEHalfAlgebraicity
@@ -517,3 +518,7 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Branch.pair_endpoints
 #print axioms ChemProofs.CPERecovery.Branch.pair_root_bound
 #print axioms ChemProofs.CPERecovery.Global.extremal_term
+#print axioms ChemProofs.CommonOrderCPE.base_action
+#print axioms ChemProofs.CommonOrderCPE.memory_equation
+#print axioms ChemProofs.CommonOrderCPE.summed_record
+#print axioms ChemProofs.CPERecovery.Model.Network.cancellation_either
