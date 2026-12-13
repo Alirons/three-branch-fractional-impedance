@@ -32,31 +32,28 @@ jobs:
           build: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - name: Identify the mathlib imports
+        id: imports
+        run: |
+          grep -hE '^(public )?import Mathlib(\.|$)' ChemProofs/*.lean | awk '{print $NF}' | LC_ALL=C sort -u > "$RUNNER_TEMP/mathlib-imports"
+          echo "key=$(sha256sum < "$RUNNER_TEMP/mathlib-imports" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@v5
         id: mathlib
         with:
           path: .lake/packages
-          key: mathlib-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ hashFiles('ChemProofs/*.lean') }}
+          key: mathlib-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}-${{ steps.imports.outputs.key }}
           restore-keys: mathlib-${{ runner.os }}-${{ hashFiles('lake-manifest.json', 'lean-toolchain') }}
       - name: Fetch the imported mathlib modules
         if: steps.mathlib.outputs.cache-hit != 'true'
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-          import subprocess
-          modules = set()
-          for path in Path('ChemProofs').glob('*.lean'):
-              modules.update(re.findall(r'(?m)^(?:public )?import (Mathlib[.\w]*)', path.read_text(encoding='utf-8')))
-          subprocess.run(['lake', 'exe', 'cache', 'get', *sorted(modules)], check=True)
-          PY
+          xargs lake exe cache get < "$RUNNER_TEMP/mathlib-imports"
       - uses: actions/cache@v5
         with:
           path: .lake/build
           key: circuit-proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'ChemProofs.lean', 'ChemProofs/*.lean') }}
           restore-keys: circuit-proofs-${{ runner.os }}-
       - name: Check the transfer, weight and cancellation proofs
-        run: lake build ChemProofs.CPEEndToEnd
+        run: lake build ChemProofs.CPEEndToEnd ChemProofs.CPELogSpectrum
       - name: Check the shared-pole bound and the interval certificates
         run: |
           lake build ChemProofs.CPEOcticPhysicalArc
