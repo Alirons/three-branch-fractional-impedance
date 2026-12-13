@@ -1,3 +1,4 @@
+import ChemProofs.CPERootIsolation
 import ChemProofs.CPENyquistBounds
 import ChemProofs.CPEFigureFour
 import ChemProofs.CPENyquistLaw
@@ -241,3 +242,6 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Nyquist.all_frequencies
 #print axioms ChemProofs.CPERecovery.Nyquist.figure4
 #print axioms ChemProofs.CPERecovery.Nyquist.table_trace
+
+#print axioms ChemProofs.CPERecovery.Isolation.correct
+#print axioms ChemProofs.CPERecovery.Isolation.isolate
