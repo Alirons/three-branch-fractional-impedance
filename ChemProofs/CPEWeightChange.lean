@@ -7,6 +7,61 @@ import Mathlib.Tactic.LinearCombination
 /-! The Section 6 weight change keeps the same monic reduced denominator
     and destroys all ambiguity. The proof works for every outer layout. -/
 @[expose] public section
+set_option maxHeartbeats 800000
+namespace ChemProofs.CPERecovery.Octic
+open Collision (mkBranch mk_val)
+noncomputable section
+
+/-- Retain the exact half-order, the isolating interval for the second
+    exponent and the unit weight scale when packaging the Table 2 witness. -/
+theorem table_pair : ∃ e : CircuitPair, e.A.a=1/2 ∧ e.U.a ∈ Set.Icc left right ∧
+    e.A.b=(e.p+e.t)*(e.n-e.t) ∧ e.V.b=(e.q+e.n)*(e.m-e.t) ∧
+    e.U.b=(e.p+e.m)*(e.n-e.t) ∧ e.B.b=(e.q+e.t)*(e.m-e.t) := by
+  obtain ⟨x,hx,hz⟩ := root_exists
+  have C := controls hx
+  obtain ⟨a,u,v,b⟩ := Collision.Pencil.forward C.deltaNeg.ne C.kPos
+    (show 0<x by linarith [C.xBand.1]) C.sPos C.discPos.le C.vPos hz
+  obtain ⟨r,rr,zr⟩ := Collision.pure_pos_root
+  obtain ⟨p1,p2⟩ := C.pBand
+  obtain ⟨q1,q2⟩ := C.qBand
+  obtain ⟨t1,t2⟩ := C.tBand
+  obtain ⟨n1,n2⟩ := C.nBand
+  obtain ⟨m1,m2⟩ := C.mBand
+  have c0 : 0<firstOrder := by norm_num [firstOrder]
+  have c1 : firstOrder<1 := by norm_num [firstOrder]
+  have x0 : 0<x := by linarith [C.xBand.1]
+  have x1 : x<1 := by linarith [C.xBand.2]
+  have g0 : 0<g x := by linarith [C.gBand.1]
+  have g1 : g x<1 := by linarith [C.gBand.2]
+  have y0 : 0<y x := by linarith [C.yBand.1]
+  have y1 : y x<1 := by linarith [C.yBand.2]
+  let A := mkBranch firstOrder (p x) (n x) (t x) ((p x+t x)*(n x-t x)) c0 c1
+  let V := mkBranch (g x) (q x) (n x) (m x) ((q x+n x)*(m x-t x)) g0 g1
+  let U := mkBranch x (p x) (n x) (m x) ((p x+m x)*(n x-t x)) x0 x1
+  let B := mkBranch (y x) (q x) (m x) (t x) ((q x+t x)*(m x-t x)) y0 y1
+  have fa : Observation.Factors A (p x) (n x) (t x) := mk_val c0 c1 a
+  have fv : Observation.Factors V (q x) (n x) (m x) := mk_val g0 g1 v
+  have fu : Observation.Factors U (p x) (n x) (m x) := mk_val x0 x1 u
+  have fb : Observation.Factors B (q x) (m x) (t x) := mk_val y0 y1 b
+  have cond : 0<A.h ∧ 0<V.h ∧ 0<U.h ∧ 0<B.h := by
+    dsimp [A,V,U,B,mkBranch]
+    exact ⟨by linarith,by linarith,by linarith,by linarith⟩
+  have weights : 0<A.b ∧ 0<V.b ∧ 0<U.b ∧ 0<B.b := by
+    dsimp [A,V,U,B,mkBranch]
+    refine ⟨mul_pos ?_ ?_,mul_pos ?_ ?_,mul_pos ?_ ?_,mul_pos ?_ ?_⟩ <;> linarith
+  have hq : 0<q x := by linarith
+  have qp : q x<p x := by linarith
+  have ht : 0<t x := by linarith
+  have tm : t x<m x := by linarith
+  have mn : m x<n x := by linarith
+  exact ⟨⟨A,V,U,B,p x,q x,r,n x,m x,t x,⟨hq,qp,by linarith [rr.1]⟩,
+    ⟨ht,tm,mn⟩,zr,cond,weights,fa,fv,fu,fb,
+    Observation.different_of_factors hq qp ht tm mn cond.1 rfl fa fu fb,
+    fun d => exchange fa fv fu fb rfl rfl rfl rfl d⟩,rfl,hx,rfl,rfl,rfl,rfl⟩
+
+end
+end ChemProofs.CPERecovery.Octic
+
 namespace ChemProofs.CPERecovery.Model.Network
 open Signal Octic.Observation Polynomial
 open scoped Polynomial
@@ -75,6 +130,7 @@ theorem wrong_ratio_unique {p q r n m t : ℝ}
 theorem doubled {d : ℝ} (hd : 0<d) (e : Octic.CircuitPair) :
     ∃ (K L M : Network) (N N' Q : ℝ[X]),
       K.d=d ∧ M.d=d ∧ K.A s=e.A ∧ K.B s=e.V ∧ K.D s=nominalD ∧
+      L.A s=e.U ∧ L.B s=e.B ∧
       M.A s={e.A with b := 2*e.A.b} ∧ M.B s=e.V ∧ M.D s=nominalD ∧
       FitsTrace 8 N Q (K.output s pulse) ∧ FitsTrace 8 N' Q (M.output s pulse) ∧
       K.output s pulse = L.output s pulse ∧ ¬ K.Equivalent L ∧
@@ -112,7 +168,7 @@ theorem doubled {d : ℝ} (hd : 0<d) (e : Octic.CircuitPair) :
     (by rw [ma]; exact e.splitA) (by rw [mv]; exact e.splitV) bad
   obtain ⟨N,Q,o⟩ := Octic.reduced_degree e d
   have recordK : Record d e.A e.V nominalD N Q := ⟨o.1,o.2.1,o.2.2.1,o.2.2.2⟩
-  refine ⟨K,L,M,N,N',Q,k,m,ka,kv,kd,ma,mv,md,?_,?_,same,ne,uniq⟩
+  refine ⟨K,L,M,N,N',Q,k,m,ka,kv,kd,lu,lb,ma,mv,md,?_,?_,same,ne,uniq⟩
   · rw [record_iff,k,ka,kv,kd]; exact recordK
   · rw [product_eq recordK e.splitA e.splitV,← md]
     exact obs'

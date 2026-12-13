@@ -1,18 +1,59 @@
-"""Check #print axioms for the declarations selected in ChemProofs.lean."""
+"""Check project coverage and the Lean kernel's axiom reports for this checkout."""
 import re
 import sys
 from pathlib import Path
 
-source = Path("ChemProofs.lean").read_text(encoding="utf8")
-expected = set(re.findall(r"(?m)^#print axioms (\S+)", source))
-allowed = {"propext", "Classical.choice", "Quot.sound"}
-log = Path(sys.argv[1]).read_text(encoding="utf8")
-checked = set(re.findall(r"'([^']+)' does not depend on any axioms", log))
-for name, names in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
-    extra = {a.strip() for a in names.split(",")} - allowed
-    if extra:
-        sys.exit(f"Unexpected dependencies for {name}: {sorted(extra)}")
-    checked.add(name)
-if not expected or expected - checked:
-    sys.exit(f"Missing axiom reports: {sorted(expected - checked)}")
-print(f"Verified the axiom dependencies of {len(expected)} declarations.")
+ROOT = Path(__file__).resolve().parents[1]
+ENTRY = ROOT / "ChemProofs.lean"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+REPORT = re.compile(r"^#print axioms (\S+)", re.MULTILINE)
+IMPORT = re.compile(r"^(?:public )?import (ChemProofs\.[\w.]+)", re.MULTILINE)
+
+
+def declarations():
+    """Ensure no proof module or existing module-level report is left out."""
+    files = {
+        ".".join(path.relative_to(ROOT).with_suffix("").parts): path
+        for path in (ROOT / "ChemProofs").rglob("*.lean")
+    }
+    source = ENTRY.read_text(encoding="utf-8")
+    expected = REPORT.findall(source)
+    if not expected or len(set(expected)) != len(expected):
+        sys.exit("The entry point must select a nonempty list of distinct declarations.")
+    pending = set(IMPORT.findall(source))
+    seen = set()
+    internal = set()
+    while pending:
+        module = pending.pop()
+        if module in seen:
+            continue
+        seen.add(module)
+        if module not in files:
+            sys.exit(f"Unknown local module: {module}")
+        source = files[module].read_text(encoding="utf-8")
+        pending.update(IMPORT.findall(source))
+        internal.update(REPORT.findall(source))
+    if unseen := files.keys() - seen:
+        sys.exit(f"Modules missing from the build: {sorted(unseen)}")
+    if missing := internal - set(expected):
+        sys.exit(f"Module reports missing from the entry point: {sorted(missing)}")
+    print(f"Verified reachability of {len(seen)} project modules.")
+    return set(expected)
+
+
+def audit(log, expected):
+    checked = set(re.findall(r"'([^']+)' does not depend on any axioms", log))
+    for name, names in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log):
+        extra = {a.strip() for a in names.split(",")} - ALLOWED
+        if extra:
+            sys.exit(f"Unexpected dependencies for {name}: {sorted(extra)}")
+        checked.add(name)
+    if missing := expected - checked:
+        sys.exit(f"Missing axiom reports: {sorted(missing)}")
+    print(f"Verified the axiom dependencies of {len(expected)} declarations.")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python3 tools/audit_axioms.py AXIOM_LOG")
+    audit(Path(sys.argv[1]).read_text(encoding="utf-8"), declarations())

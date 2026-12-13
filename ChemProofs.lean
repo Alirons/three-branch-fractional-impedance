@@ -1,25 +1,17 @@
-import ChemProofs.CPEPairedArc
-import ChemProofs.CPECanonical
-import ChemProofs.CPELogistic
-import ChemProofs.CPEContinuous
-import ChemProofs.CPELogSpectrum
-import ChemProofs.CPESeven
-import ChemProofs.CPEEndToEnd
 import ChemProofs.CPECancellationRecovery
-import ChemProofs.CPEWeightChange
-import ChemProofs.CPEHiddenRoot
-import ChemProofs.CPECommonWeights
-import ChemProofs.CPEPhysicalExamples
+import ChemProofs.CPECanonical
 import ChemProofs.CPECommonJet
-import ChemProofs.CPERepeatedPole
-import ChemProofs.CPEPhysicalArcs
-import ChemProofs.CPEMeasuredPoles
-import ChemProofs.CPETraceRecovery
-import ChemProofs.CPESignal
-import ChemProofs.CPEMeasured
+import ChemProofs.CPECommonWeights
 import ChemProofs.CPEComponents
+import ChemProofs.CPEContinuous
 import ChemProofs.CPECoprimeIdentification
+import ChemProofs.CPEEndToEnd
 import ChemProofs.CPEGlobalCount
+import ChemProofs.CPEHiddenRoot
+import ChemProofs.CPELogSpectrum
+import ChemProofs.CPELogistic
+import ChemProofs.CPEMeasured
+import ChemProofs.CPEMeasuredPoles
 import ChemProofs.CPEOcticAnalysis
 import ChemProofs.CPEOcticCount
 import ChemProofs.CPEOcticCriterion
@@ -29,82 +21,178 @@ import ChemProofs.CPEOcticNarrowFamily
 import ChemProofs.CPEOcticOnlyPair
 import ChemProofs.CPEOcticReduction
 import ChemProofs.CPEOwnExponents
+import ChemProofs.CPEPairedArc
+import ChemProofs.CPEPhysicalArcs
+import ChemProofs.CPEPhysicalExamples
+import ChemProofs.CPERepeatedPole
+import ChemProofs.CPESeven
 import ChemProofs.CPESharedPositiveSharp
+import ChemProofs.CPESignal
+import ChemProofs.CPETraceRecovery
+import ChemProofs.CPEWeightChange
 
-/-! Entry point for the results proved in the accompanying article. -/
+/-! Kernel dependency reports for the physical statements and their supporting results.
+    Run tools/audit_axioms.py on the output of lake env lean ChemProofs.lean. -/
 
--- Include the main classification and fixed-exponent criteria in the build's axiom report.
-#print axioms ChemProofs.CPERecovery.CoprimeCubics.identifiable_of_observed_degree
-#print axioms ChemProofs.CPERecovery.Octic.ambiguity_of_degree_eight
-#print axioms ChemProofs.CPERecovery.Octic.only_pair
-#print axioms ChemProofs.CPERecovery.Octic.full_exchange_iff
-#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.candidate_unique
-#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.conductances_unique
-#print axioms ChemProofs.CPERecovery.Model.Network.equivalent_iff
-#print axioms ChemProofs.CPERecovery.Model.Network.realize
-#print axioms ChemProofs.CPERecovery.Model.Network.transfer
-#print axioms ChemProofs.CPERecovery.Model.Network.strip
-#print axioms ChemProofs.CPERecovery.Model.Network.restore
-#print axioms ChemProofs.CPERecovery.Model.Network.degree_nine
-#print axioms ChemProofs.CPERecovery.Model.Network.pure_unique
-#print axioms ChemProofs.CPERecovery.Model.Network.at_most_two
-#print axioms ChemProofs.CPERecovery.Model.Network.attained_shared
+-- Physical coordinates and the zero-state register
+#print axioms ChemProofs.CPERecovery.Model.CPE.recover_Q
+#print axioms ChemProofs.CPERecovery.Model.Leg.recover_R
 #print axioms ChemProofs.CPERecovery.Model.Signal.branch_law
-#print axioms ChemProofs.CPERecovery.Model.Signal.faithful
 #print axioms ChemProofs.CPERecovery.Model.Signal.cancel_den
-#print axioms ChemProofs.CPERecovery.Model.Network.terminal
-#print axioms ChemProofs.CPERecovery.Model.Network.impulse_iff
+#print axioms ChemProofs.CPERecovery.Model.Signal.faithful
+#print axioms ChemProofs.CPERecovery.Model.Signal.update
+#print axioms ChemProofs.CPERecovery.Model.realize_leg
+#print axioms ChemProofs.CPERecovery.Model.realize_pure
+
+-- Physical observation, reduction and uniqueness of the monic pair
 #print axioms ChemProofs.CPERecovery.Model.Network.all_inputs_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.canonical
+#print axioms ChemProofs.CPERecovery.Model.Network.equivalent_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.impulse_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.output_causal
+#print axioms ChemProofs.CPERecovery.Model.Network.realize
+#print axioms ChemProofs.CPERecovery.Model.Network.record_equivalence
+#print axioms ChemProofs.CPERecovery.Model.Network.response_of_transfer
+#print axioms ChemProofs.CPERecovery.Model.Network.restore
+#print axioms ChemProofs.CPERecovery.Model.Network.strip
+#print axioms ChemProofs.CPERecovery.Model.Network.terminal
 #print axioms ChemProofs.CPERecovery.Model.Network.trace_iff
-#print axioms ChemProofs.CPERecovery.Model.Network.recover_nine
-#print axioms ChemProofs.CPERecovery.Model.Network.count_traces
+#print axioms ChemProofs.CPERecovery.Model.Network.transfer
+#print axioms ChemProofs.CPERecovery.Model.Network.unique_pair
+
+-- Section 2, common order at all memory indices T >= 2
+#print axioms ChemProofs.CPERecovery.Model.Network.uniform_identifiable
+#print axioms ChemProofs.CPERecovery.Model.Network.uniform_record
+#print axioms ChemProofs.CommonOrderCPE.feedthrough
+#print axioms ChemProofs.CommonOrderCPE.identifiable
+#print axioms ChemProofs.CommonOrderCPE.ratio
+#print axioms ChemProofs.CommonOrderCPE.record_jet
+#print axioms ChemProofs.CommonOrderCPE.recover_order
+
+-- Result 1, measured degree, pole allocation and exact physical competitors
 #print axioms ChemProofs.CPERecovery.Model.Network.cover_three
+#print axioms ChemProofs.CPERecovery.Model.Network.degree_nine
+#print axioms ChemProofs.CPERecovery.Model.Network.distinct_of_three
+#print axioms ChemProofs.CPERecovery.Model.Network.exchange_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.generated_simple
+#print axioms ChemProofs.CPERecovery.Model.Network.octic_attained
+#print axioms ChemProofs.CPERecovery.Model.Network.octic_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.product_eq
+#print axioms ChemProofs.CPERecovery.Model.Network.record_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.recover_nine
+#print axioms ChemProofs.CPERecovery.Model.Network.repeated_unique
 #print axioms ChemProofs.CPERecovery.Model.Network.sort
 #print axioms ChemProofs.CPERecovery.Model.Network.visible_three
-#print axioms ChemProofs.CPERecovery.Model.Network.exchange_iff
-#print axioms ChemProofs.CPERecovery.Model.Network.necessary
-#print axioms ChemProofs.CPERecovery.Model.Network.sufficient
+
+-- Result 2, conductances and the two coordinate systems for the arcs
 #print axioms ChemProofs.CPERecovery.Model.Network.admits_iff
 #print axioms ChemProofs.CPERecovery.Model.Network.fixed_exponents
-#print axioms ChemProofs.CPERecovery.Model.Network.unique_shifts
-#print axioms ChemProofs.CPERecovery.Model.Network.physical_arcs
 #print axioms ChemProofs.CPERecovery.Model.Network.half_order_attained
-#print axioms ChemProofs.CPERecovery.Model.Network.product_eq
-#print axioms ChemProofs.CPERecovery.Model.Network.generated_simple
-#print axioms ChemProofs.CPERecovery.Model.Network.repeated_unique
-#print axioms ChemProofs.CommonOrderCPE.record_jet
-#print axioms ChemProofs.CommonOrderCPE.ratio
-#print axioms ChemProofs.CommonOrderCPE.recover_order
-#print axioms ChemProofs.CommonOrderCPE.identifiable
-#print axioms ChemProofs.CPERecovery.Model.Network.uniform_identifiable
-#print axioms ChemProofs.CPERecovery.Model.Network.octic_attained
-#print axioms ChemProofs.CPERecovery.Model.Network.trace_sharp
+#print axioms ChemProofs.CPERecovery.Model.Network.necessary
+#print axioms ChemProofs.CPERecovery.Model.Network.paired_arc
+#print axioms ChemProofs.CPERecovery.Model.Network.paired_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.physical_arcs
+#print axioms ChemProofs.CPERecovery.Model.Network.sufficient
+#print axioms ChemProofs.CPERecovery.Model.Network.unique_shifts
+
+-- Result 3, sharpness and the boundary of the distinct-denominator hypothesis
+#print axioms ChemProofs.CPERecovery.Model.Network.at_most_two
+#print axioms ChemProofs.CPERecovery.Model.Network.attained_shared
 #print axioms ChemProofs.CPERecovery.Model.Network.continuum
-#print axioms ChemProofs.CPERecovery.Model.Network.cancelled_unique
-#print axioms ChemProofs.CPERecovery.Model.Network.wrong_ratio_unique
-#print axioms ChemProofs.CPERecovery.Model.Network.doubled
-#print axioms ChemProofs.CPERecovery.Hidden.forced_shared
-#print axioms ChemProofs.CPERecovery.Hidden.shared_exists
-#print axioms ChemProofs.CPERecovery.Model.Network.match_positive
-#print axioms ChemProofs.CPERecovery.Model.Network.cancellation_iff
-#print axioms ChemProofs.CPERecovery.Model.Network.Seven.residues
-#print axioms ChemProofs.CPERecovery.Model.Network.Seven.reduced
-#print axioms ChemProofs.CPERecovery.Model.Network.Seven.simple
-#print axioms ChemProofs.CPERecovery.Model.Network.seven_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.count_traces
 #print axioms ChemProofs.CPERecovery.Model.Network.exhaustive
 #print axioms ChemProofs.CPERecovery.Model.Network.exhaustive_three
-#print axioms ChemProofs.CPERecovery.Model.Network.octic_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.pure_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.trace_sharp
+
+-- Section 6, exact degree-seven and degree-eight comparisons and cancellation
+#print axioms ChemProofs.CPERecovery.Hidden.cancellation
+#print axioms ChemProofs.CPERecovery.Hidden.forced_shared
+#print axioms ChemProofs.CPERecovery.Hidden.shared_exists
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.reduced
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.residues
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.simple
+#print axioms ChemProofs.CPERecovery.Model.Network.cancellation_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.cancelled_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.doubled
+#print axioms ChemProofs.CPERecovery.Model.Network.match_positive
 #print axioms ChemProofs.CPERecovery.Model.Network.same_poles_different_counts
-#print axioms ChemProofs.CPERecovery.Model.Spectrum.entire
-#print axioms ChemProofs.CPERecovery.Model.Spectrum.independent
-#print axioms ChemProofs.CPERecovery.Model.Spectrum.decomposition
+#print axioms ChemProofs.CPERecovery.Model.Network.seven_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.wrong_ratio_unique
+
+-- Section 6, the continuous-frequency comparison
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.background_unique
-#print axioms ChemProofs.CPERecovery.Model.Spectrum.spectrum_iff
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.decomposition
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.entire
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.identify
-#print axioms ChemProofs.CPERecovery.Model.Network.unique_pair
-#print axioms ChemProofs.CPERecovery.Model.Network.canonical
-#print axioms ChemProofs.CPERecovery.Model.Network.record_equivalence
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.independent
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.key_iff
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.logistic_comparison
-#print axioms ChemProofs.CPERecovery.Model.Network.paired_iff
-#print axioms ChemProofs.CPERecovery.Model.Network.paired_arc
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.normalized_eq
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.regular
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.spectrum_iff
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.survival_deriv
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.t_eq
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.unique_top
+
+-- Supporting results, coefficient tests and algebraic classification
+#print axioms ChemProofs.CPERecovery.Branch.pair_at_most_two
+#print axioms ChemProofs.CPERecovery.Branch.positive_unique
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.no_same_impedance_of_two_cancellations
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.physical_pole_test_iff
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.point_of_poles
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.second_gt_eighteen
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.second_gt_value
+#print axioms ChemProofs.CPERecovery.Collision.ambiguity_on_cancellation_locus
+#print axioms ChemProofs.CPERecovery.Collision.excludes_crossed_factors
+#print axioms ChemProofs.CPERecovery.Collision.excludes_crossed_with_common_pair
+#print axioms ChemProofs.CPERecovery.CoprimeCubics.identifiable_of_observed_degree
+#print axioms ChemProofs.CPERecovery.CoprimeCubics.match_of_common_factor
+#print axioms ChemProofs.CPERecovery.CoprimeCubics.reduced_of_coprime
+#print axioms ChemProofs.CPERecovery.Global.RealPair.exclusive_first
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.real_pairs_repeat
+#print axioms ChemProofs.CPERecovery.Global.at_most_two_distinct_denominators
+#print axioms ChemProofs.CPERecovery.Global.baseline_and_pure_unique_distinct_denominators
+#print axioms ChemProofs.CPERecovery.Global.nonreal_match_of_distinct_denominators
+#print axioms ChemProofs.CPERecovery.Global.positive_pole_sum
+#print axioms ChemProofs.CPERecovery.Global.two_attained_shared_positive
+#print axioms ChemProofs.CPERecovery.Octic.Observation.ambiguity_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.competitor_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.denominators_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.full_degree
+#print axioms ChemProofs.CPERecovery.Octic.Observation.octic_to_quintic
+#print axioms ChemProofs.CPERecovery.Octic.Observation.residual_iff_denominators
+#print axioms ChemProofs.CPERecovery.Octic.ambiguity_of_degree_eight
+#print axioms ChemProofs.CPERecovery.Octic.circuit_pair_exists
+#print axioms ChemProofs.CPERecovery.Octic.table_pair
+#print axioms ChemProofs.CPERecovery.Octic.exponent_order
+#print axioms ChemProofs.CPERecovery.Octic.full_exchange_iff
+#print axioms ChemProofs.CPERecovery.Octic.no_other_layout
+#print axioms ChemProofs.CPERecovery.Octic.only_pair
+#print axioms ChemProofs.CPERecovery.Octic.weight_ray_iff
+#print axioms ChemProofs.CPERecovery.nominal_identifiable
+
+-- Eliminant, endpoint bounds, analytic functions and checked global covers
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.exponents_increase
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.inverse_projection_analytic
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.observed_exponents_analytic
+#print axioms ChemProofs.CPERecovery.Cert.branch_directions
+#print axioms ChemProofs.CPERecovery.Cert.half_order_unique
+#print axioms ChemProofs.CPERecovery.Cert.half_section
+#print axioms ChemProofs.CPERecovery.Cert.left_section
+#print axioms ChemProofs.CPERecovery.Cert.narrow_analytic_branch
+#print axioms ChemProofs.CPERecovery.Cert.narrow_family
+#print axioms ChemProofs.CPERecovery.Cert.physical_distribution
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.candidate_unique
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.conductances_unique
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.eliminant_degree
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.eliminant_iff
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.exponents_iff_pencil
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.from_record
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.isolated_cubic
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.isolated_right_pair
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.pass_unique
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.physical_discriminant
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.realize_conductances
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.right_degeneracy
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.to_record

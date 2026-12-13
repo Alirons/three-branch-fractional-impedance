@@ -88,23 +88,26 @@ theorem octic_iff {N Q : ℝ[X]} (o : FitsTrace 8 N Q (I.output s pulse))
     exactly two physical realizations, the second exactly one. -/
 theorem same_poles_different_counts {d : ℝ} (hd : 0<d) :
     ∃ (K L M : Network) (N N' Q : ℝ[X]),
-      K.d=d ∧ M.d=d ∧ M.A s={(K.A s) with b := 2*(K.A s).b} ∧
+      K.d=d ∧ M.d=d ∧ K.first.cpe.a=1/2 ∧ L.first.cpe.a ∈ Set.Icc Octic.left Octic.right ∧
+      K.D s=nominalD ∧ M.A s={(K.A s) with b := 2*(K.A s).b} ∧
       M.B s=K.B s ∧ M.D s=K.D s ∧
       FitsTrace 8 N Q (K.output s pulse) ∧ FitsTrace 8 N' Q (M.output s pulse) ∧
       K.output s pulse = L.output s pulse ∧ ¬ K.Equivalent L ∧
       (∀ J : Network, K.output s pulse = J.output s pulse → K.Equivalent J ∨ L.Equivalent J) ∧
       (∀ J : Network, M.output s pulse = J.output s pulse → M.Equivalent J) := by
-  obtain ⟨e⟩ := Octic.circuit_pair_exists
-  obtain ⟨K,L,M,N,N',Q,k,m,ka,kv,kd,ma,mv,md,o,o',eq,ne,uniq⟩ := doubled s hd e
+  obtain ⟨e,c,x,_⟩ := Octic.table_pair
+  obtain ⟨K,L,M,N,N',Q,k,m,ka,kv,kd,lu,_,ma,mv,md,o,o',eq,ne,uniq⟩ := doubled s hd e
   obtain ⟨hq,qp,pr⟩ := e.positives
   have ord : K.Labelled s := by
     unfold Labelled
     rw [ka,kv,kd]
     exact ⟨⟨e.p,e.q,e.s,hq.trans qp,hq,(hq.trans qp).trans pr,qp.ne',pr.ne,(qp.trans pr).ne,
       by rw [e.splitA]; ring,by rw [e.splitV]; ring,e.pureRoot⟩,qp⟩
-  refine ⟨K,L,M,N,N',Q,k,m,?_,mv.trans kv.symm,md.trans kd.symm,o,o',eq,ne,
+  refine ⟨K,L,M,N,N',Q,k,m,(congrArg Branch.a ka).trans c,?_,kd,?_,mv.trans kv.symm,md.trans kd.symm,o,o',eq,ne,
     K.exhaustive_three s L o (K.visible_three s o ord) eq ne,uniq⟩
-  rw [ka]; exact ma
+  · change (L.A s).a ∈ _
+    rw [lu]; exact x
+  · rw [ka]; exact ma
 
 end
 end ChemProofs.CPERecovery.Model.Network
