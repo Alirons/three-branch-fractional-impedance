@@ -1,3 +1,4 @@
+import ChemProofs.CPESharedComplexLimits
 import ChemProofs.CPEPolynomialDetails
 import ChemProofs.CPEAppendixCalculus
 import ChemProofs.CPEStripIdentities
@@ -477,3 +478,8 @@ run_cmd do
 #print axioms ChemProofs.CommonOrderCPE.delay_zero
 #print axioms ChemProofs.CommonOrderCPE.evaluate_weight
 #print axioms ChemProofs.CommonOrderCPE.lag_pos
+
+#print axioms ChemProofs.CPERecovery.Calibration.caption_rounding
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_infinity
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_nearest
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.complex_unit
