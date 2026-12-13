@@ -1,3 +1,4 @@
+import ChemProofs.CPEAllocationSteps
 import ChemProofs.CPEExactInequalities
 import ChemProofs.CPEFiniteMemory
 import ChemProofs.CPEAuxiliaryClaims
@@ -539,3 +540,12 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.select_positive
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.fixed_pair_weights
 #print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.endpoint_sign_tests
+#print axioms ChemProofs.CPERecovery.Octic.opposite_omissions
+#print axioms ChemProofs.CPERecovery.Octic.middle_omission
+#print axioms ChemProofs.CPERecovery.Octic.reversed_comparison
+#print axioms ChemProofs.CPERecovery.Octic.positive_ray_entries
+#print axioms ChemProofs.CPERecovery.Octic.coordinate_increases
+#print axioms ChemProofs.CPERecovery.Octic.allocation_secants
+#print axioms ChemProofs.CPERecovery.Cert.strip_inputs
+#print axioms ChemProofs.CPERecovery.pure_endpoint_values
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Layout.distinct_extras

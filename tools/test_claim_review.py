@@ -33,7 +33,10 @@ class ReviewTests(unittest.TestCase):
                            (476, "lower_reciprocal_identity"), (509, "gap_products"),
                            (509, "second_strict_chain"), (518, "secant_coefficients"),
                            (516, "secant_controls"), (356, "selected_bounds"),
-                           (356, "fixed_pair_weights"), (491, "endpoint_sign_tests")]:
+                           (356, "fixed_pair_weights"), (491, "endpoint_sign_tests"),
+                           (181, "Layout.distinct_extras"), (186, "reversed_comparison"),
+                           (252, "allocation_secants"), (284, "strip_inputs"),
+                           (358, "pure_endpoint_values")]:
             with self.subTest(name=name):
                 self.reject(line, lambda links: ", ".join(
                     link for link in links.split(", ") if link != self.links[name]))
