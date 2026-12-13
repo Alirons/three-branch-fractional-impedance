@@ -23,7 +23,7 @@ theorem missing_negative {N Q : ℝ[X]} {k : ℕ} (o : FitsTrace k N Q (I.output
   have wb : 0<(I.B s).b := I.second.cpe.weight_pos s
   unfold bottom properNum den num at eq
   have atRoot := congrArg (fun p : ℝ[X] => p.eval (-t)) eq
-  simp only [eval_mul,eval_add,eval_C,Branch.eval_P,za,zero_mul,add_zero] at atRoot
+  simp only [eval_mul,eval_add,eval_C,Branch.eval_P,za,zero_mul,mul_zero,add_zero] at atRoot
   have zb : (I.B s).val (-t)=0 := by
     by_contra nz
     exact mul_ne_zero (mul_ne_zero wa.ne' (mul_ne_zero nz pure)) missing atRoot.symm

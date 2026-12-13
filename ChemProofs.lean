@@ -1,3 +1,4 @@
+import ChemProofs.CPEPoleLimits
 import ChemProofs.CPEObservedCancellation
 import ChemProofs.CPEAlgebraicInputs
 import ChemProofs.CPEOcticDecision
@@ -260,3 +261,6 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.Model.Network.missing_negative
 #print axioms ChemProofs.CPERecovery.Model.Network.cancellation_from_record
+
+#print axioms ChemProofs.CPERecovery.PoleLimits.positive_residue
+#print axioms ChemProofs.CPERecovery.PoleLimits.nonreal_residue
