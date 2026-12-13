@@ -1,3 +1,4 @@
+import ChemProofs.CPEArcLimits
 import ChemProofs.CPEDensity
 import ChemProofs.CPEComplexRecovery
 import ChemProofs.CPEExchangeDetails
@@ -357,3 +358,7 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.density_identifies
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.density_weight
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.coincident_iff
+
+#print axioms ChemProofs.CPERecovery.coefficient_derivatives
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.arc_limits
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.right_slope

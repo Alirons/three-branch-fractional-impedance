@@ -35,7 +35,7 @@ theorem one_incident (im : z.im≠0) (ha : 0<a)
   have e := (div_eq_div_iff (sep im p) (sep im s)).mp eq
   have hi := congrArg Complex.im e
   have hr := congrArg Complex.re e
-  simp [mul_re,mul_im] at hi hr
+  simp only [mul_re,mul_im,ofReal_im,ofReal_re,sub_im,sub_re,sub_zero,zero_mul,add_zero] at hi hr
   have ab : a=b := mul_right_cancel₀ im hi
   rw [← ab] at hr
   exact ⟨ab,by linarith only [mul_left_cancel₀ ha.ne' hr]⟩
@@ -43,7 +43,7 @@ theorem one_incident (im : z.im≠0) (ha : 0<a)
 /-- The two complex directions cannot be real multiples. -/
 theorem nonreal_ratio (im : z.im≠0) (ps : p≠s) :
     ((1/(z-p))/(1/(z-s))).im ≠ 0 := by
-  rw [one_div,one_div,inv_div_inv,div_im]
+  rw [one_div,one_div,inv_div_inv,div_im,← sub_div]
   apply div_ne_zero _ (normSq_pos.mpr (sep im p)).ne'
   simp only [sub_im,ofReal_im,sub_zero,sub_re,ofReal_re]
   convert mul_ne_zero im (sub_ne_zero.mpr ps.symm) using 1
