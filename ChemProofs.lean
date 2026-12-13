@@ -1,3 +1,4 @@
+import ChemProofs.CPEHalfPrecision
 import ChemProofs.CPESharedSeven
 import ChemProofs.CPECancellationRecovery
 import ChemProofs.CPECanonical
@@ -207,3 +208,6 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.SharedSeven.shared_trace
 #print axioms ChemProofs.CPERecovery.Octic.table_data
+
+#print axioms ChemProofs.CPERecovery.Calibration.locate
+#print axioms ChemProofs.CPERecovery.Calibration.enclose
