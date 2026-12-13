@@ -76,6 +76,7 @@ theorem order_derivative (T P x : ℝ) :
   convert ((t.mul (t.const_sub 1)).mul (((t.const_sub 2).mul_const T).sub_const (3*P))).sub_const
     (6*P^2) using 1
   · rfl
+  simp only [Pi.mul_apply]
   ring
 
 theorem descending_order {g x T P : ℝ} (gx : g<x) (x1 : x<1)
