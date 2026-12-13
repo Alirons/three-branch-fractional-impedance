@@ -1,3 +1,5 @@
+import ChemProofs.CPENyquistBounds
+import ChemProofs.CPEFigureFour
 import ChemProofs.CPENyquistLaw
 import ChemProofs.CPEFigureFive
 import ChemProofs.CPEFrequencyLimits
@@ -235,3 +237,7 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Nyquist.at_i
 #print axioms ChemProofs.CPERecovery.Nyquist.at_zero
 #print axioms ChemProofs.CPERecovery.Nyquist.infinity
+
+#print axioms ChemProofs.CPERecovery.Nyquist.all_frequencies
+#print axioms ChemProofs.CPERecovery.Nyquist.figure4
+#print axioms ChemProofs.CPERecovery.Nyquist.table_trace

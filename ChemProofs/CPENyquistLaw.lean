@@ -36,7 +36,7 @@ theorem transfer (K : Network) (s : Step) {z : ℂ}
   simp only [Network.top,Network.bottom,Network.properNum,CPERecovery.den,num,
     eval₂_add,eval₂_mul,eval₂_pow,eval₂_C,eval₂_X,ofRealHom_eq_coe,polynomial,response,part]
   field_simp
-  <;> ring
+  ring
 
 theorem dc (B : Branch) (h : 0≤B.h) :
     B.val 1=B.h+(1-B.a)*(2-B.a)*(3-B.a)/6 ∧ 0<B.val 1 := by
@@ -98,8 +98,7 @@ def imagPart (B : Branch) :=
 theorem at_i (B : Branch) : (part B I).re = realPart B ∧ (part B I).im = imagPart B := by
   unfold part realPart imagPart den
   rw [I_pow_three,I_sq,div_re,div_im]
-  simp [normSq_apply]
-  <;> ring
+  constructor <;> simp [normSq_apply] <;> ring
 
 theorem at_zero (d : ℝ) (A B D : Branch) : response d A B D 0=d := by
   simp [response,part]
@@ -110,7 +109,8 @@ theorem infinity {ι : Type*} {f : Filter ι} {z : ι → ℂ}
     Tendsto (fun i => response d A B D (z i)) f (𝓝 (d:ℂ)) := by
   have inv : Tendsto (fun i => (z i)⁻¹) f (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
-    simpa only [norm_inv] using hz.inv_tendsto_atTop
+    simp only [norm_inv]
+    exact hz.inv_tendsto_atTop
   have branch (C : Branch) : Tendsto (fun i => part C (z i)) f (𝓝 0) := by
     let g (u : ℂ) := (C.b:ℂ)*u / (1+(C.e:ℂ)*u-(C.v:ℂ)*u^2-(C.w:ℂ)*u^3)
     have cont : ContinuousAt g 0 := by unfold g; fun_prop (disch:=simp)
@@ -120,12 +120,14 @@ theorem infinity {ι : Type*} {f : Filter ι} {z : ι → ℂ}
     apply t.congr'
     filter_upwards [hz.eventually (eventually_gt_atTop 0)] with i hi
     have nz : z i≠0 := norm_pos_iff.mp hi
-    change g (z i) = part C (z i)
+    change g ((z i)⁻¹) = part C (z i)
     unfold g part den
     rw [← mul_div_mul_right _ _ (pow_ne_zero 3 nz)]
     congr 1 <;> field_simp <;> ring
   have c : Tendsto (fun _ : ι => (d:ℂ)) f (𝓝 (d:ℂ)) := tendsto_const_nhds
-  simpa only [add_zero,response] using ((c.add (branch A)).add (branch B)).add (branch D)
+  have t := ((c.add (branch A)).add (branch B)).add (branch D)
+  simp only [add_zero] at t
+  exact t
 
 end
 end ChemProofs.CPERecovery.Nyquist

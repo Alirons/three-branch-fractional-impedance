@@ -86,7 +86,9 @@ theorem high (K : Network) : Tendsto (axis K) atTop (𝓝 K.d) := by
   have pureLimit : Tendsto (fun x : ℝ => 1/(K.pureCPE.Q*x^K.pureCPE.a)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop ((tendsto_rpow_atTop K.pureCPE.lo).const_mul_atTop K.pureCPE.pos)
   have d : Tendsto (fun _ : ℝ => K.d) atTop (𝓝 K.d) := tendsto_const_nhds
-  simpa only [add_zero,axis,resistive] using (d.add ((leg K.first).add (leg K.second))).add pureLimit
+  have result := (d.add ((leg K.first).add (leg K.second))).add pureLimit
+  simp only [add_zero] at result
+  exact result
 
 theorem power_zero {a : ℝ} (ha : 0<a) :
     Tendsto (fun x : ℝ => x^a) (𝓝[>] 0) (𝓝 0) := by
@@ -114,7 +116,6 @@ theorem leading (K : Network) :
   have nz := (Real.rpow_pos_of_pos hx K.pureCPE.a).ne'
   unfold axis
   field_simp [nz,K.pureCPE.pos.ne']
-  <;> ring
 
 theorem recover_limits {K L : Network} (e : EqualSpectra K L) :
     K.d=L.d ∧ K.pureCPE=L.pureCPE ∧ total K=total L := by
