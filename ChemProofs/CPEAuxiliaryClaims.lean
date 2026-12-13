@@ -25,8 +25,8 @@ theorem numerator_degree {A B : Branch} {p q : ℝ} (l : Layout A B p q)
     simp only [Layout.quadratic,lin,map_add,map_sub,map_neg,map_mul]
     ring
   have coeff : l.quadratic.coeff 2=A.b+B.b := by
-    rw [eq]
-    simp [coeff_add,coeff_C_mul,coeff_X_pow,coeff_X,coeff_C]
+    rw [eq,coeff_add,coeff_add,coeff_C_mul,coeff_X_pow]
+    simp
   have low : 2 ≤ l.quadratic.natDegree := by
     by_contra! bad
     exact (add_pos a b).ne' (coeff.symm.trans (coeff_eq_zero_of_natDegree_lt bad))
@@ -76,7 +76,7 @@ theorem one_step_delay (A : Branch) {z : ℂ} (nz : z≠0) :
   rw [part,div_div_eq_mul_div,← mul_div_assoc]
   congr 1
   field_simp
-  <;> ring
+
 
 theorem negative_at_pi {e : Octic.CircuitPair} (h : Octic.Calibrated e) :
     e.A.val (-1)<0 ∧ e.V.val (-1)<0 ∧ e.U.val (-1)<0 ∧ e.B.val (-1)<0 ∧ nominalD.val (-1)<0 := by
