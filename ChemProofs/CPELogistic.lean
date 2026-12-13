@@ -21,7 +21,8 @@ theorem log_tau (l : Leg) : Real.log (tau l) = (key l).b / (key l).a := by
 theorem t_eq (l : Leg) (u : ℝ) :
     t l u = (key l).a*u+(key l).b ∧ t l u=(u-location l)/scale l := by
   simp only [t,location,scale,log_tau,key]
-  constructor <;> field_simp [l.cpe.lo.ne'] <;> ring
+  constructor <;> field_simp [l.cpe.lo.ne']
+  ring
 
 theorem key_iff (l r : Leg) : key l=key r ↔ location l=location r ∧ scale l=scale r := by
   constructor
@@ -57,7 +58,8 @@ theorem normalized_eq (K : Network) (u : ℝ) :
 theorem survival_deriv (K : Network) (l : Leg) (u : ℝ) :
     HasDerivAt (survival K l) (-density K l u) u := by
   have dh : HasDerivAt (t l) l.cpe.a u := by
-    simpa [t] using ((hasDerivAt_id' u).add_const (Real.log (tau l))).const_mul l.cpe.a
+    unfold t
+    simpa only [mul_one] using ((hasDerivAt_id' u).add_const (Real.log (tau l))).const_mul l.cpe.a
   have nz := (add_pos (show (0:ℝ)<1 from one_pos) (Real.exp_pos (t l u))).ne'
   have h := (hasDerivAt_const u (mixing K l)).div (dh.exp.const_add 1) nz
   unfold survival density
@@ -73,7 +75,7 @@ theorem logistic_comparison (K : Network) (u : ℝ) :
   · unfold mixing
     rw [← add_div]
     exact div_self tot.ne'
-  · rw [show normalized K=(fun x => survival K K.first x+survival K K.second x)
+  · rw [show normalized K=survival K K.first+survival K K.second
           from funext (normalized_eq K),
         ((survival_deriv K K.first u).add (survival_deriv K K.second u)).deriv]
     ring

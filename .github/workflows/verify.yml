@@ -60,7 +60,7 @@ jobs:
           lake build ChemProofs.CPESharedPositiveSharp
           lake build ChemProofs.CPEOcticNarrowFamily
           lake build ChemProofs.CPEOcticSectionChecks ChemProofs.CPEOwnEndpointBounds
-          lake build ChemProofs.CPEOcticAnalysis
+          lake build ChemProofs.CPEOcticAnalysis ChemProofs.CPEPairedArc
       - name: Compile the complete project
         run: lake build
       - name: Audit every theorem selected by the project entry point

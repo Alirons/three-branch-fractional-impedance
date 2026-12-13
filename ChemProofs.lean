@@ -1,3 +1,4 @@
+import ChemProofs.CPEPairedArc
 import ChemProofs.CPECanonical
 import ChemProofs.CPELogistic
 import ChemProofs.CPEContinuous
@@ -105,3 +106,5 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.record_equivalence
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.key_iff
 #print axioms ChemProofs.CPERecovery.Model.Spectrum.logistic_comparison
+#print axioms ChemProofs.CPERecovery.Model.Network.paired_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.paired_arc
