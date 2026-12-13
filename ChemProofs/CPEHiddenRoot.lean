@@ -191,7 +191,7 @@ theorem shared_exists {A B D : Branch} {p q n m t : ℝ} (d : ℝ)
     rw [aa,bb,u,v,fa,fb,fu,fv]
     ring
   have pairEq : TwoRate.PairFits A B U V := by
-    letI : Infinite ℝ := Infinite.of_injective (fun i : ℕ => (i:ℝ)) Nat.cast_injective
+    let _ : Infinite ℝ := Infinite.of_injective (fun i : ℕ => (i:ℝ)) Nat.cast_injective
     apply Polynomial.funext
     intro z
     simpa only [eval_mul,eval_add,eval_C,Branch.eval_P] using point z

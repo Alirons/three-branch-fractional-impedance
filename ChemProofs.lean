@@ -1,3 +1,5 @@
+import ChemProofs.CPESeven
+import ChemProofs.CPEEndToEnd
 import ChemProofs.CPECancellationRecovery
 import ChemProofs.CPEWeightChange
 import ChemProofs.CPEHiddenRoot
@@ -80,3 +82,11 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Hidden.shared_exists
 #print axioms ChemProofs.CPERecovery.Model.Network.match_positive
 #print axioms ChemProofs.CPERecovery.Model.Network.cancellation_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.residues
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.reduced
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.simple
+#print axioms ChemProofs.CPERecovery.Model.Network.seven_unique
+#print axioms ChemProofs.CPERecovery.Model.Network.exhaustive
+#print axioms ChemProofs.CPERecovery.Model.Network.exhaustive_three
+#print axioms ChemProofs.CPERecovery.Model.Network.octic_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.same_poles_different_counts

@@ -20,7 +20,7 @@ private theorem hit {A : Branch} {p n t x : ℝ} (hp : 0<p) (hx : 0<x)
   · exact Or.inr (by linarith)
 
 private theorem outer_ratio {A V U B : Branch} {p q n m t : ℝ}
-    (hq : 0<q) (qp : q<p) (ht : 0<t) (tm : t<m) (mn : m<n)
+    (hq : 0<q) (qp : q<p) (_ht : 0<t) (tm : t<m) (mn : m<n)
     (fa : Factors A p n t) (fv : Factors V q n m)
     (g : Generated A V U B p q ∨ Generated U B A V p q) :
     A.b*((q+n)*(m-t)) = V.b*((p+t)*(n-t)) := by
