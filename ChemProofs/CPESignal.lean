@@ -16,7 +16,7 @@ noncomputable section
 abbrev Trace := ℤ → ℝ
 def Causal (u : Trace) := ∀ k : ℤ, k < 0 → u k = 0
 def pulse : Trace := fun k => if k = 0 then 1 else 0
-theorem pulse_causal : Causal pulse := fun _ h => if_neg h.ne
+theorem pulse_causal : Causal pulse := fun _ h => ite_eq_right h.ne
 
 /-- The voltage register before sample k contains u(k), u(k-1), u(k-2). -/
 def register (a : Branch) (i : Trace) : ℕ → ℝ × ℝ × ℝ
@@ -79,6 +79,7 @@ theorem cubic (a : Branch) (u : Trace) (k : ℤ) :
   simp only [map_add,map_sub,LinearMap.add_apply,LinearMap.sub_apply,Pi.add_apply,
     Pi.sub_apply,act_mul,act_C,Pi.smul_apply,smul_eq_mul,act_pow,act_X,Branch.e]
   norm_num
+  ring
 
 /-- Clearing the two lags in the register equation gives exactly D(X)u=bX²i. -/
 theorem branch_law (a : Branch) {i : Trace} (hi : Causal i) :
@@ -98,7 +99,7 @@ theorem read_coeff (P : ℝ[X]) (n : ℕ) : act P pulse (-(n : ℤ)) = P.coeff n
     rw [← C_mul_X_pow_eq_monomial,act_mul,act_C,Pi.smul_apply,smul_eq_mul,act_pow,coeff_C_mul_X_pow]
     by_cases h : m = n
     · simp [pulse,h]
-    · simp [pulse,h,Ne.symm h,show -(n:ℤ) + (m:ℤ) ≠ 0 by omega]
+    · simp [pulse,Ne.symm h,show -(n:ℤ) + (m:ℤ) ≠ 0 by omega]
 
 theorem faithful {P Q : ℝ[X]} (h : act P pulse = act Q pulse) : P = Q := by
   ext n
