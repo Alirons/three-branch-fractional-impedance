@@ -1,3 +1,4 @@
+import ChemProofs.CPEExchangeDetails
 import ChemProofs.CPEBranchLaws
 import ChemProofs.CPEReciprocalCalculus
 import ChemProofs.CPEArcSlopes
@@ -336,3 +337,11 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Branch.read_factors
 #print axioms ChemProofs.CPERecovery.cubic_leg_iff
 #print axioms ChemProofs.CPERecovery.small_pure_order
+
+#print axioms ChemProofs.CPERecovery.Octic.leading_and_values
+#print axioms ChemProofs.CPERecovery.Octic.omitted_monotone
+#print axioms ChemProofs.CPERecovery.Octic.signs
+#print axioms ChemProofs.CPERecovery.Octic.products
+#print axioms ChemProofs.CPERecovery.Octic.ratio_iff
+#print axioms ChemProofs.CPERecovery.Octic.prescribed_I
+#print axioms ChemProofs.CPERecovery.Octic.prescribed_II
