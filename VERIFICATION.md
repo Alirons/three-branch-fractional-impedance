@@ -132,7 +132,7 @@ The [statement review](CLAIMS.md) splits the mathematical passages into assertio
 
 Review SHA-256 (LF) `fbc0f3e03cecf42df9df53c81974845659028fbc6917391ea861182a4153764d`
 
-Manuscript SHA-256 (LF) `d62e8626ee099d72b51bbaa8b93816c9f497fc26de4e06739bde208530431c9f`
+Manuscript SHA-256 (LF) `d5f341e587a7aa7e9637fe541520d8e7a73cbe55c133f3e5c914e9180631cc5c`
 
 <!-- claim-index-start -->
 
