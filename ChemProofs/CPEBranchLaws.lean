@@ -89,7 +89,7 @@ theorem cubic_leg_iff (s : Step) {b : ℝ} (hb : 0<b) (p j k : ℝ) :
   constructor
   · rintro ⟨B,h,w,fac⟩
     obtain ⟨l,el⟩ := realize_leg s B h (w.symm ▸ hb)
-    refine ⟨l,by rw [el]; exact ⟨w,fac⟩,?_⟩
+    refine ⟨l,by dsimp only; rw [el]; exact ⟨w,fac⟩,?_⟩
     rintro t ⟨wt,ft⟩
     apply leg_injective s
     rw [el]

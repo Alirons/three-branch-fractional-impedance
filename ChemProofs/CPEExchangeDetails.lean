@@ -54,7 +54,7 @@ theorem ratio_iff {u b : ℝ} (ha : 0<a) (hv : 0<v) (hu : 0<u) (hb : 0<b) :
   · intro e
     refine ⟨a/u,div_pos ha hu,(div_mul_cancel₀ _ hu.ne').symm,?_⟩
     rw [div_mul_eq_mul_div,(eq_div_iff hu.ne')]
-    exact e.symm.trans (mul_comm u v)
+    linarith only [e]
   · rintro ⟨k,_,rfl,rfl⟩
     ring
 

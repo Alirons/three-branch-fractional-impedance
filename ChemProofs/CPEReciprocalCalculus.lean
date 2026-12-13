@@ -40,7 +40,7 @@ private theorem derivatives (h : x ∈ domain) :
     · simp [low,div_eq_mul_inv]
   · convert (t.const_sub 3).inv (sub_pos.mpr h.2).ne' using 1
     · funext u; simp [high]
-    · simp [high,div_pow]
+    · simp [high]
 
 theorem derivative_curve (h : x ∈ domain) : HasDerivAt curve (slope x x) x := by
   obtain ⟨l,r⟩ := derivatives h

@@ -1,3 +1,4 @@
+import ChemProofs.CPEComplexRecovery
 import ChemProofs.CPEExchangeDetails
 import ChemProofs.CPEBranchLaws
 import ChemProofs.CPEReciprocalCalculus
@@ -345,3 +346,8 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Octic.ratio_iff
 #print axioms ChemProofs.CPERecovery.Octic.prescribed_I
 #print axioms ChemProofs.CPERecovery.Octic.prescribed_II
+
+#print axioms ChemProofs.CPERecovery.PoleLimits.incidence_cubic
+#print axioms ChemProofs.CPERecovery.PoleLimits.one_incident
+#print axioms ChemProofs.CPERecovery.PoleLimits.nonreal_ratio
+#print axioms ChemProofs.CPERecovery.PoleLimits.pure_pair
