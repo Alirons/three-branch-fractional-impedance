@@ -1,3 +1,4 @@
+import ChemProofs.CPECoverSizes
 import ChemProofs.CPESecantIdentities
 import ChemProofs.CPEArcLimits
 import ChemProofs.CPEDensity
@@ -370,3 +371,5 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.increment_bound
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.reversed_bound
 #print axioms ChemProofs.CPERecovery.Branch.fixed_denominators
+
+#print axioms ChemProofs.CPERecovery.Cert.cover_sizes

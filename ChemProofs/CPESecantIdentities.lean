@@ -25,7 +25,7 @@ theorem moving_negative {q j k l : ℝ} (hq : 0<q) (hj : 0<j) (hk : 0<k) (kl : k
   apply mul_left_cancel₀ (sub_ne_zero.mpr lt.ne')
   rw [← chord a b]
   field_simp
-  <;> ring
+  ring
 
 theorem moving_positive {p q j k : ℝ} (hq : 0<q) (qp : q<p) (hj : 0<j) (hk : 0<k)
     (u : admissiblePoles q j k) (v : admissiblePoles p j k) :
@@ -39,7 +39,7 @@ theorem moving_positive {p q j k : ℝ} (hq : 0<q) (qp : q<p) (hj : 0<j) (hk : 0
   apply mul_left_cancel₀ (sub_ne_zero.mpr lt.ne')
   rw [← chord a b]
   field_simp
-  <;> ring
+  ring
 
 theorem second_formula (x y z : ℝ) :
     second x y z=(9/4)/((x-3/2)*(y-3/2)*(z-3/2))+18/((3-x)*(3-y)*(3-z)) := by
@@ -70,8 +70,8 @@ theorem increment_bound {P N M x y z w : ℝ}
   have b : P<second w x z := by
     rw [show second w x z=second x w z by unfold second; ring]
     exact bound hw hz
-  exact ⟨id,by nlinarith only [id,mul_pos (sub_pos.mpr yx) (sub_pos.mpr a),
-    mul_pos (sub_pos.mpr wz) (sub_pos.mpr b)]⟩
+  refine ⟨id,?_⟩
+  nlinarith only [id,mul_pos (sub_pos.mpr yx) (sub_pos.mpr a),mul_pos (sub_pos.mpr wz) (sub_pos.mpr b)]
 
 theorem reversed_bound {P Q N M T : ℝ} (hp : 0<P) (pq : P<Q) (mn : M<N) (nt : N<T)
     (u : Point (N+M-P) (P*N*M)) (v : Point (N+M-Q) (Q*N*M))
