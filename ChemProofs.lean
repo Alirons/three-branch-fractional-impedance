@@ -1,21 +1,6 @@
-import ChemProofs.CPECalibratedExamples
 import Lean.Util.CollectAxioms
-import ChemProofs.CPESevenBounds
-import ChemProofs.CPESharedLimits
-import ChemProofs.CPEEliminantCalculus
-import ChemProofs.CPEPoleLimits
-import ChemProofs.CPEObservedCancellation
 import ChemProofs.CPEAlgebraicInputs
-import ChemProofs.CPEOcticDecision
-import ChemProofs.CPERootIsolation
-import ChemProofs.CPENyquistBounds
-import ChemProofs.CPEFigureFour
-import ChemProofs.CPENyquistLaw
-import ChemProofs.CPEFigureFive
-import ChemProofs.CPEFrequencyLimits
-import ChemProofs.CPETableRounding
-import ChemProofs.CPEHalfPrecision
-import ChemProofs.CPESharedSeven
+import ChemProofs.CPECalibratedExamples
 import ChemProofs.CPECancellationRecovery
 import ChemProofs.CPECanonical
 import ChemProofs.CPECommonJet
@@ -23,16 +8,26 @@ import ChemProofs.CPECommonWeights
 import ChemProofs.CPEComponents
 import ChemProofs.CPEContinuous
 import ChemProofs.CPECoprimeIdentification
+import ChemProofs.CPEEliminantCalculus
 import ChemProofs.CPEEndToEnd
+import ChemProofs.CPEFigureFive
+import ChemProofs.CPEFigureFour
+import ChemProofs.CPEFrequencyLimits
 import ChemProofs.CPEGlobalCount
+import ChemProofs.CPEGlobalOptimum
+import ChemProofs.CPEHalfPrecision
 import ChemProofs.CPEHiddenRoot
 import ChemProofs.CPELogSpectrum
 import ChemProofs.CPELogistic
 import ChemProofs.CPEMeasured
 import ChemProofs.CPEMeasuredPoles
+import ChemProofs.CPENyquistBounds
+import ChemProofs.CPENyquistLaw
+import ChemProofs.CPEObservedCancellation
 import ChemProofs.CPEOcticAnalysis
 import ChemProofs.CPEOcticCount
 import ChemProofs.CPEOcticCriterion
+import ChemProofs.CPEOcticDecision
 import ChemProofs.CPEOcticDegree
 import ChemProofs.CPEOcticDistribution
 import ChemProofs.CPEOcticNarrowFamily
@@ -42,10 +37,16 @@ import ChemProofs.CPEOwnExponents
 import ChemProofs.CPEPairedArc
 import ChemProofs.CPEPhysicalArcs
 import ChemProofs.CPEPhysicalExamples
+import ChemProofs.CPEPoleLimits
 import ChemProofs.CPERepeatedPole
+import ChemProofs.CPERootIsolation
 import ChemProofs.CPESeven
+import ChemProofs.CPESevenBounds
+import ChemProofs.CPESharedLimits
 import ChemProofs.CPESharedPositiveSharp
+import ChemProofs.CPESharedSeven
 import ChemProofs.CPESignal
+import ChemProofs.CPETableRounding
 import ChemProofs.CPETraceRecovery
 import ChemProofs.CPEWeightChange
 
@@ -58,8 +59,8 @@ set_option maxHeartbeats 0 in
 open Lean in
 run_cmd do
   let env ← getEnv
-  let mut modules := 0
-  let mut checked := 0
+  let mut modules : Nat := 0
+  let mut checked : Nat := 0
   for md in env.header.modules, data in env.header.moduleData do
     if (`ChemProofs).isPrefixOf md.module then
       modules := modules + 1
@@ -137,6 +138,7 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Model.Network.unique_shifts
 
 -- Result 3, sharpness and the boundary of the distinct-denominator hypothesis
+#print axioms ChemProofs.CPERecovery.Model.Network.global_optimum
 #print axioms ChemProofs.CPERecovery.Model.Network.at_most_two
 #print axioms ChemProofs.CPERecovery.Model.Network.attained_shared
 #print axioms ChemProofs.CPERecovery.Model.Network.continuum
@@ -310,5 +312,6 @@ run_cmd do
 -- Strict numerical bounds for the Section 6 example
 #print axioms ChemProofs.CPERecovery.Model.Network.Seven.labels
 
+-- One physical witness for the nominal, shared-pole and changed-weight cases
 #print axioms ChemProofs.CPERecovery.Calibration.separation
 #print axioms ChemProofs.CPERecovery.Calibration.common_witness
