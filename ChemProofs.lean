@@ -1,3 +1,4 @@
+import ChemProofs.CPEMeasuredPoles
 import ChemProofs.CPETraceRecovery
 import ChemProofs.CPESignal
 import ChemProofs.CPEMeasured
@@ -42,3 +43,7 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.trace_iff
 #print axioms ChemProofs.CPERecovery.Model.Network.recover_nine
 #print axioms ChemProofs.CPERecovery.Model.Network.count_traces
+#print axioms ChemProofs.CPERecovery.Model.Network.cover_three
+#print axioms ChemProofs.CPERecovery.Model.Network.sort
+#print axioms ChemProofs.CPERecovery.Model.Network.visible_three
+#print axioms ChemProofs.CPERecovery.Model.Network.exchange_iff
