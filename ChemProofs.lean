@@ -1,3 +1,4 @@
+import ChemProofs.CPEBranchLaws
 import ChemProofs.CPEReciprocalCalculus
 import ChemProofs.CPEArcSlopes
 import Lean.Util.CollectAxioms
@@ -327,3 +328,11 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.strict_convexity
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.repeated_secants
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.adjacent_secants
+
+#print axioms ChemProofs.CPERecovery.Branch.increasing_quotient
+#print axioms ChemProofs.CPERecovery.Branch.positive_simple
+#print axioms ChemProofs.CPERecovery.Branch.pure_discriminant
+#print axioms ChemProofs.CPERecovery.Branch.recover_order
+#print axioms ChemProofs.CPERecovery.Branch.read_factors
+#print axioms ChemProofs.CPERecovery.cubic_leg_iff
+#print axioms ChemProofs.CPERecovery.small_pure_order

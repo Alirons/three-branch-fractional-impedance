@@ -10,6 +10,8 @@ namespace ChemProofs.CPERecovery.Cert.GlobalEnclosure
 open Filter Topology Octic.Observation
 noncomputable section
 
+set_option maxHeartbeats 2000000
+
 variable {b : GlobalEnclosure} {l r xr c : ℝ}
 
 private theorem inside (ends : Endpoints b l r xr) (hc : c ∈ Set.Ioo l r) :
@@ -44,6 +46,14 @@ theorem graph_signs (b : GlobalEnclosure) (hc : c ∈ interior parameterInterval
 
 def secondArc (b : GlobalEnclosure) (l r α : ℝ) := b.observed .y (b.inverseX l r α)
 
+private theorem quotient_rule {X Y F : ℝ → ℝ} {c : ℝ}
+    (h : Y =ᶠ[𝓝 c] F ∘ X) (a : DifferentiableAt ℝ X c)
+    (v : DifferentiableAt ℝ F (X c)) (dx : deriv X c < 0) (dy : deriv Y c < 0) :
+    F (X c)=Y c ∧ deriv F (X c)=deriv Y c / deriv X c ∧ 0<deriv F (X c) := by
+  have chain := (v.hasDerivAt.comp c a.hasDerivAt).congr_of_eventuallyEq h
+  have eq : deriv F (X c) = deriv Y c / deriv X c := (eq_div_iff dx.ne).mpr chain.deriv.symm
+  exact ⟨h.eq_of_nhds.symm,eq,by rw [eq]; exact div_pos_of_neg_of_neg dy dx⟩
+
 /-- Both formulas displayed immediately before the inverse-function argument.
     The identity near c is differentiated before dividing by X'(c). -/
 theorem arc_slopes (ends : Endpoints b l r xr) (hc : c ∈ Set.Ioo l r) :
@@ -52,16 +62,13 @@ theorem arc_slopes (ends : Endpoints b l r xr) (hc : c ∈ Set.Ioo l r) :
     deriv (b.secondArc l r) (b.X c)=deriv (b.observed .y) c / deriv b.X c ∧
     0 < deriv (b.secondArc l r) (b.X c) := by
   obtain ⟨dx,dg,dy,_⟩ := b.graph_signs (inside ends hc)
-  have hx := (graph_analytic ends hc).differentiableAt.hasDerivAt
   have analytic : AnalyticAt ℝ (b.secondArc l r) (b.X c) :=
     (inverse_projection_analytic ends hc).2
   have local_id : b.observed .y =ᶠ[𝓝 c] (b.secondArc l r ∘ b.X) := by
     filter_upwards [isOpen_Ioo.mem_nhds hc] with t ht
     simp only [Function.comp_apply,secondArc,inverseX_apply ends ht]
-  have chain := (analytic.differentiableAt.hasDerivAt.comp c hx).congr_of_eventuallyEq local_id
-  have identity : deriv (b.secondArc l r) (b.X c)=deriv (b.observed .y) c / deriv b.X c :=
-    (eq_div_iff dx.ne).mpr chain.deriv.symm
-  exact ⟨dg,local_id.eq_of_nhds.symm,identity,identity.symm ▸ div_pos_of_neg_of_neg dy dx⟩
+  exact ⟨dg,quotient_rule (X:=b.X) (Y:=b.observed .y) (F:=b.secondArc l r)
+    local_id (graph_analytic ends hc).differentiableAt analytic.differentiableAt dx dy⟩
 
 theorem physical_slopes :
     ∃ l r xr, Endpoints certifiedEnclosure l r xr ∧

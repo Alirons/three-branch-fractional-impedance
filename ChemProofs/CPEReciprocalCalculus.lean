@@ -20,9 +20,10 @@ theorem curve_point (h : x ∈ domain) : Point x (curve x) := by
   have l := (sub_pos.mpr h.1).ne'
   have r := (sub_pos.mpr h.2).ne'
   refine ⟨h.1,h.2,?_⟩
-  unfold curve low high
-  field_simp
-  ring
+  have ll : low x*(x-3/2)=1 := div_mul_cancel₀ 1 l
+  have rr : high x*(3-x)=1 := div_mul_cancel₀ 1 r
+  unfold curve
+  linear_combination (9/4)*(3-x)*ll+18*(x-3/2)*rr
 
 theorem quotient_formula (h : x ∈ domain) :
     curve x=x^3/((x-3/2)*(3-x)) := by
@@ -36,7 +37,7 @@ private theorem derivatives (h : x ∈ domain) :
   constructor
   · convert (t.sub_const (3/2)).inv (sub_pos.mpr h.1).ne' using 1
     · funext u; simp [low]
-    · simp [low,div_pow]
+    · simp [low,div_eq_mul_inv]
   · convert (t.const_sub 3).inv (sub_pos.mpr h.2).ne' using 1
     · funext u; simp [high]
     · simp [high,div_pow]
@@ -62,7 +63,7 @@ theorem curvature (h : x ∈ domain) :
   rw [eq.deriv_eq,a.deriv]
   constructor
   · unfold second low high
-    simp only [div_eq_mul_inv,mul_inv_rev,inv_pow]
+    simp only [div_eq_mul_inv,← inv_pow]
     ring
   · linarith only [second_gt_eighteen (curve_point h) (curve_point h) (curve_point h)]
 
@@ -80,12 +81,16 @@ theorem repeated_secants (hx : x ∈ domain) (hy : y ∈ domain) (hz : z ∈ dom
   have t := curve_point hz
   refine ⟨?_,second_gt_eighteen l r t,second_gt_value l r t,?_⟩
   · unfold second low high
-    fun_prop (disch := first | exact (sub_pos.mpr hx.1).ne' | exact (sub_pos.mpr hx.2).ne'
-      | exact (sub_pos.mpr hy.1).ne' | exact (sub_pos.mpr hy.2).ne'
-      | exact (sub_pos.mpr hz.1).ne' | exact (sub_pos.mpr hz.2).ne')
+    have x₁ := (sub_pos.mpr hx.1).ne'
+    have x₂ := (sub_pos.mpr hx.2).ne'
+    have y₁ := (sub_pos.mpr hy.1).ne'
+    have y₂ := (sub_pos.mpr hy.2).ne'
+    have z₁ := (sub_pos.mpr hz.1).ne'
+    have z₂ := (sub_pos.mpr hz.2).ne'
+    fun_prop (disch := assumption)
   · rw [(curvature hx).1]
     unfold second low high
-    simp only [div_eq_mul_inv,mul_inv_rev,inv_pow]
+    simp only [div_eq_mul_inv,← inv_pow]
     ring
 
 theorem adjacent_secants (hx : x ∈ domain) (hy : y ∈ domain) (hz : z ∈ domain)
