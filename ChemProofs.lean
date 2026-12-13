@@ -1,3 +1,4 @@
+import ChemProofs.CPETraceRecovery
 import ChemProofs.CPESignal
 import ChemProofs.CPEMeasured
 import ChemProofs.CPEComponents
@@ -35,3 +36,9 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Signal.branch_law
 #print axioms ChemProofs.CPERecovery.Model.Signal.faithful
 #print axioms ChemProofs.CPERecovery.Model.Signal.cancel_den
+#print axioms ChemProofs.CPERecovery.Model.Network.terminal
+#print axioms ChemProofs.CPERecovery.Model.Network.impulse_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.all_inputs_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.trace_iff
+#print axioms ChemProofs.CPERecovery.Model.Network.recover_nine
+#print axioms ChemProofs.CPERecovery.Model.Network.count_traces

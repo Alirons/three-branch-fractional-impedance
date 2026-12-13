@@ -130,8 +130,10 @@ theorem parts_iff : I.parts s = J.parts s ↔
     · rw [h,add_comm ({J.A s} : Multiset Branch) {J.B s}] at pair
       have eq : I.B s = J.A s := by simpa using add_left_cancel pair
       exact Or.inr ⟨leg_injective s h, leg_injective s eq⟩
-  · rintro ⟨hd,⟨ha,hb⟩|⟨ha,hb⟩⟩ <;>
-      (simp only [parts,bag,A,B,D,hd,ha,hb]; ac_rfl)
+  · rintro ⟨hd,⟨ha,hb⟩|⟨ha,hb⟩⟩
+    · simp only [parts,bag,A,B,D,hd,ha,hb]
+    · simp only [parts,bag,A,B,D,hd,ha,hb]
+      ac_rfl
 
 theorem equivalent_iff : I.Equivalent J ↔ I.d = J.d ∧ I.parts s = J.parts s := by
   rw [parts_iff]; rfl
