@@ -1,3 +1,4 @@
+import ChemProofs.CPEQuantifiedPoles
 import ChemProofs.CPEPhysicalCancellation
 import ChemProofs.CPEPrescribedCircuit
 import ChemProofs.CPESharedComplexLimits
@@ -490,3 +491,5 @@ run_cmd do
 
 #print axioms ChemProofs.CPERecovery.Model.Network.cancellation_witness
 #print axioms ChemProofs.CPERecovery.Model.Network.three_of_labels
+#print axioms ChemProofs.CPERecovery.PoleLimits.octic_either_zero
+#print axioms ChemProofs.CPERecovery.PoleLimits.incidence_root_bound

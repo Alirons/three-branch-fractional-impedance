@@ -17,9 +17,9 @@ When the reduced denominator has degree nine, the complete impedance uniquely de
 
 The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. The following statement applies to the **extended proofs on this branch** for the unchanged v1 manuscript.
 
-**All mathematical claims in this paper have been formally verified end to end in Lean 4.**
+**The main results, including the sharp global bound of two realizations under the pairwise-distinct-denominator assumption, have been formally verified end to end in Lean 4.**
 
-This covers the authors’ mathematical claims about the stated models, including the proofs in the appendices, the continuous-frequency comparison and the numerical bounds printed in the text, tables and figure captions. The [manuscript claim index](VERIFICATION.md#manuscript-claim-index) links the source passages to the formal statements and pins the manuscript by digest. Statements attributed to prior literature, physical interpretation, floating-point software and plot rendering lie outside this claim. The correspondence between prose and formal statements is a mathematical judgment open to inspection.
+The extended proofs also cover the continuous-frequency comparison, analytic estimates and numerical bounds. The scope of each supporting statement is being reviewed against the manuscript. The [manuscript claim index](VERIFICATION.md#manuscript-claim-index) links the source passages to the formal statements and pins the manuscript by digest. Statements attributed to prior literature, physical interpretation, floating-point software and plot rendering lie outside this claim. The correspondence between prose and formal statements is a mathematical judgment open to inspection.
 
 For a single circuit, [the weight test](ChemProofs/CPEPrescribedCircuit.lean) uses the original components and root allocation to decide whether an inequivalent realization exists. The [cancellation witness](ChemProofs/CPEPhysicalCancellation.lean) gives two exhaustive physical realizations sharing the same reduced observation, one with a cancelled simple pole.
 
