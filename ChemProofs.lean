@@ -1,3 +1,4 @@
+import ChemProofs.CPESignal
 import ChemProofs.CPEMeasured
 import ChemProofs.CPEComponents
 import ChemProofs.CPECoprimeIdentification
@@ -31,3 +32,6 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.pure_unique
 #print axioms ChemProofs.CPERecovery.Model.Network.at_most_two
 #print axioms ChemProofs.CPERecovery.Model.Network.attained_shared
+#print axioms ChemProofs.CPERecovery.Model.Signal.branch_law
+#print axioms ChemProofs.CPERecovery.Model.Signal.faithful
+#print axioms ChemProofs.CPERecovery.Model.Signal.cancel_den
