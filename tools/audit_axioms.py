@@ -3,6 +3,11 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from .audit_claims import audit_claims
+else:
+    from audit_claims import audit_claims
+
 ROOT = Path(__file__).resolve().parents[1]
 ENTRY = ROOT / "ChemProofs.lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -38,7 +43,8 @@ def declarations():
     if missing := internal - set(expected):
         sys.exit(f"Module reports missing from the entry point: {sorted(missing)}")
     guide = (ROOT / "VERIFICATION.md").read_text(encoding="utf-8")
-    links = set(re.findall(r"\]\((ChemProofs/[\w/]+\.lean)\)", guide))
+    audit_claims(guide, set(expected))
+    links = set(re.findall(r"\]\((ChemProofs/[\w/]+\.lean)(?:#L\d+)?\)", guide))
     if not links:
         sys.exit("No Lean source links found in the verification guide.")
     if broken := links - {p.relative_to(ROOT).as_posix() for p in files.values()}:
