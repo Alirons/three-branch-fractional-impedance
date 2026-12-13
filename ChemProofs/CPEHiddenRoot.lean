@@ -109,8 +109,8 @@ private theorem residual_cases {U V : Branch} {p q n m x y : ℝ} {L : ℝ[X]}
     have ay := congrArg (fun F : ℝ[X] => F.eval (-y)) eq
     simp only [lin,eval_mul,eval_sub,eval_add,eval_C,eval_X,sub_self,mul_zero,
       zero_mul,add_zero,zero_add] at ax ay
-    have a := (mul_eq_zero.mp ax.symm).resolve_right (by linarith : -x - -y ≠ 0)
-    have b := (mul_eq_zero.mp ay.symm).resolve_right (by linarith : -y - -x ≠ 0)
+    have a := (mul_eq_zero.mp ax.symm).resolve_right (fun z => e (by linarith))
+    have b := (mul_eq_zero.mp ay.symm).resolve_right (fun z => e (by linarith))
     have h₁ := (mul_eq_zero.mp a).resolve_left (mul_ne_zero wu.ne' (by linarith : -x-q≠0))
     have h₂ := (mul_eq_zero.mp b).resolve_left (mul_ne_zero wv.ne' (by linarith : -y-p≠0))
     exact ⟨by linarith,by linarith⟩

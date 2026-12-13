@@ -1,3 +1,4 @@
+import ChemProofs.CPECancellationRecovery
 import ChemProofs.CPEWeightChange
 import ChemProofs.CPEHiddenRoot
 import ChemProofs.CPECommonWeights
@@ -77,3 +78,5 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CPERecovery.Model.Network.doubled
 #print axioms ChemProofs.CPERecovery.Hidden.forced_shared
 #print axioms ChemProofs.CPERecovery.Hidden.shared_exists
+#print axioms ChemProofs.CPERecovery.Model.Network.match_positive
+#print axioms ChemProofs.CPERecovery.Model.Network.cancellation_iff

@@ -111,10 +111,10 @@ theorem doubled {d : ℝ} (hd : 0<d) (e : Octic.CircuitPair) :
     pr.ne (qp.trans pr).ne (by rw [md]; exact e.pureRoot)
     (by rw [ma]; exact e.splitA) (by rw [mv]; exact e.splitV) bad
   obtain ⟨N,Q,o⟩ := Octic.reduced_degree e d
-  have rec : Record d e.A e.V nominalD N Q := ⟨o.1,o.2.1,o.2.2.1,o.2.2.2⟩
+  have recordK : Record d e.A e.V nominalD N Q := ⟨o.1,o.2.1,o.2.2.1,o.2.2.2⟩
   refine ⟨K,L,M,N,N',Q,k,m,ka,kv,kd,ma,mv,md,?_,?_,same,ne,uniq⟩
-  · rw [record_iff,k,ka,kv,kd]; exact rec
-  · rw [product_eq rec e.splitA e.splitV,← md]
+  · rw [record_iff,k,ka,kv,kd]; exact recordK
+  · rw [product_eq recordK e.splitA e.splitV,← md]
     exact obs'
 
 end

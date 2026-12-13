@@ -56,7 +56,7 @@ jobs:
           key: circuit-proofs-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'ChemProofs.lean', 'ChemProofs/*.lean') }}
           restore-keys: circuit-proofs-${{ runner.os }}-
       - name: Check the transfer, weight and cancellation proofs
-        run: lake build ChemProofs.CPEWeightChange ChemProofs.CPEHiddenRoot ChemProofs.CPECommonWeights
+        run: lake build ChemProofs.CPEWeightChange ChemProofs.CPECancellationRecovery ChemProofs.CPECommonWeights
       - name: Check the shared-pole bound and the interval certificates
         run: |
           lake build ChemProofs.CPEOcticPhysicalArc
