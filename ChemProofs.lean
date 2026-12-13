@@ -1,3 +1,4 @@
+import ChemProofs.CPEHalfAlgebraicity
 import ChemProofs.CPEHalfNorm
 import ChemProofs.CPEQuantifiedPoles
 import ChemProofs.CPEPhysicalCancellation
@@ -497,3 +498,7 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.HalfNorm.test_value
 #print axioms ChemProofs.CPERecovery.HalfNorm.nonzero
 #print axioms ChemProofs.CPERecovery.HalfNorm.algebraic
+#print axioms ChemProofs.CPERecovery.Octic.half_root_algebraic
+#print axioms ChemProofs.CPERecovery.Octic.half_eliminates
+#print axioms ChemProofs.CPERecovery.Octic.Calibrated.algebraic_root
+#print axioms ChemProofs.CPERecovery.Calibration.algebraic_table
