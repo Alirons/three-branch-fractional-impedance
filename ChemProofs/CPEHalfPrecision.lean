@@ -44,7 +44,7 @@ theorem locate {x : ℝ} (h : x ∈ Set.Icc Octic.left Octic.right) (hz : Octic.
   have low : atReal (1/2) (coord xs.lo) .residual < 0 :=
     negative (at_point xs.lo (by decide +kernel)).1 (by decide +kernel)
   have high : 0 < atReal (1/2) (coord xs.hi) .residual :=
-    positive_jet (at_point xs.hi) (by decide +kernel)
+    positive_jet (f:=fun _ => atReal (1/2) (coord xs.hi) .residual) (t:=0) (at_point xs.hi) (by decide +kernel)
   let F := continuation .residual (1/2)
   have vert (u) (hu : u ∈ offsetInterval) : 0 < deriv F u :=
     certifiedEnclosure.graph.vertical _ admissible u hu
@@ -91,9 +91,9 @@ variable {e : Octic.CircuitPair}
 theorem enclose (h : Octic.Calibrated e) : Box e := by
   have hx := locate h.band h.zero
   have m := agree h.band
-  have enc (q : Quantity) : (fine q).Bounds (fun _ => atReal (1/2) e.U.a q) 0 := by
+  have enc (reg : Quantity) : (fine reg).Bounds (fun _ => atReal (1/2) e.U.a reg) 0 := by
     rw [← half_val]
-    exact analytic_enclosure (fixed_bound half 0) (constant_bound hx 0) q
+    exact analytic_enclosure (fixed_bound half 0) (constant_bound hx 0) reg
   refine ⟨hx,?_,?_,?_,?_,?_,?_,?_⟩
   · rw [h.cp]
     exact widen (m.p.symm ▸ (enc .p (by decide +kernel)).1 : (fine .p).val.Holds (Pencil.p (1/2) e.U.a))

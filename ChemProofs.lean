@@ -1,3 +1,4 @@
+import ChemProofs.CPETableRounding
 import ChemProofs.CPEHalfPrecision
 import ChemProofs.CPESharedSeven
 import ChemProofs.CPECancellationRecovery
@@ -211,3 +212,6 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.Calibration.locate
 #print axioms ChemProofs.CPERecovery.Calibration.enclose
+
+#print axioms ChemProofs.CPERecovery.Calibration.table
+#print axioms ChemProofs.CPERecovery.Calibration.components
