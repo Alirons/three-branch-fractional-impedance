@@ -1,3 +1,4 @@
+import ChemProofs.CPECalibratedExamples
 import Lean.Util.CollectAxioms
 import ChemProofs.CPESevenBounds
 import ChemProofs.CPESharedLimits
@@ -308,3 +309,6 @@ run_cmd do
 
 -- Strict numerical bounds for the Section 6 example
 #print axioms ChemProofs.CPERecovery.Model.Network.Seven.labels
+
+#print axioms ChemProofs.CPERecovery.Calibration.separation
+#print axioms ChemProofs.CPERecovery.Calibration.common_witness

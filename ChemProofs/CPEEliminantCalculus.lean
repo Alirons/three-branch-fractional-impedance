@@ -17,6 +17,7 @@ theorem deriv_J (a d : ℝ) : HasDerivAt (J a) (3-a-2*d) d := by
   have h := (((((t.const_add a).const_mul 3).sub_const 2).sub_const (a^2)).sub
     (t.const_mul a)).sub (t.pow 2)
   convert h using 1
+  · rfl
   ring
 
 theorem deriv_S {a d : ℝ} (ha : 0<a ∧ a<1) (hd : 0<d ∧ d<1) :
@@ -27,7 +28,8 @@ theorem deriv_S {a d : ℝ} (ha : 0<a ∧ a<1) (hd : 0<d ∧ d<1) :
   have nz : 0<3*d*(1-d) := mul_pos (mul_pos (by norm_num) hd.1) (sub_pos.mpr hd.2)
   have h : HasDerivAt (S a) ((2-a)^2*((1-a)*(1-d)^2+a*d^2)/(3*d^2*(1-d)^2)) d := by
     convert ((deriv_J a d).const_mul (2-a)).div den nz.ne' using 1
-    unfold J
+    · rfl
+    simp only [J,Pi.mul_apply]
     field_simp [hd.1.ne',(sub_pos.mpr hd.2).ne']
     ring
   refine ⟨h,?_⟩
@@ -42,6 +44,7 @@ theorem deriv_Z (a d : ℝ) : HasDerivAt (Z a)
     ((-J a d+(2-d)*(3-a-2*d))/(3*a*(1-a))) d := by
   have t : HasDerivAt (fun x : ℝ => x) 1 d := hasDerivAt_id' d
   convert ((t.const_sub 2).mul (deriv_J a d)).div_const (3*a*(1-a)) using 1
+  · rfl
   ring
 
 theorem curvature_Z {a d : ℝ} (ha : 0<a ∧ a<1) (hd : d<1) :
