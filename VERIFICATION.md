@@ -1,8 +1,8 @@
 # Verifying the single-interval results
 
-The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the original proofs and manuscript. This branch extends the formalization. The PDF, title, figures and manuscript source still correspond to v1.
+The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the original proofs and manuscript. This branch pairs the revised manuscript with the [Lean proof snapshot](https://github.com/Alirons/three-branch-fractional-impedance/tree/2c0c7a9a8e0d84612a5e4b34e00d8bcaf7d27f60) for the single-interval results. The title now states the sampling restriction explicitly. The model, results, figures and data are unchanged.
 
-The [manuscript claim index](#manuscript-claim-index) links each part of the v1 text to its proof declarations, including intermediate formulas and printed rounding intervals.
+The [manuscript claim index](#manuscript-claim-index) links each mathematical passage in the revised text to its proof declarations, including intermediate formulas and printed rounding intervals.
 
 ## What enters the proof
 
@@ -130,9 +130,9 @@ The [source audit](tools/audit_claims.py) checks the manuscript digest after LF 
 
 The [statement review](CLAIMS.md) splits the mathematical passages into assertions and calculations. The checker compares the exact sets of reviewed links at each passage. Replacing them with another valid theorem, or dropping an item such as the half-order algebraicity argument, fails the audit. Run `python -B -m unittest tools.test_claim_review` to exercise these negative controls.
 
-Review SHA-256 (LF) `e720bb73b49845a61d2484dc27da587d4a0b88fda856852f89102215e08ffc0e`
+Review SHA-256 (LF) `fbc0f3e03cecf42df9df53c81974845659028fbc6917391ea861182a4153764d`
 
-Manuscript SHA-256 (LF) `9c3a5456fbb18e24b138eb3c0caa0a6fd9736ea3d5c6626f2bbeb948e4bf2ff1`
+Manuscript SHA-256 (LF) `0b7a7af7c622bf0872b76efe436795360b2d392a7d5a69ee1991dc3e3c854aec`
 
 <!-- claim-index-start -->
 
@@ -156,7 +156,7 @@ Manuscript SHA-256 (LF) `9c3a5456fbb18e24b138eb3c0caa0a6fd9736ea3d5c6626f2bbeb94
 | [55–57](manuscript/manuscript.tex#L55-L57) | Figure 1. Positive components, fixed topology and the equivalence under relabelling. | [`equivalent_iff`](ChemProofs/CPEComponents.lean#L138), [`parts_iff`](ChemProofs/CPEComponents.lean#L106), [`realize`](ChemProofs/CPEComponents.lean#L141) |
 | [59–66](manuscript/manuscript.tex#L59-L66) | Discrete zero-state update, memory coefficients, terminal output and causality. | [`update`](ChemProofs/CPESignal.lean#L33), [`voltage_init`](ChemProofs/CPESignal.lean#L30), [`cubic`](ChemProofs/CPESignal.lean#L76), [`terminal`](ChemProofs/CPETraceRecovery.lean#L25), [`output_causal`](ChemProofs/CPETraceRecovery.lean#L18) |
 | [67–75](manuscript/manuscript.tex#L67-L75) | Forward shift gives the branch transfer equation and the full transfer. The impulse determines the polynomial identity. | [`branch_law`](ChemProofs/CPESignal.lean#L85), [`faithful`](ChemProofs/CPESignal.lean#L104), [`cancel_den`](ChemProofs/CPESignal.lean#L132), [`Network.transfer`](ChemProofs/CPEMeasured.lean#L47), [`impulse_iff`](ChemProofs/CPETraceRecovery.lean#L57) |
-| [77](manuscript/manuscript.tex#L77) | Physical inverse for Q and R. Equality of rational records and the complete zero-state experiment. | [`recover_Q`](ChemProofs/CPEComponents.lean#L49), [`recover_R`](ChemProofs/CPEComponents.lean#L54), [`leg_injective`](ChemProofs/CPEComponents.lean#L67), [`pure_injective`](ChemProofs/CPEComponents.lean#L64), [`record_equivalence`](ChemProofs/CPECanonical.lean#L43), [`all_inputs_iff`](ChemProofs/CPETraceRecovery.lean#L66) |
+| [77](manuscript/manuscript.tex#L77) | The zero-state law, impulse response and unique reduced rational record give equivalent observations. Physical recovery of Q and R. | [`recover_Q`](ChemProofs/CPEComponents.lean#L49), [`recover_R`](ChemProofs/CPEComponents.lean#L54), [`leg_injective`](ChemProofs/CPEComponents.lean#L67), [`pure_injective`](ChemProofs/CPEComponents.lean#L64), [`record_equivalence`](ChemProofs/CPECanonical.lean#L43), [`all_inputs_iff`](ChemProofs/CPETraceRecovery.lean#L66), [`impulse_iff`](ChemProofs/CPETraceRecovery.lean#L57), [`canonical`](ChemProofs/CPECanonical.lean#L28) |
 | [79](manuscript/manuscript.tex#L79) | Baseline at zero and infinity, unchanged reduced denominator, a simple positive root and the pure conjugate pair. | [`at_zero`](ChemProofs/CPENyquistLaw.lean#L103), [`infinity`](ChemProofs/CPENyquistLaw.lean#L107), [`strip`](ChemProofs/CPEMeasured.lean#L56), [`restore`](ChemProofs/CPEMeasured.lean#L78), [`bottom_zero`](ChemProofs/CPEMeasured.lean#L30), [`increasing_quotient`](ChemProofs/CPEBranchLaws.lean#L17), [`positive_simple`](ChemProofs/CPEBranchLaws.lean#L37), [`pure_discriminant`](ChemProofs/CPEBranchLaws.lean#L54), [`pure_negative`](ChemProofs/CPECancellationAmbiguity.lean#L73), [`pure_pair`](ChemProofs/CPEComplexRecovery.lean#L52) |
 | [81–85](manuscript/manuscript.tex#L81-L85) | Arbitrary common memory indexed by T = n + 2, common polynomial and branch denominators. | [`lag_pos`](ChemProofs/CommonOrderCPE.lean#L28), [`branch_zero`](ChemProofs/CommonOrderCPE.lean#L58), [`uniform_record`](ChemProofs/CPECommonWeights.lean#L103), [`base_action`](ChemProofs/CPEFiniteMemory.lean#L17), [`memory_equation`](ChemProofs/CPEFiniteMemory.lean#L32), [`summed_record`](ChemProofs/CPEFiniteMemory.lean#L56), [`base_sum`](ChemProofs/CPEPolynomialDetails.lean#L17) |
 | [86–90](manuscript/manuscript.tex#L86-L90) | First two nonconstant Taylor coefficients at zero and the ratio recovering the order. | [`base_zero`](ChemProofs/CommonOrderCPE.lean#L45), [`base_slope`](ChemProofs/CommonOrderCPE.lean#L48), [`delay_zero`](ChemProofs/CommonOrderCPE.lean#L52), [`delay_slope`](ChemProofs/CommonOrderCPE.lean#L53), [`record_jet`](ChemProofs/CPECommonJet.lean#L64), [`ratio`](ChemProofs/CPECommonJet.lean#L82), [`CommonOrderCPE.recover_order`](ChemProofs/CPECommonJet.lean#L100) |
@@ -243,7 +243,7 @@ Manuscript SHA-256 (LF) `9c3a5456fbb18e24b138eb3c0caa0a6fd9736ea3d5c6626f2bbeb94
 | [385](manuscript/manuscript.tex#L385) | Finite logistic density identifiability in this parameter range, recovery of R, and coincident pairs. | [`density_weight`](ChemProofs/CPEDensity.lean#L98), [`density_identifies`](ChemProofs/CPEDensity.lean#L90), [`key_iff`](ChemProofs/CPELogistic.lean#L27), [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90), [`Spectrum.identify`](ChemProofs/CPEContinuous.lean#L129), [`coincident_iff`](ChemProofs/CPEDensity.lean#L107) |
 | [387](manuscript/manuscript.tex#L387) | Full continuous comparison and the two discrete arc projections. The experimental and bibliographic discussion is context. | [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90), [`physical_arcs`](ChemProofs/CPEPhysicalArcs.lean#L105), [`prescribed_I`](ChemProofs/CPEExchangeDetails.lean#L76), [`prescribed_II`](ChemProofs/CPEExchangeDetails.lean#L96) |
 | [389–391](manuscript/manuscript.tex#L389-L391) | Conclusions. The recovery and counting results with the relevant parameter restrictions. | [`recover_nine`](ChemProofs/CPETraceRecovery.lean#L113), [`octic_iff`](ChemProofs/CPEEndToEnd.lean#L65), [`physical_arcs`](ChemProofs/CPEPhysicalArcs.lean#L105), [`prescribed_I`](ChemProofs/CPEExchangeDetails.lean#L76), [`prescribed_II`](ChemProofs/CPEExchangeDetails.lean#L96), [`global_optimum`](ChemProofs/CPEGlobalOptimum.lean#L21), [`continuum`](ChemProofs/CPEPhysicalExamples.lean#L32), [`prescribed_circuit_iff`](ChemProofs/CPEPrescribedCircuit.lean#L61), [`observed_exponents_analytic`](ChemProofs/CPEOcticPhysicalArc.lean#L88), [`inverse_projection_analytic`](ChemProofs/CPEOcticPhysicalArc.lean#L117) |
-| [393–404](manuscript/manuscript.tex#L393-L404) | Data availability, release information, computational provenance, AI disclosure and appendix commands. | Context |
+| [393–404](manuscript/manuscript.tex#L393-L404) | Scope of Lean verification, links to proof sources and data, computational provenance, AI disclosure and appendix commands. | Context |
 
 ### Appendix A
 

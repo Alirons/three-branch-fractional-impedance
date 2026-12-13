@@ -1,4 +1,4 @@
-# Structural identifiability of a three-branch fractional impedance model with Grünwald–Letnikov memory index two
+# Structural identifiability at a single sampling interval for a three-branch fractional impedance model with Grünwald–Letnikov memory index two
 
 Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng. Correspondence: [chengxuequn@ustb.edu.cn](mailto:chengxuequn@ustb.edu.cn).
 
@@ -15,7 +15,7 @@ When the reduced denominator has degree nine, the complete impedance uniquely de
 
 ## Lean verification from the physical model
 
-The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. The following statement applies to the **extended proofs on this branch** for the unchanged v1 manuscript.
+The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. This branch contains the revised manuscript and the complete Lean development. Its mathematical proofs are unchanged from the [verified proof snapshot](https://github.com/Alirons/three-branch-fractional-impedance/tree/2c0c7a9a8e0d84612a5e4b34e00d8bcaf7d27f60).
 
 **All mathematical claims in this paper have been formally verified end to end in Lean 4.**
 

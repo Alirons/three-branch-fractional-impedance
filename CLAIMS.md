@@ -1,6 +1,6 @@
 # Mathematical claims and their Lean proofs
 
-This review refers to the [unchanged manuscript](manuscript/manuscript.tex) pinned in [the verification guide](VERIFICATION.md#manuscript-claim-index). Each row identifies one assertion or a closely related calculation, under the hypotheses of the linked passage. The number before the dot is the first source line of that passage. Open a proof link to inspect the statement and the local intermediate equalities in its proof. Repeated claims in the abstract and conclusions point back to the same results.
+This review refers to the [revised manuscript](manuscript/manuscript.tex) pinned in [the verification guide](VERIFICATION.md#manuscript-claim-index). Each row identifies one assertion or a closely related calculation, under the hypotheses of the linked passage. The number before the dot is the first source line of that passage. Open a proof link to inspect the statement and the local intermediate equalities in its proof. Repeated claims in the abstract and conclusions point back to the same results.
 
 The physical equivalence relation permits swapping the two resistive branches. Distinct branch denominators are required for the global bound. Distinct positive poles are required for the degree-eight allocation theorem. The general common-order comparison uses memory index T = n + 2. The continuous-frequency argument concerns the entire ideal spectrum. The discrete input-output law is expressed by polynomial actions on zero-state traces.
 
@@ -43,9 +43,10 @@ The [audit](tools/audit_claims.py) requires the reviewed proof names at each pas
 | [67.2](manuscript/manuscript.tex#L67) | The impulse detects polynomial equality and the causal equation admits cancellation | [`faithful`](ChemProofs/CPESignal.lean#L104), [`cancel_den`](ChemProofs/CPESignal.lean#L132) |
 | [67.3](manuscript/manuscript.tex#L67) | The measured transfer is the baseline plus the three fractions | [`Network.transfer`](ChemProofs/CPEMeasured.lean#L47) |
 | [67.4](manuscript/manuscript.tex#L67) | Equality of records is detected by the impulse | [`impulse_iff`](ChemProofs/CPETraceRecovery.lean#L57) |
-| [77.1](manuscript/manuscript.tex#L77) | The model uses the whole input-output law and the same rational record | [`record_equivalence`](ChemProofs/CPECanonical.lean#L43), [`all_inputs_iff`](ChemProofs/CPETraceRecovery.lean#L66) |
+| [77.1](manuscript/manuscript.tex#L77) | Equality of rational impedances, equality of outputs for all causal inputs and equality of complete impulse responses are equivalent | [`record_equivalence`](ChemProofs/CPECanonical.lean#L43), [`all_inputs_iff`](ChemProofs/CPETraceRecovery.lean#L66), [`impulse_iff`](ChemProofs/CPETraceRecovery.lean#L57) |
 | [77.2](manuscript/manuscript.tex#L77) | The inverse formulas recover the CPE coefficient and resistance | [`recover_Q`](ChemProofs/CPEComponents.lean#L49), [`recover_R`](ChemProofs/CPEComponents.lean#L54) |
 | [77.3](manuscript/manuscript.tex#L77) | The component recovery is injective on either branch type | [`leg_injective`](ChemProofs/CPEComponents.lean#L67), [`pure_injective`](ChemProofs/CPEComponents.lean#L64) |
+| [77.4](manuscript/manuscript.tex#L77) | The impulse response determines a unique reduced fraction with monic denominator | [`canonical`](ChemProofs/CPECanonical.lean#L28) |
 | [79.1](manuscript/manuscript.tex#L79) | The baseline is the value at zero and the limit at infinity | [`at_zero`](ChemProofs/CPENyquistLaw.lean#L103), [`infinity`](ChemProofs/CPENyquistLaw.lean#L107) |
 | [79.2](manuscript/manuscript.tex#L79) | The product denominator is nonzero at zero | [`bottom_zero`](ChemProofs/CPEMeasured.lean#L30) |
 | [79.3](manuscript/manuscript.tex#L79) | Removing and restoring the baseline and squared shift preserves the reduced denominator | [`strip`](ChemProofs/CPEMeasured.lean#L56), [`restore`](ChemProofs/CPEMeasured.lean#L78) |
@@ -273,7 +274,7 @@ The [audit](tools/audit_claims.py) requires the reviewed proof names at each pas
 | [379.1](manuscript/manuscript.tex#L379) | The log transformation and resistance proportions give the printed survival mixture | [`t_eq`](ChemProofs/CPELogistic.lean#L21), [`normalized_eq`](ChemProofs/CPELogistic.lean#L48) |
 | [379.2](manuscript/manuscript.tex#L379) | The negative derivative gives the printed logistic density mixture | [`survival_deriv`](ChemProofs/CPELogistic.lean#L58), [`logistic_comparison`](ChemProofs/CPELogistic.lean#L69) |
 | [385.1](manuscript/manuscript.tex#L385) | Logistic locations and scales correspond to the physical keys | [`key_iff`](ChemProofs/CPELogistic.lean#L27) |
-| [385.2](manuscript/manuscript.tex#L385) | The two-term density mixture determines weights at distinct keys | [`density_identifies`](ChemProofs/CPEDensity.lean#L90) |
+| [385.2](manuscript/manuscript.tex#L385) | The Lean proof identifies the total weight at each distinct location and scale directly from the density mixture | [`density_identifies`](ChemProofs/CPEDensity.lean#L90) |
 | [385.3](manuscript/manuscript.tex#L385) | Scaling by total resistance recovers each isolated resistance or the combined resistance at a shared key | [`density_weight`](ChemProofs/CPEDensity.lean#L98), [`Spectrum.identify`](ChemProofs/CPEContinuous.lean#L129) |
 | [385.4](manuscript/manuscript.tex#L385) | The continuous spectra agree exactly under the stated identification, adding weights at coincident keys | [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90), [`coincident_iff`](ChemProofs/CPEDensity.lean#L107) |
 | [387.1](manuscript/manuscript.tex#L387) | The comparison requires equality of the full continuous spectra | [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90) |
