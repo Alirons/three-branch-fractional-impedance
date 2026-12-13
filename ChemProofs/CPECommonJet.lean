@@ -86,7 +86,7 @@ theorem ratio {a : ℝ} (lo : 0<a) (hi : a<1) (n : ℕ) {L : Rows} (m : 0<mass L
   have hp := (lag_pos lo hi (n+1)).ne'
   calc
     _ = lag a (n+2) / lag a (n+1) := by field_simp [m.ne']
-    _ = _ := by rw [lag a (n+2),Nat.cast_add,Nat.cast_one]; field_simp; ring
+    _ = _ := by rw [lag,Nat.cast_add,Nat.cast_one]; field_simp; ring
 
 theorem feedthrough {d a : ℝ} (lo : 0<a) (hi : a<1) (n : ℕ) (L : Rows) :
     At (evalRingHom (0:ℝ)) (record d a n L) d := by

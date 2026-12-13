@@ -1,3 +1,5 @@
+import ChemProofs.CPECommonWeights
+import ChemProofs.CPEPhysicalExamples
 import ChemProofs.CPECommonJet
 import ChemProofs.CPERepeatedPole
 import ChemProofs.CPEPhysicalArcs
@@ -63,3 +65,9 @@ import ChemProofs.CPESharedPositiveSharp
 #print axioms ChemProofs.CommonOrderCPE.record_jet
 #print axioms ChemProofs.CommonOrderCPE.ratio
 #print axioms ChemProofs.CommonOrderCPE.recover_order
+#print axioms ChemProofs.CommonOrderCPE.identifiable
+#print axioms ChemProofs.CPERecovery.Model.Network.uniform_identifiable
+#print axioms ChemProofs.CPERecovery.Model.Network.octic_attained
+#print axioms ChemProofs.CPERecovery.Model.Network.trace_sharp
+#print axioms ChemProofs.CPERecovery.Model.Network.continuum
+#print axioms ChemProofs.CPERecovery.Model.Network.cancelled_unique
