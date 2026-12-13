@@ -21,7 +21,6 @@ theorem g_eq (I : RealPair p p) {z : ℝ} (hz : z ≠ p) :
   have nz := sub_ne_zero.mpr hz
   simp only [basic,div_eq_mul_inv,mul_inv_rev]
   field_simp
-  <;> ring
 
 theorem at_infinity (I : RealPair p p) :
     Tendsto (fun z => z^2*G I z) atTop (𝓝 (I.A.branch.b+I.B.branch.b)) := by
@@ -35,7 +34,6 @@ theorem at_infinity (I : RealPair p p) :
     rw [inv_one] at inv
     apply inv.congr'
     filter_upwards [eventually_gt_atTop 0] with z hz
-    change ((1+x*z⁻¹)*(1+y*z⁻¹))⁻¹ = z^2*basic x y z
     rw [show 1+x*z⁻¹=(z+x)/z by field_simp,
         show 1+y*z⁻¹=(z+y)/z by field_simp]
     simp only [basic,div_eq_mul_inv,mul_inv_rev,inv_inv]
@@ -52,11 +50,11 @@ private theorem quotient (m x : ℝ) :
     Tendsto (fun z : ℝ => (z+m)/(z+x)) (𝓝[≠] (-m)) (𝓝 (if x=m then 1 else 0)) := by
   by_cases eq : x=m
   · subst x
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     apply tendsto_const_nhds.congr'
     filter_upwards [self_mem_nhdsWithin] with z hz
     exact (div_self (show z+m≠0 from fun h => hz (eq_neg_of_add_eq_zero_left h))).symm
-  · rw [if_neg eq]
+  · rw [ite_eq_right eq]
     have nz : -m+x ≠ 0 := by intro h; apply eq; linarith
     have c : ContinuousAt (fun z : ℝ => (z+m)/(z+x)) (-m) := by fun_prop (disch:=assumption)
     have t := c.tendsto.mono_left (nhdsWithin_le_nhds (s:={-m}ᶜ))
@@ -81,7 +79,7 @@ theorem unit_limit (S : Split p) (d : Bool) (v : d=false → ¬(S.x=m ∧ S.y=m)
   · simp only [Bool.false_eq_true,↓reduceIte,pow_one]
     by_cases y : S.y=m
     · have x : S.x≠m := fun h => v rfl ⟨h,y⟩
-      simpa only [mark,x,y,if_pos,if_neg,Bool.false_eq_true,basic,mul_comm,↓reduceIte]
+      simpa only [mark,x,y,ite_eq_left,ite_eq_right,Bool.false_eq_true,basic,mul_comm,↓reduceIte]
         using simple m S.y S.x x
     · by_cases x : S.x=m <;> simpa [mark,x,y] using simple m S.x S.y y
   · have t := (quotient m S.x).mul (quotient m S.y)
@@ -91,7 +89,7 @@ theorem unit_limit (S : Split p) (d : Bool) (v : d=false → ¬(S.x=m ∧ S.y=m)
     apply t.congr'
     filter_upwards with z
     simp [basic,div_eq_mul_inv]
-    <;> ring
+    ring
 
 theorem nearest (I : RealPair p p) (d : Bool)
     (va : d=false → ¬(I.A.x=m ∧ I.A.y=m)) (vb : d=false → ¬(I.B.x=m ∧ I.B.y=m))

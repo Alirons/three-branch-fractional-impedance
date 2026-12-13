@@ -2,7 +2,7 @@ module
 
 public import ChemProofs.CPEOwnExponents
 public import Mathlib.Analysis.Calculus.Deriv.Inv
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic.FieldSimp
 
@@ -12,7 +12,7 @@ namespace ChemProofs.CPERecovery.Octic.Observation.Own
 noncomputable section
 
 theorem deriv_J (a d : ℝ) : HasDerivAt (J a) (3-a-2*d) d := by
-  have t := hasDerivAt_id' d
+  have t : HasDerivAt (fun x : ℝ => x) 1 d := hasDerivAt_id' d
   have h := (((((t.const_add a).const_mul 3).sub_const 2).sub_const (a^2)).sub
     (t.const_mul a)).sub (t.pow 2)
   convert h using 1
@@ -21,7 +21,7 @@ theorem deriv_J (a d : ℝ) : HasDerivAt (J a) (3-a-2*d) d := by
 theorem deriv_S {a d : ℝ} (ha : 0<a ∧ a<1) (hd : 0<d ∧ d<1) :
     HasDerivAt (S a) ((2-a)^2*((1-a)*(1-d)^2+a*d^2)/(3*d^2*(1-d)^2)) d ∧
     0<deriv (S a) d := by
-  have t := hasDerivAt_id' d
+  have t : HasDerivAt (fun x : ℝ => x) 1 d := hasDerivAt_id' d
   have den := (t.const_mul 3).mul (t.const_sub 1)
   have nz : 0<3*d*(1-d) := mul_pos (mul_pos (by norm_num) hd.1) (sub_pos.mpr hd.2)
   have h : HasDerivAt (S a) ((2-a)^2*((1-a)*(1-d)^2+a*d^2)/(3*d^2*(1-d)^2)) d := by
@@ -39,7 +39,7 @@ theorem deriv_S {a d : ℝ} (ha : 0<a ∧ a<1) (hd : 0<d ∧ d<1) :
 
 theorem deriv_Z (a d : ℝ) : HasDerivAt (Z a)
     ((-J a d+(2-d)*(3-a-2*d))/(3*a*(1-a))) d := by
-  have t := hasDerivAt_id' d
+  have t : HasDerivAt (fun x : ℝ => x) 1 d := hasDerivAt_id' d
   convert ((t.const_sub 2).mul (deriv_J a d)).div_const (3*a*(1-a)) using 1
   ring
 
@@ -54,7 +54,7 @@ theorem curvature_Z {a d : ℝ} (ha : 0<a ∧ a<1) (hd : d<1) :
   refine ⟨?_,div_neg_of_neg_of_pos (by linarith [ha.2]) den,eq,?_⟩
   · rw [show deriv (Z a)=(fun x => (-J a x+(2-x)*(3-a-2*x))/(3*a*(1-a))) from
       funext fun x => (deriv_Z a x).deriv]
-    have t := hasDerivAt_id' d
+    have t : HasDerivAt (fun x : ℝ => x) 1 d := hasDerivAt_id' d
     convert ((deriv_J a d).neg.add ((t.const_sub 2).mul ((t.const_mul 2).const_sub (3-a)))).div_const
       (3*a*(1-a)) using 1
     ring

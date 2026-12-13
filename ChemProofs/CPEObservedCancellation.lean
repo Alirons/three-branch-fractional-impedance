@@ -28,7 +28,7 @@ theorem missing_negative {N Q : ℝ[X]} {k : ℕ} (o : FitsTrace k N Q (I.output
     by_contra nz
     exact mul_ne_zero (mul_ne_zero wa.ne' (mul_ne_zero nz pure)) missing atRoot.symm
   have diff := congrArg (fun p : ℝ[X] => p.derivative.eval (-t)) eq
-  simp only [derivative_mul,derivative_add,derivative_C,eval_mul,eval_add,eval_C,eval_zero,
+  simp only [derivative_mul,derivative_add,derivative_C,eval_mul,eval_add,eval_C,
     Branch.eval_P,Branch.slope_P,za,zb,zero_mul,mul_zero,zero_add,add_zero] at diff
   have bal : (I.A s).b*(I.B s).slope (-t)+(I.B s).b*(I.A s).slope (-t)=0 := by
     apply mul_right_cancel₀ (mul_ne_zero pure missing)

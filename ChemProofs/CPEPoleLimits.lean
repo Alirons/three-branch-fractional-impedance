@@ -28,12 +28,12 @@ theorem branch_limit (B : Branch) {r : ℝ} (hr : 0<r) :
     Tendsto (fun z : ℂ => (z-r)*part B z) (𝓝[≠] (r:ℂ)) (𝓝 (contribution B r:ℂ)) := by
   unfold contribution
   by_cases hit : B.val r=0
-  · rw [if_pos hit]
+  · rw [ite_eq_left hit]
     let k := TwoRate.key B r
     let q (z : ℂ) := z^2 + (k.1:ℂ)*z + k.2
     have factor (z : ℂ) : Nyquist.den B z=(z-r)*q z := by
       rw [← polynomial,TwoRate.factor_poly B hit]
-      simp only [lin,quad,eval₂_mul,eval₂_sub,eval₂_X,eval₂_C,eval₂_add,eval₂_pow,ofRealHom_eq_coe,q,k]
+      simp only [eval₂_mul,eval₂_sub,eval₂_X,eval₂_C,eval₂_add,eval₂_pow,ofRealHom_eq_coe,q,k]
     have val : q (r:ℂ)=(remnant B r:ℂ) := by simp [q,k,remnant]
     have nz : q (r:ℂ)≠0 := by rw [val]; exact ofReal_ne_zero.mpr (remnant_pos B hr hit).ne'
     have c : ContinuousAt (fun z : ℂ => (B.b:ℂ)*z^2/q z) (r:ℂ) :=
@@ -48,7 +48,7 @@ theorem branch_limit (B : Branch) {r : ℝ} (hr : 0<r) :
     rw [part,factor]
     simp only [div_eq_mul_inv,mul_inv_rev]
     field_simp
-  · rw [if_neg hit,ofReal_zero]
+  · rw [ite_eq_right hit,ofReal_zero]
     have nz : Nyquist.den B (r:ℂ) ≠ 0 := by
       simpa only [Nyquist.den,Branch.val,ofReal_add,ofReal_sub,ofReal_mul,ofReal_pow] using
         (ofReal_ne_zero.mpr hit)
@@ -64,22 +64,23 @@ theorem positive_residue (d : ℝ) (A B D : Branch) {r : ℝ} (hr : 0<r)
     let R := contribution A r + contribution B r + contribution D r
     0<R ∧ Tendsto (fun z : ℂ => (z-r)*Nyquist.response d A B D z) (𝓝[≠] (r:ℂ)) (𝓝 (R:ℂ)) := by
   have pos (U : Branch) (w : 0<U.b) (h : U.val r=0) : 0<contribution U r := by
-    rw [contribution,if_pos h]
+    rw [contribution,ite_eq_left h]
     exact div_pos (mul_pos (sq_pos_of_pos hr) w) (remnant_pos U hr h)
   have nn (U : Branch) (w : 0<U.b) : 0≤contribution U r := by
     by_cases h : U.val r=0
     · exact (pos U w h).le
     · simp [contribution,h]
   constructor
-  · dsimp
-    rcases hit with h|h|h
+  · rcases hit with h|h|h
     · linarith [pos A a h,nn B b,nn D c]
     · linarith [nn A a,pos B b h,nn D c]
     · linarith [nn A a,nn B b,pos D c h]
   · have t : Tendsto (fun z : ℂ => (z-r)*(d:ℂ)) (𝓝[≠] (r:ℂ)) (𝓝 0) := by
       have m := (continuous_id.sub (continuous_const (y:=(r:ℂ)))).mul
         (continuous_const (y:=(d:ℂ)))
-      simpa using (m.continuousAt (x:=(r:ℂ))).tendsto.mono_left (nhdsWithin_le_nhds (s:={(r:ℂ)}ᶜ))
+      have t := (m.continuousAt (x:=(r:ℂ))).tendsto.mono_left (nhdsWithin_le_nhds (s:={(r:ℂ)}ᶜ))
+      simp at t
+      exact t
     simp only [Nyquist.response,mul_add,ofReal_add]
     have total := ((t.add (branch_limit A hr)).add (branch_limit B hr)).add (branch_limit D hr)
     rw [zero_add] at total
@@ -99,7 +100,7 @@ theorem nonrealTerm (K : ℝ × ℝ) (hk : TwoRate.nonreal K) (R : Row)
     im.ne' (by rw [eq]; rfl)
   unfold atPair incidence
   by_cases h : R.key=K
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     refine ⟨C R.branch.b,lin R.root,by rw [leval]; exact ln,?_,?_⟩
     · unfold term
       rw [R.factor,h,map_mul]
@@ -109,7 +110,7 @@ theorem nonrealTerm (K : ℝ × ℝ) (hk : TwoRate.nonreal K) (R : Row)
         _ = (emb (C R.branch.b)/(emb (lin R.root)*emb (quad K)))*(emb (lin R.root)*emb (quad K)) := by ring
         _ = _ := div_mul_cancel₀ _ (mul_ne_zero (lin_nz R.root) (emb_nz mon.ne_zero))
     · rw [leval]; simp [ev,z]
-  · rw [if_neg h,ofReal_zero,zero_div]
+  · rw [ite_eq_right h,ofReal_zero,zero_div]
     have reg : ev z R.branch.P≠0 := fun x => h ((TwoRate.complex_key K hk R.branch R.zero).mp x)
     refine ⟨quad K*C R.branch.b,R.branch.P,reg,?_,?_⟩
     · rw [map_mul,term,mul_div_assoc]
@@ -137,11 +138,11 @@ theorem nonreal_residue (A B D : Row) (hk : TwoRate.nonreal A.key)
     simp [atPair,div_im,ξ,intensity,size]
     <;> ring
   have sq (R : Row) : 0<size K R := normSq_pos.mpr (nz R)
-  have nn (R : Row) (w : 0<R.branch.b) : 0≤intensity K R := by
+  have nn (R : Row) (w : 0<R.branch.b) : 0 ≤ intensity K R := by
     apply div_nonneg _ (sq R).le
     unfold incidence
     split <;> linarith
-  have pos : 0<intensity K A := div_pos (by simpa [incidence,K] using a) (sq A)
+  have pos : 0 < intensity K A := div_pos (by simpa [incidence,K] using a) (sq A)
   have all := add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg pos (nn B b)) (nn D c)
   have atR := fun R => nonrealTerm K hk R vanish
   refine ⟨?_,?_,?_⟩

@@ -1,3 +1,4 @@
+import ChemProofs.CPESevenBounds
 import ChemProofs.CPESharedLimits
 import ChemProofs.CPEEliminantCalculus
 import ChemProofs.CPEPoleLimits
@@ -272,3 +273,5 @@ import ChemProofs.CPEWeightChange
 #print axioms ChemProofs.CPERecovery.Global.SharedPole.nearest
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.deriv_S
 #print axioms ChemProofs.CPERecovery.Octic.Observation.Own.curvature_Z
+
+#print axioms ChemProofs.CPERecovery.Model.Network.Seven.labels
