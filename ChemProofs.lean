@@ -1,3 +1,5 @@
+import ChemProofs.CPEFigureFive
+import ChemProofs.CPEFrequencyLimits
 import ChemProofs.CPETableRounding
 import ChemProofs.CPEHalfPrecision
 import ChemProofs.CPESharedSeven
@@ -215,3 +217,11 @@ import ChemProofs.CPEWeightChange
 
 #print axioms ChemProofs.CPERecovery.Calibration.table
 #print axioms ChemProofs.CPERecovery.Calibration.components
+
+#print axioms ChemProofs.CPERecovery.Calibration.figure5
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.extend_axis
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.normalized_axis
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.high
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.low
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.leading
+#print axioms ChemProofs.CPERecovery.Model.Spectrum.recover_limits

@@ -107,7 +107,7 @@ theorem components (l : Leg) :
     (l.normal unitStep).b / (l.normal unitStep).h = l.R ∧
     1 / (l.normal unitStep).b = l.cpe.Q := by
   refine ⟨l.recover_R unitStep,?_⟩
-  simpa only [unitStep,Real.one_rpow] using l.cpe.recover_Q unitStep
+  simpa only [Leg.normal,unitStep,Real.one_rpow] using l.cpe.recover_Q unitStep
 
 end
 end ChemProofs.CPERecovery.Calibration
