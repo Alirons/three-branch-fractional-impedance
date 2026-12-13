@@ -136,7 +136,7 @@ theorem nonreal_residue (A B D : Row) (hk : TwoRate.nonreal A.key)
     exact (mul_eq_zero.mp h).resolve_left (by simpa [ev,lin] using nz A)
   have value (R : Row) : (atPair K R).im= -ξ.im*intensity K R := by
     simp [atPair,div_im,ξ,intensity,size]
-    <;> ring
+    ring
   have sq (R : Row) : 0<size K R := normSq_pos.mpr (nz R)
   have nn (R : Row) (w : 0<R.branch.b) : 0 ≤ intensity K R := by
     apply div_nonneg _ (sq R).le
