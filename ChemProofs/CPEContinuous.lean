@@ -132,7 +132,7 @@ theorem identify {K L : Network} (ne : key K.first ≠ key K.second)
   refine ⟨d,c,?_⟩
   have m₁ := h (key K.first)
   have m₂ := h (key K.second)
-  simp only [mass,entry,if_pos rfl,if_neg ne,if_neg (Ne.symm ne),add_zero,zero_add] at m₁ m₂
+  simp [mass,entry,ne,Ne.symm ne] at m₁ m₂
   have match₁ : key K.first = key L.first ∨ key K.first = key L.second := by
     by_contra! g
     exact K.first.pos.ne' (by simpa [g.1,g.2] using m₁)
@@ -143,12 +143,12 @@ theorem identify {K L : Network} (ne : key K.first ≠ key K.second)
   · exact (ne (a.trans b.symm)).elim
   · have x := fun e : key K.first=key L.second => ne (e.trans b.symm)
     have y := fun e : key K.second=key L.first => ne (a.trans e.symm)
-    exact Or.inl ⟨leg_unique a (by simpa only [if_pos a,if_neg x,add_zero] using m₁),
-      leg_unique b (by simpa only [if_neg y,if_pos b,zero_add] using m₂)⟩
+    exact Or.inl ⟨leg_unique a (by simpa only [ite_eq_left a,ite_eq_right x,add_zero] using m₁),
+      leg_unique b (by simpa only [ite_eq_right y,ite_eq_left b,zero_add] using m₂)⟩
   · have x := fun e : key K.first=key L.first => ne (e.trans b.symm)
     have y := fun e : key K.second=key L.second => ne (a.trans e.symm)
-    exact Or.inr ⟨leg_unique a (by simpa only [if_neg x,if_pos a,zero_add] using m₁),
-      leg_unique b (by simpa only [if_pos b,if_neg y,add_zero] using m₂)⟩
+    exact Or.inr ⟨leg_unique a (by simpa only [ite_eq_right x,ite_eq_left a,zero_add] using m₁),
+      leg_unique b (by simpa only [ite_eq_left b,ite_eq_right y,add_zero] using m₂)⟩
   · exact (ne (a.trans b.symm)).elim
 
 end

@@ -50,7 +50,8 @@ theorem regular (k : Key) (u : ℝ) : factor k (line u) ≠ 0 := by
 
 theorem vanishes (k : Key) : factor k (pole k)=0 := by
   have e : argZ k (pole k) = (Real.pi:ℂ)*I := by
-    apply Complex.ext <;> simp [argZ,pole] <;> field_simp [k.lo.ne'] <;> ring
+    apply Complex.ext <;> simp [argZ,pole] <;> field_simp [k.lo.ne']
+    ring
   rw [factor,e,exp_pi_mul_I,add_neg_cancel]
 
 theorem unique_top {j k : Key} (le : j.a ≤ k.a) (h : factor j (pole k)=0) : j=k := by

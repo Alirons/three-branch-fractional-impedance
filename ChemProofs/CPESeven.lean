@@ -78,7 +78,7 @@ theorem simple : IsCoprime Q Q.derivative := by
   apply Polynomial.funext
   intro z
   simp [Q,quadA,quadB,third,derivative_mul]
-  <;> ring
+  ring
 
 end Seven
 
