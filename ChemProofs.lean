@@ -1,3 +1,4 @@
+import ChemProofs.CPEExactInequalities
 import ChemProofs.CPEFiniteMemory
 import ChemProofs.CPEAuxiliaryClaims
 import ChemProofs.CPERecordFactors
@@ -522,3 +523,15 @@ run_cmd do
 #print axioms ChemProofs.CommonOrderCPE.memory_equation
 #print axioms ChemProofs.CommonOrderCPE.summed_record
 #print axioms ChemProofs.CPERecovery.Model.Network.cancellation_either
+#print axioms ChemProofs.CPERecovery.Global.shape_of_root_and_key
+#print axioms ChemProofs.CPERecovery.Global.distinct_exponents_distinct_poles
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.product_over_sum
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.order_positive_on_lower_interval
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.physical_ratio
+#print axioms ChemProofs.CPERecovery.Octic.Observation.Own.lower_reciprocal_identity
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.gap_products
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.both_gaps
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.second_strict_chain
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_controls
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_at_fixed_pair
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_coefficients
