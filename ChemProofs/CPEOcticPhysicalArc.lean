@@ -287,6 +287,41 @@ theorem exponents_increase {b : GlobalEnclosure} {l r xr α β α' β' : ℝ} (e
       linarith only [b.x_decreases.antitoneOn cin tin ct,A.1,B.1,order]
     rw [A.2,B.2]; exact fall tin cin tc
 
+/-- Separate tests on the full strip graph. Each strict inequality fails
+at its own endpoint, even before all physical tests are combined. -/
+theorem endpoint_sign_tests {b : GlobalEnclosure} {l r xr c : ℝ}
+    (h : Endpoints b l r xr) (hc : c ∈ parameterInterval) :
+    (b.X c<c ↔ l<c) ∧ (0<b.observed .mn c ↔ c<r) ∧
+    (0<b.observed .pq c ↔ c<r) := by
+  have hl := (left_box h.left).1
+  have hr := (right_box h.right h.lastX).1
+  have criterion {f : ℝ → ℝ} (dec : StrictAntiOn f parameterInterval) (zero : f r=0) :
+      0<f c ↔ c<r := by
+    constructor
+    · intro pos
+      by_contra! le
+      have v := dec.antitoneOn hr hc le
+      rw [zero] at v
+      exact (not_lt_of_ge v) pos
+    · intro lt
+      have v := dec hc hr lt
+      rwa [zero] at v
+  have mn : StrictAntiOn (b.observed .mn) parameterInterval :=
+    b.observe_direction (sign := false) (by decide) (by decide)
+  have pq : StrictAntiOn (b.observed .pq) parameterInterval :=
+    b.observe_direction (sign := false) (by decide) (by decide)
+  refine ⟨?_,criterion mn h.gaps.1,criterion pq h.gaps.2⟩
+  constructor
+  · intro test
+    by_contra! cl
+    have v := b.x_decreases.antitoneOn hc hl cl
+    rw [h.start] at v
+    exact (not_lt_of_ge (cl.trans v)) test
+  · intro lt
+    have v := b.x_decreases hl hc lt
+    rw [h.start] at v
+    exact v.trans lt
+
 end GlobalEnclosure
 end
 end ChemProofs.CPERecovery.Cert

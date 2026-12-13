@@ -53,11 +53,24 @@ private theorem same_shapes {p : ℝ} {I J : RealPair p p} (h : I.obs=J.obs)
 private def reading {p : ℝ} (f : ℝ[X] → ℝ) (I : RealPair p p) :=
   I.A.branch.b*f I.A.branch.P+I.B.branch.b*f I.B.branch.P
 
+/-- With the smaller positive unit coefficient first, the threshold B*u
+distinguishes a zero companion from a second positive contribution. -/
+theorem selected_bounds {a b u v B R : ℝ} (hb : 0<b) (hu : 0<u)
+    (mass : B=a+b) (reading : R=a*u+b*v) :
+    (v=0 → a=R/u ∧ R<B*u) ∧ (u≤v → B*u≤R) := by
+  rw [mass,reading]
+  constructor
+  · intro zero
+    rw [zero,mul_zero,add_zero]
+    exact ⟨(eq_div_iff hu.ne').mpr rfl,by nlinarith only [mul_pos hb hu]⟩
+  · intro ge
+    nlinarith only [mul_nonneg hb.le (sub_nonneg.mpr ge)]
+
 private theorem gap {a b c d u v : ℝ} (hb : 0<b) (hd : 0<d) (hu : 0<u)
     (uv : u≤v) (mass : a+b=c+d) (fit : a*u=c*u+d*v) : False := by
-  have sm := congrArg (fun x : ℝ => x*u) mass
-  change (a+b)*u=(c+d)*u at sm
-  nlinarith only [mul_pos hb hu,mul_nonneg hd.le (sub_nonneg.mpr uv),sm,fit]
+  have lt := ((selected_bounds (a:=a) (v:=0) hb hu rfl
+    (show a*u=a*u+b*0 by ring)).1 rfl).2
+  exact (not_lt_of_ge ((selected_bounds hd hu mass fit).2 uv)) lt
 
 private theorem oriented_equal {p m : ℝ} (hp : 0<p) (hm : 0<m) (f : ℝ[X] → ℝ)
     (I J : RealPair p p) (obs : I.obs=J.obs) (mom : reading f I=reading f J)
@@ -197,6 +210,22 @@ theorem real_pairs_repeat {p : ℝ} (hp : 0<p) (T : Fin 3 → RealPair p p)
     · subst S; rw [momentSame i j]
       exact add_pos_of_nonneg_of_pos (mul_nonneg (T j).A.weight.le (nn _ (ua j))) (mul_pos (T j).B.weight h)
   exact count_from_reading hp hm f T same di hit (fun i => ⟨nn _ (ua i),nn _ (ub i)⟩) pos momentSame
+
+/-- The selection is unchanged up to swapping the two summands. -/
+theorem select_positive {p : ℝ} (f : ℝ[X] → ℝ) (I : RealPair p p)
+    (na : 0≤f I.A.branch.P) (nb : 0≤f I.B.branch.P)
+    (positive : 0<I.A.branch.b*f I.A.branch.P+I.B.branch.b*f I.B.branch.P) :
+    ∃ J : RealPair p p, (J=I ∨ J=I.flip) ∧ 0<f J.A.branch.P ∧
+      (f J.B.branch.P=0 ∨ f J.A.branch.P≤f J.B.branch.P) :=
+  orient f I na nb positive
+
+/-- Fixing the two distinct monic denominators fixes each weight in that order. -/
+theorem fixed_pair_weights {p : ℝ} {I J : RealPair p p} (obs : I.obs=J.obs)
+    (ne : I.A.branch.P≠I.B.branch.P) (a : I.A.branch.P=J.A.branch.P)
+    (b : I.B.branch.P=J.B.branch.P) :
+    I.A.branch.b=J.A.branch.b ∧ I.B.branch.b=J.B.branch.b := by
+  have e := same_shapes obs ne a b
+  exact ⟨congrArg Branch.b e.1,congrArg Branch.b e.2⟩
 
 end SharedPole
 

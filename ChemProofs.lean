@@ -535,3 +535,7 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_controls
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_at_fixed_pair
 #print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.secant_coefficients
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.selected_bounds
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.select_positive
+#print axioms ChemProofs.CPERecovery.Global.SharedPole.fixed_pair_weights
+#print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.endpoint_sign_tests
