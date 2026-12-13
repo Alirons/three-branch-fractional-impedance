@@ -4,9 +4,9 @@ This review refers to the [revised manuscript](manuscript/manuscript.tex) pinned
 
 The physical equivalence relation permits swapping the two resistive branches. Distinct branch denominators are required for the global bound. Distinct positive poles are required for the degree-eight allocation theorem. The general common-order comparison uses memory index T = n + 2. The continuous-frequency argument concerns the entire ideal spectrum. The discrete input-output law is expressed by polynomial actions on zero-state traces.
 
-The review concerns the authors’ own mathematical assertions. Model definitions set the hypotheses. Attributions to other authors, physical interpretation, code execution, CSV provenance and the rendering of plots are outside the mathematical scope. Bounds on numbers printed in the paper and mathematical statements in the captions are included. Proofs of rounded values use exact witnesses.
+For each numerical claim, the linked proof gives an exact witness or an enclosure that justifies the printed value. The [verification guide](VERIFICATION.md) explains how the figure labels follow from those bounds.
 
-The [audit](tools/audit_claims.py) requires the reviewed proof names at each passage, including every supporting link in a multi-part argument. The review digest protects against an unnoticed edit to this list. The Lean kernel checks the proofs. Interpretation of the prose and the choice of corresponding statements require mathematical review.
+The [audit](tools/audit_claims.py) checks the review digest and requires the full set of cited proofs for each passage. To assess the mathematical correspondence, compare the linked hypotheses and conclusions with the passage itself.
 
 ## Abstract and introduction
 
@@ -274,7 +274,7 @@ The [audit](tools/audit_claims.py) requires the reviewed proof names at each pas
 | [379.1](manuscript/manuscript.tex#L379) | The log transformation and resistance proportions give the printed survival mixture | [`t_eq`](ChemProofs/CPELogistic.lean#L21), [`normalized_eq`](ChemProofs/CPELogistic.lean#L48) |
 | [379.2](manuscript/manuscript.tex#L379) | The negative derivative gives the printed logistic density mixture | [`survival_deriv`](ChemProofs/CPELogistic.lean#L58), [`logistic_comparison`](ChemProofs/CPELogistic.lean#L69) |
 | [385.1](manuscript/manuscript.tex#L385) | Logistic locations and scales correspond to the physical keys | [`key_iff`](ChemProofs/CPELogistic.lean#L27) |
-| [385.2](manuscript/manuscript.tex#L385) | The Lean proof identifies the total weight at each distinct location and scale directly from the density mixture | [`density_identifies`](ChemProofs/CPEDensity.lean#L90) |
+| [385.2](manuscript/manuscript.tex#L385) | The direct complex-analytic argument identifies the total weight at each distinct location and scale from the density mixture | [`density_identifies`](ChemProofs/CPEDensity.lean#L90) |
 | [385.3](manuscript/manuscript.tex#L385) | Scaling by total resistance recovers each isolated resistance or the combined resistance at a shared key | [`density_weight`](ChemProofs/CPEDensity.lean#L98), [`Spectrum.identify`](ChemProofs/CPEContinuous.lean#L129) |
 | [385.4](manuscript/manuscript.tex#L385) | The continuous spectra agree exactly under the stated identification, adding weights at coincident keys | [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90), [`coincident_iff`](ChemProofs/CPEDensity.lean#L107) |
 | [387.1](manuscript/manuscript.tex#L387) | The comparison requires equality of the full continuous spectra | [`spectrum_iff`](ChemProofs/CPEContinuous.lean#L90) |
@@ -313,9 +313,9 @@ The [audit](tools/audit_claims.py) requires the reviewed proof names at each pas
 | [443.1](manuscript/manuscript.tex#L443) | The second derivative of Z is negative and its endpoint exceeds two thirds | [`curvature_Z`](ChemProofs/CPEEliminantCalculus.lean#L50) |
 | [443.2](manuscript/manuscript.tex#L443) | The successive secant comparison gives a positive slope between candidates | [`Z_secants`](ChemProofs/CPEAppendixCalculus.lean#L13) |
 | [443.3](manuscript/manuscript.tex#L443) | The two increasing coordinates force a strictly decreasing coefficient level | [`candidate_unique`](ChemProofs/CPEOwnExponents.lean#L233) |
-| [446.1](manuscript/manuscript.tex#L446) | The exact-real isolation specification enumerates the roots and filters the candidates | [`Isolation.correct`](ChemProofs/CPERootIsolation.lean#L128), [`Isolation.isolate`](ChemProofs/CPERootIsolation.lean#L161), [`isolated_candidate`](ChemProofs/CPEOcticDecision.lean#L60) |
+| [446.1](manuscript/manuscript.tex#L446) | The noncomputable real-root isolation specification characterizes the roots and filtered candidates | [`Isolation.correct`](ChemProofs/CPERootIsolation.lean#L128), [`Isolation.isolate`](ChemProofs/CPERootIsolation.lean#L161), [`isolated_candidate`](ChemProofs/CPEOcticDecision.lean#L60) |
 | [446.2](manuscript/manuscript.tex#L446) | Algebraic input pairs yield algebraic candidates, coordinates and shifts | [`algebraic_candidate`](ChemProofs/CPEAlgebraicInputs.lean#L32), [`algebraic_parameters`](ChemProofs/CPEAlgebraicInputs.lean#L76) |
-| [446.3](manuscript/manuscript.tex#L446) | The branch tests decide physical feasibility | [`physical_decision`](ChemProofs/CPEOcticDecision.lean#L92) |
+| [446.3](manuscript/manuscript.tex#L446) | The branch and root-order tests characterize physical feasibility | [`physical_decision`](ChemProofs/CPEOcticDecision.lean#L92) |
 | [446.4](manuscript/manuscript.tex#L446) | Each prescribed allocation must also pass its weight test | [`prescribed_I`](ChemProofs/CPEExchangeDetails.lean#L76), [`prescribed_II`](ChemProofs/CPEExchangeDetails.lean#L96), [`prescribed_circuit_iff`](ChemProofs/CPEPrescribedCircuit.lean#L61) |
 
 ## Appendix B. Continuation and enclosures

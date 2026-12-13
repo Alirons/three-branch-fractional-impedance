@@ -1,4 +1,4 @@
-# Structural identifiability at a single sampling interval for a three-branch fractional impedance model with Grünwald–Letnikov memory index two
+# Structural identifiability of a three-branch fractional impedance model with Grünwald–Letnikov memory index two
 
 Liangan Liu, Hongkai Wang, Yiru Zhang, and Xuequn Cheng. Correspondence: [chengxuequn@ustb.edu.cn](mailto:chengxuequn@ustb.edu.cn).
 
@@ -15,19 +15,19 @@ When the reduced denominator has degree nine, the complete impedance uniquely de
 
 ## Lean verification from the physical model
 
-The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. This branch contains the revised manuscript and the complete Lean development. Its mathematical proofs are unchanged from the [verified proof snapshot](https://github.com/Alirons/three-branch-fractional-impedance/tree/2c0c7a9a8e0d84612a5e4b34e00d8bcaf7d27f60).
+The [ChemRxiv v1 release](https://github.com/Alirons/three-branch-fractional-impedance/releases/tag/v1.0-chemrxiv) preserves the published manuscript and its original code. The [pre-review v2 snapshot](https://github.com/Alirons/three-branch-fractional-impedance/tree/e8aef54e03f52187752808e983011eb3db35205d) preserves the manuscript and code before the present revision. The current manuscript uses the same proofs as the [verified proof snapshot](https://github.com/Alirons/three-branch-fractional-impedance/tree/2c0c7a9a8e0d84612a5e4b34e00d8bcaf7d27f60).
 
-**All mathematical claims in this paper have been formally verified end to end in Lean 4.**
+**All mathematical results and numerical bounds established in this paper have been formally verified end to end in Lean 4.**
 
-This statement covers the authors’ own mathematical assertions for the stated models, including intermediate results in the proofs and appendices, the continuous-frequency comparison and the numerical bounds printed in the text, tables and captions. It excludes reports of prior work, physical interpretations, software execution and plot rendering. The [statement review](CLAIMS.md) identifies each assertion or calculation and its Lean evidence. The [passage index](VERIFICATION.md#manuscript-claim-index) pins both the manuscript and the review by digest. Lean checks the proofs. The match between the prose and the formal statements rests on mathematical review.
+The [statement review](CLAIMS.md) maps each assertion and calculation to its Lean evidence. The [passage index](VERIFICATION.md#manuscript-claim-index) records the source digests and links each passage to the corresponding theorem statements and proofs.
 
 For a single circuit, [the weight test](ChemProofs/CPEPrescribedCircuit.lean) uses the original components and root allocation to decide whether an inequivalent realization exists. The [cancellation witness](ChemProofs/CPEPhysicalCancellation.lean) gives two exhaustive physical realizations sharing the same reduced observation, one with a cancelled simple pole.
 
 Start with [the observable trace predicate](ChemProofs/CPETraceRecovery.lean) and [uniqueness of the reduced record](ChemProofs/CPECanonical.lean). The [global optimum](ChemProofs/CPEGlobalOptimum.lean) states the maximum of two for arbitrary positive baseline and sampling interval under the distinct-denominator assumption. The [physical classification](ChemProofs/CPEEndToEnd.lean) tests octic ambiguity and counts all possible fits. The [paired arc](ChemProofs/CPEPairedArc.lean) and [single-circuit arcs](ChemProofs/CPEPhysicalArcs.lean) use the same real interval certificates. The [continuous-frequency comparison](ChemProofs/CPEContinuous.lean) has a separate proof for the principal-power model.
 
-[One exact half-order witness](ChemProofs/CPECalibratedExamples.lean) connects Table 2, the degree-eight response in Figure 4, the degree-seven response in Figure 5 and the unique fit after changing one weight. Lean verifies all 20 rounded table entries, the labeled response values and the equality of the two responses on the unit circle. The [Appendix A decision](ChemProofs/CPEOcticDecision.lean) connects isolated real roots to the feasible physical conductances. Its exact-real definitions use a noncomputable representation of isolated roots. [The half-order eliminant](ChemProofs/CPEHalfAlgebraicity.lean) certifies that the root used for the table is algebraic over the rationals starting with only the higher exponent fixed at one half.
+[One exact half-order witness](ChemProofs/CPECalibratedExamples.lean) connects Table 2, the degree-eight response in Figure 4, the degree-seven response in Figure 5 and the unique fit after changing one weight. Lean verifies all 20 rounded table entries, the bounds underlying the figure labels and the equality of the two responses on the unit circle. The [Appendix A decision](ChemProofs/CPEOcticDecision.lean) connects isolated real roots to the feasible physical conductances. Its exact-real definitions use a noncomputable representation of isolated roots. [The half-order eliminant](ChemProofs/CPEHalfAlgebraicity.lean) certifies that the root used for the table is algebraic over the rationals starting with only the higher exponent fixed at one half.
 
-The verification job checks the transitive axiom dependencies of every theorem declaration in the project modules and prints individual reports for the named results. The [guide](VERIFICATION.md) separates the mathematical guarantees from the independent Python calculations and rendering.
+The [verification guide](VERIFICATION.md) explains how to reproduce the Lean axiom audit, the independent numerical checks and the figures.
 
 ## Build the manuscript
 
@@ -45,6 +45,8 @@ From the repository root, install the pinned packages and run the same checks as
 
 ```sh
 python3 -m pip install -r requirements.txt
+python3 -B tools/audit_claims.py
+python3 -B -m unittest tools.test_claim_review
 python3 -B tools/check_data.py
 python3 -B tools/check_cpe_coprime_identification.py
 python3 -B tools/check_cpe_two_cancellations.py

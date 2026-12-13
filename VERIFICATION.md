@@ -76,6 +76,8 @@ The other degree-seven example in Section 6 starts with weights 15 and 2 and can
 
 Here `Rounds x n u` means that the real value $x$ lies strictly between $(nu-u/2)/10^{16}$ and $(nu+u/2)/10^{16}$ for the even integer grid widths used here. For example, the real part of the Figure 4 branch change has $n=4714$ and $u=10^9$, giving $0.00047135<x<0.00047145$. No value read from a CSV file enters these proofs.
 
+The [eight-decimal enclosures for Figure 5](ChemProofs/CPEFigureFive.lean#L59) imply the two six-decimal pole labels. The interval $(0.650219715,0.650219725)$ lies inside $(0.6502195,0.6502205)$, and $(0.356771345,0.356771355)$ lies inside $(0.3567705,0.3567715)$. Thus the plotted labels are `0.650220` and `0.356771`. They follow by interval containment without separate six-decimal `Rounds` declarations. The exponent in the caption has its own [rounding proof](ChemProofs/CPESharedComplexLimits.lean#L111).
+
 ## Algebraic root in Appendix B
 
 [HalfNorm](ChemProofs/CPEHalfNorm.lean) represents the eliminant over the rationals by an arithmetic circuit. The two quadratic norms eliminate a scaled negative pole and a scaled second exponent. Evaluation at −1 in the integers certifies a nonzero polynomial. [HalfAlgebraicity](ChemProofs/CPEHalfAlgebraicity.lean) proves that the half-order residual equation in its isolating interval forces that polynomial to vanish. This starts with the single fixed value $c=1/2$. The theorem `algebraic_table` ties the resulting algebraic root to the table and to the same physical degree-eight pair.
@@ -90,11 +92,11 @@ Here `Rounds x n u` means that the real value $x$ lies strictly between $(nu-u/2
 
 The arc statements quantify over real parameters. `Admits` allows compatible weights to be chosen. For a fixed circuit, [prescribed_circuit_iff](ChemProofs/CPEPrescribedCircuit.lean) tests the two possible orientations using only that circuit’s roots, the cubic tests and the corresponding weight ratio. It constructs a second physical circuit in the sufficiency direction. The sharp two-realization bound assumes pairwise distinct denominators within every candidate. In the three-positive-pole case this condition follows from the observed roots.
 
-The continuous comparison also has an independent proof for this model. In log coordinates, clearing the finite product of denominators gives an entire identity. A term with maximal exponent among terms with unequal weights has a pole where the other factors are regular. Evaluating the identity there forces its weight difference to vanish. The remaining entire background determines the pure CPE and the series resistance. No theorem about statistical mixtures enters as an axiom. The cited papers and their wider statistical models are outside this formalization.
+The continuous comparison also has an independent proof for this model. In log coordinates, clearing the finite product of denominators gives an entire identity. A term with maximal exponent among terms with unequal weights has a pole where the other factors are regular. Evaluating the identity there forces its weight difference to vanish. The remaining entire background determines the pure CPE and the series resistance.
 
-The [density proof](ChemProofs/CPEDensity.lean) also starts directly from equality of real logistic densities. It proves uniqueness of the masses for an arbitrary finite set of distinct keys in the physical exponent range. When the two keys coincide, the spectra agree exactly when the background, the common key and the total resistance agree.
+The [density proof](ChemProofs/CPEDensity.lean#L90) identifies the total weight at each distinct key in any finite logistic mixture in the physical exponent range. The [continuous circuit theorem](ChemProofs/CPEContinuous.lean#L90) treats the two resistive branches of this circuit. If their keys coincide, the spectrum fixes their total resistance together with the common key, baseline and pure CPE.
 
-The entry point checks the formal statements and the numerical enclosures. The Python programs independently check the data and reproduce the figures. The formalization does not verify the floating-point implementation, graphical rendering, bibliographic claims, interpretation of physical mechanisms or empirical validity of the circuit.
+Lean checks the mathematical statements and numerical enclosures. Independent Python programs check the data and render the plots.
 
 ## Build the Lean project
 
@@ -107,7 +109,7 @@ python3 tools/audit_axioms.py .lake/build/axioms.log
 
 The [entry point](ChemProofs.lean) imports the results above and their analytic dependencies. To compile an individual target, use, for example, `lake build ChemProofs.CPEOcticDistribution` or `lake build ChemProofs.CPESharedPositiveSharp`. The [verification workflow](.github/workflows/verify.yml) builds the standalone project with the pinned versions.
 
-The [entry point](ChemProofs.lean) inspects each imported project module, rejects project axioms and checks the transitive axiom dependencies of every theorem declaration using `Lean.collectAxioms`. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The [dependency audit](tools/audit_axioms.py) compares the number of modules checked with the source inventory, validates the source links in this guide and checks that every module-level `#print axioms` is covered. It also verifies the individual reports for the named declarations. Generated proof helpers can contribute to the total number of theorem declarations. Neither count represents the number of results in the paper.
+The [entry point](ChemProofs.lean) inspects each imported project module, rejects project axioms and checks the transitive axiom dependencies of every theorem declaration using `Lean.collectAxioms`. Only `propext`, `Classical.choice` and `Quot.sound` are allowed. The [dependency audit](tools/audit_axioms.py) compares the number of modules checked with the source inventory, validates the source links in this guide and checks that every module-level `#print axioms` is covered. It also verifies the individual reports for the named declarations. Across the 150 modules, the source contains 1,330 explicit `theorem` or `lemma` declarations. The kernel audit counts 3,768 theorem constants (`thmInfo`), including compiler-generated auxiliary lemmas. The 394 named axiom reports form a separate selection.
 
 ## Independently reproduce the enclosures
 
@@ -120,19 +122,21 @@ From the root, run `python3 tools/certify_arcs.py` with Python 3. The program en
 
 The independent narrow-band check uses 1,250 subintervals. The formal narrow-band proof uses 625. To regenerate the discrete input for the Lean global covers, run `python3 tools/make_cpe_octic_cover.py` and compare `CPEOcticCoverData.lean`, the `CPEOcticCoverPart*.lean` files and `CPEOcticGlobalChecks.lean` with the checked-in versions. The generator proposes the subdivisions. Lean checks their mathematical meaning.
 
+[The leaf-count proof](ChemProofs/CPECoverSizes.lean#L34) counts the encoded trees with a recursion budget of 48. The [cover proofs](ChemProofs/CPEOcticGlobalChecks.lean) use trees checked with a budget of 46. Lean verifies the four counts and the four covers. In [the source audit](tools/audit_claims.py), Python’s `check_cover_inputs()` verifies that the 342 tile indices and codes appear in the same four ordered blocks in the coverage and counting proofs.
+
 ## Manuscript claim index
 
 This index follows the [manuscript source](manuscript/manuscript.tex) in order. The first column links to the passage. The last column links to the theorems to inspect, including the proofs of intermediate steps. Names are unique suffixes of the full names reported by [the Lean entry point](ChemProofs.lean). Several passages use the same theorem. A row can include several assertions.
 
-The scope is the mathematical claims made here about the stated models. It includes the comparison with continuous frequency, the appendices and numeric enclosures in tables and captions. The exact half-order construction supplies the common witness. Rounded values are consequences of that construction. Reports of other authors’ work, empirical interpretation, the behavior of software and the provenance of rendered plots remain separate. In mixed paragraphs the middle column identifies the claims by the authors.
+In passages that also discuss prior work, the middle column identifies the results established here. The exact half-order construction supplies the common witness for the rounded values in Table 2 and Figures 4 and 5.
 
-The [source audit](tools/audit_claims.py) checks the manuscript digest after LF normalization, an ordered partition of all nonblank lines before the bibliography, theorem names, source positions and individual axiom reports. It also checks that the encoded tiles are the ones assembled into the four covers. The Lean kernel checks the statements and proofs, including all four leaf counts. Matching the natural-language meaning to the formal statements requires mathematical review. The index records that correspondence for inspection.
+The [source audit](tools/audit_claims.py) checks both LF-normalized digests, the ordered partition of nonblank lines before the bibliography, and the names and source positions of the cited theorems against the declarations selected for axiom reports. The [dependency audit](tools/audit_axioms.py) checks the reports themselves.
 
 The [statement review](CLAIMS.md) splits the mathematical passages into assertions and calculations. The checker compares the exact sets of reviewed links at each passage. Replacing them with another valid theorem, or dropping an item such as the half-order algebraicity argument, fails the audit. Run `python -B -m unittest tools.test_claim_review` to exercise these negative controls.
 
-Review SHA-256 (LF) `fbc0f3e03cecf42df9df53c81974845659028fbc6917391ea861182a4153764d`
+Review SHA-256 (LF) `d6226dc48b00c6f0c6f937db2ce14b4925f3eb88669f52dea8c8098302a74821`
 
-Manuscript SHA-256 (LF) `d5f341e587a7aa7e9637fe541520d8e7a73cbe55c133f3e5c914e9180631cc5c`
+Manuscript SHA-256 (LF) `e701e13baac480ae59987ef34ece10e9e43539246120ec0873b27cd9b496e713`
 
 <!-- claim-index-start -->
 
@@ -255,7 +259,7 @@ Manuscript SHA-256 (LF) `d5f341e587a7aa7e9637fe541520d8e7a73cbe55c133f3e5c914e91
 | [432–436](manuscript/manuscript.tex#L432-L436) | Strict order, reconstruction, level equation, clearing factors, leading term and the short-root bound. | [`Own.coordinates`](ChemProofs/CPEOwnExponents.lean#L95), [`candidate_of_factors`](ChemProofs/CPEOwnExponents.lean#L224), [`short_estimates`](ChemProofs/CPEAuxiliaryClaims.lean#L39), [`positive_J`](ChemProofs/CPEAuxiliaryClaims.lean#L60), [`eliminant_iff`](ChemProofs/CPEOwnExponents.lean#L195), [`eliminant_degree`](ChemProofs/CPEOwnEliminantBounds.lean#L26) |
 | [438–442](manuscript/manuscript.tex#L438-L442) | Positive derivative of S throughout the open domain. | [`deriv_S`](ChemProofs/CPEEliminantCalculus.lean#L23), [`s_increases`](ChemProofs/CPEOwnExponents.lean#L131) |
 | [443–444](manuscript/manuscript.tex#L443-L444) | Negative second derivative of Z, endpoint value, ordered secants and impossibility of two candidates. | [`curvature_Z`](ChemProofs/CPEEliminantCalculus.lean#L50), [`Z_secants`](ChemProofs/CPEAppendixCalculus.lean#L13), [`candidate_unique`](ChemProofs/CPEOwnExponents.lean#L233) |
-| [446](manuscript/manuscript.tex#L446) | Exact-real isolation specification for algebraic inputs, filtered physical answers and both prescribed-weight tests. | [`Isolation.correct`](ChemProofs/CPERootIsolation.lean#L128), [`Isolation.isolate`](ChemProofs/CPERootIsolation.lean#L161), [`isolated_candidate`](ChemProofs/CPEOcticDecision.lean#L60), [`algebraic_candidate`](ChemProofs/CPEAlgebraicInputs.lean#L32), [`algebraic_parameters`](ChemProofs/CPEAlgebraicInputs.lean#L76), [`physical_decision`](ChemProofs/CPEOcticDecision.lean#L92), [`prescribed_I`](ChemProofs/CPEExchangeDetails.lean#L76), [`prescribed_II`](ChemProofs/CPEExchangeDetails.lean#L96), [`prescribed_circuit_iff`](ChemProofs/CPEPrescribedCircuit.lean#L61) |
+| [446](manuscript/manuscript.tex#L446) | Noncomputable real-root isolation specification for algebraic inputs, filtered physical answers and both prescribed-weight tests. | [`Isolation.correct`](ChemProofs/CPERootIsolation.lean#L128), [`Isolation.isolate`](ChemProofs/CPERootIsolation.lean#L161), [`isolated_candidate`](ChemProofs/CPEOcticDecision.lean#L60), [`algebraic_candidate`](ChemProofs/CPEAlgebraicInputs.lean#L32), [`algebraic_parameters`](ChemProofs/CPEAlgebraicInputs.lean#L76), [`physical_decision`](ChemProofs/CPEOcticDecision.lean#L92), [`prescribed_I`](ChemProofs/CPEExchangeDetails.lean#L76), [`prescribed_II`](ChemProofs/CPEExchangeDetails.lean#L96), [`prescribed_circuit_iff`](ChemProofs/CPEPrescribedCircuit.lean#L61) |
 
 ### Appendix B
 
