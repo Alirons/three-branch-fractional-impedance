@@ -1,3 +1,4 @@
+import ChemProofs.CPEReciprocalCalculus
 import ChemProofs.CPEArcSlopes
 import Lean.Util.CollectAxioms
 import ChemProofs.CPEAlgebraicInputs
@@ -320,3 +321,9 @@ run_cmd do
 #print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.graph_signs
 #print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.arc_slopes
 #print axioms ChemProofs.CPERecovery.Cert.GlobalEnclosure.physical_slopes
+
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.quotient_formula
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.curvature
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.strict_convexity
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.repeated_secants
+#print axioms ChemProofs.CPERecovery.Collision.DoubleCancellation.adjacent_secants
